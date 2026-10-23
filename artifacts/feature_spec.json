@@ -1,0 +1,36 @@
+{
+  "id_column_train": "ID",
+  "target_column": "DESFECHO",
+  "numeric_columns": [
+    "dadoclin1",
+    "dadoclin2",
+    "dadoclin3",
+    "dadoclin4",
+    "dadoclin5",
+    "dadoclin6",
+    "dadoclin7",
+    "dadoclin8",
+    "dadoclin9",
+    "dadoclin10",
+    "dadoclin11",
+    "dadoclin12",
+    "dadoclin13",
+    "dadoclin14",
+    "sociodemografico1",
+    "sociodemografico2",
+    "sociodemografico3",
+    "comorbidade1",
+    "comorbidade2",
+    "comorbidade3",
+    "comorbidade4",
+    "comorbidade5",
+    "comorbidade6",
+    "comorbidade7"
+  ],
+  "categorical_columns": [
+    "sociodemografico4",
+    "sociodemografico5"
+  ],
+  "seed": 2026,
+  "folds": 5
+}

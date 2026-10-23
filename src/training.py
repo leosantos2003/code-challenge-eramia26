@@ -1,0 +1,79 @@
+"""Orquestração da validação cruzada e ajuste final dos modelos."""
+
+from __future__ import annotations
+
+from collections.abc import Callable, Sequence
+from dataclasses import dataclass
+
+import numpy as np
+import pandas as pd
+from sklearn.base import clone
+from sklearn.model_selection import StratifiedKFold
+from sklearn.pipeline import Pipeline
+
+from src.config import MODEL_NAMES
+from src.data import FeatureSpec
+from src.metrics import evaluate, select_threshold
+from src.models import make_model
+
+
+@dataclass
+class TrainingResult:
+    """Resultado de validação e pipeline final de um modelo."""
+
+    model_name: str
+    oof_probability: np.ndarray
+    threshold: float
+    metrics: dict[str, object]
+    threshold_details: dict[str, object]
+    final_model: Pipeline
+
+
+def train_models(
+    features: pd.DataFrame,
+    target: pd.Series,
+    spec: FeatureSpec,
+    *,
+    folds: int,
+    seed: int,
+    model_names: Sequence[str] = MODEL_NAMES,
+    report: Callable[[str], None] | None = None,
+) -> list[TrainingResult]:
+    """Gera probabilidades OOF e pipelines finais para cada modelo solicitado."""
+    cv = StratifiedKFold(n_splits=folds, shuffle=True, random_state=seed)
+    results: list[TrainingResult] = []
+    for name in model_names:
+        if report:
+            report(f"\n[{name}] validação cruzada...")
+        template = make_model(name, spec, random_state=seed)
+        oof_probability = np.zeros(len(features), dtype=float)
+
+        for fold, (train_index, validation_index) in enumerate(cv.split(features, target), start=1):
+            model = clone(template)
+            model.fit(features.iloc[train_index], target.iloc[train_index])
+            oof_probability[validation_index] = model.predict_proba(features.iloc[validation_index])[:, 1]
+            if report:
+                report(f"  fold {fold}/{folds} concluído")
+
+        threshold, threshold_details = select_threshold(target, oof_probability)
+        metrics: dict[str, object] = evaluate(target, oof_probability, threshold)
+        metrics["model"] = name
+        metrics["threshold_strategy"] = "OOF: menor LR-, depois maior F1"
+        if report:
+            report(
+                f"  AUC-ROC={metrics['auc_roc']:.4f} | LR-={metrics['lr_negative']:.4f} | "
+                f"F1={metrics['f1']:.4f} | limiar={threshold:.6f}"
+            )
+            report("  ajustando modelo final em todos os dados...")
+        final_model = clone(template).fit(features, target)
+        results.append(
+            TrainingResult(
+                model_name=name,
+                oof_probability=oof_probability,
+                threshold=threshold,
+                metrics=metrics,
+                threshold_details={"model": name, **threshold_details},
+                final_model=final_model,
+            )
+        )
+    return results
