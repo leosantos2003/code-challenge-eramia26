@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Gera o CSV de submissão a partir de um dos seis modelos treinados."""
+"""Gera o CSV de submissão a partir de um dos modelos treinados."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def parse_args() -> argparse.Namespace:
     )
     parser.add_argument("--model", required=True, choices=MODEL_NAMES, help="Modelo que gerará a submissão.")
     parser.add_argument(
-        "--artifacts-dir", default=str(PROJECT_ROOT / "artifacts"), help="Diretório produzido por train.py."
+        "--artifacts-dir", default=str(PROJECT_ROOT / "artifacts"), help="Diretório produzido pelo treinamento."
     )
     parser.add_argument(
         "--output",

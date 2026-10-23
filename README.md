@@ -1,13 +1,8 @@
 # Code Challenge ERAMIA-RS 2026
 
-Implementação reproduzível dos seis modelos sugeridos no regulamento:
-
-- regressão logística (`logistic_regression`);
-- árvore de decisão (`decision_tree`);
-- random forest (`random_forest`);
-- gradient boosting (`gradient_boosting`);
-- SVM com kernel RBF (`svm_rbf`);
-- perceptron multicamadas (`mlp`).
+Implementação reproduzível de 19 modelos lineares, probabilísticos, baseados em
+vizinhança, árvores, *boosting*, SVM, redes neurais e ensemble. A relação completa
+e as configurações estão em [documentation.md](docs/documentation.md).
 
 O identificador é excluído do treinamento. As variáveis `sociodemografico4` e
 `sociodemografico5`, definidas como nominais no enunciado, recebem codificação
@@ -25,22 +20,29 @@ python3 -m venv .venv
 python -m pip install -r config/requirements.txt
 ```
 
-## Treinar e comparar todos os modelos
+## Executar todos os modelos com um comando
 
 Com `data/final_treino_val.csv` no projeto:
 
 ```bash
-python scripts/train.py --train data/final_treino_val.csv --output-dir artifacts --folds 5
+python scripts/run_all.py
 ```
 
-O comando faz validação cruzada estratificada de 5 folds para cada modelo, grava
+O comando faz validação cruzada estratificada de 5 folds para os 19 modelos, grava
 as probabilidades *out-of-fold* e então treina a versão final de cada pipeline
 usando todos os 6.332 registros. Os resultados comparáveis ficam em
-`artifacts/metrics.csv`; os seis pipelines ficam em `artifacts/models/`.
+`artifacts/metrics.csv`; os pipelines ficam em `artifacts/models/`.
 
 Ao fim do treinamento, os gráficos de AUC-ROC OOF, LR− e F1 também são gerados
 em `artifacts/figures/` e o painel [graficos.md](docs/graficos.md) é substituído
-automaticamente para apontar para as imagens mais recentes.
+automaticamente para apontar para as imagens mais recentes. Os três gráficos
+mantêm a mesma ordem de modelos no eixo x, mesmo que as métricas variem.
+
+Parâmetros como `--folds`, `--seed` e `--output-dir` continuam disponíveis:
+
+```bash
+python scripts/run_all.py --folds 5 --output-dir artifacts
+```
 
 O limiar de cada modelo é escolhido somente pelas probabilidades OOF, primeiro
 minimizando LR− e, em caso de empate, maximizando F1. Assim, não há acesso ao

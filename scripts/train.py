@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Treina e avalia os seis modelos exigidos no Code Challenge ERAMIA-RS 2026."""
+"""Treina, avalia e compara todos os modelos do projeto."""
 
 from __future__ import annotations
 

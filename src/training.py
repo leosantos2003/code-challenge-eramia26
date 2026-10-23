@@ -7,9 +7,7 @@ from dataclasses import dataclass
 
 import numpy as np
 import pandas as pd
-from sklearn.base import clone
 from sklearn.model_selection import StratifiedKFold
-from sklearn.pipeline import Pipeline
 
 from src.config import MODEL_NAMES
 from src.data import FeatureSpec
@@ -26,7 +24,7 @@ class TrainingResult:
     threshold: float
     metrics: dict[str, object]
     threshold_details: dict[str, object]
-    final_model: Pipeline
+    final_model: object
 
 
 def train_models(
@@ -45,11 +43,14 @@ def train_models(
     for name in model_names:
         if report:
             report(f"\n[{name}] validação cruzada...")
-        template = make_model(name, spec, random_state=seed)
         oof_probability = np.zeros(len(features), dtype=float)
 
         for fold, (train_index, validation_index) in enumerate(cv.split(features, target), start=1):
-            model = clone(template)
+            # Alguns estimadores de terceiros, como CatBoost, não cumprem
+            # integralmente o protocolo de clone do scikit-learn. Criar o
+            # pipeline pelo factory em cada fold preserva os hiperparâmetros e
+            # evita depender desse detalhe de implementação externo.
+            model = make_model(name, spec, random_state=seed)
             model.fit(features.iloc[train_index], target.iloc[train_index])
             oof_probability[validation_index] = model.predict_proba(features.iloc[validation_index])[:, 1]
             if report:
@@ -65,7 +66,7 @@ def train_models(
                 f"F1={metrics['f1']:.4f} | limiar={threshold:.6f}"
             )
             report("  ajustando modelo final em todos os dados...")
-        final_model = clone(template).fit(features, target)
+        final_model = make_model(name, spec, random_state=seed).fit(features, target)
         results.append(
             TrainingResult(
                 model_name=name,

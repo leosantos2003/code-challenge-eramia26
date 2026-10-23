@@ -20,7 +20,7 @@ import matplotlib.pyplot as plt
 import numpy as np
 import pandas as pd
 
-from src.config import METRIC_CHARTS, MODEL_LABELS
+from src.config import METRIC_CHARTS, MODEL_LABELS, MODEL_NAMES
 
 
 def _model_label(model_name: str) -> str:
@@ -42,21 +42,35 @@ def _chart_limits(values: pd.Series, metric_name: str) -> tuple[float, float]:
     return 0.0, maximum * 1.18
 
 
+def _ordered_metrics(metrics: pd.DataFrame) -> pd.DataFrame:
+    """Aplica a ordem canônica de modelos, independente da métrica exibida."""
+    order = {name: index for index, name in enumerate(MODEL_NAMES)}
+    ordered = metrics.copy()
+    ordered["_model_order"] = ordered["model"].map(order)
+    # Modelos futuros não registrados ficam depois da lista oficial, por nome.
+    return ordered.sort_values(["_model_order", "model"], na_position="last")
+
+
 def _save_bar_chart(metrics: pd.DataFrame, chart: dict[str, object], output_path: Path) -> None:
     column = str(chart["column"])
-    ordered = metrics.sort_values(column, ascending=bool(chart["ascending"])).copy()
+    ordered = _ordered_metrics(metrics)
     values = ordered[column].astype(float)
     labels = [_model_label(model) for model in ordered["model"]]
-    colors = ["#0f766e"] + ["#718096"] * (len(ordered) - 1)
+    best_value = values.min() if bool(chart["ascending"]) else values.max()
+    colors = [
+        "#0f766e" if np.isclose(value, best_value, rtol=1e-10, atol=1e-12) else "#718096"
+        for value in values
+    ]
     lower, upper = _chart_limits(values, column)
     padding = (upper - lower) * 0.025
 
-    figure, axis = plt.subplots(figsize=(10, 6), dpi=160)
+    figure_width = max(10, len(ordered) * 0.78)
+    figure, axis = plt.subplots(figsize=(figure_width, 6), dpi=160)
     positions = np.arange(len(ordered))
     bars = axis.bar(positions, values, color=colors, width=0.68)
     axis.set_title(str(chart["title"]), fontsize=16, fontweight="bold", pad=14)
     axis.set_ylabel(str(chart["y_label"]), fontsize=11)
-    axis.set_xticks(positions, labels, rotation=12, ha="right")
+    axis.set_xticks(positions, labels, rotation=28 if len(labels) > 10 else 12, ha="right")
     axis.set_ylim(lower, upper)
     axis.grid(axis="y", color="#d9e2ec", linewidth=0.8)
     axis.set_axisbelow(True)
@@ -71,14 +85,14 @@ def _save_bar_chart(metrics: pd.DataFrame, chart: dict[str, object], output_path
             _format_value(float(value), decimals),
             ha="center",
             va="bottom",
-            fontsize=10,
+            fontsize=8 if len(labels) > 10 else 10,
             fontweight="bold",
             color="#102a43",
         )
 
     # Reserva margem fixa para rótulos de modelos, inclusive quando várias barras
     # possuem valor zero (caso comum para LR−).
-    figure.subplots_adjust(left=0.105, right=0.985, top=0.89, bottom=0.22)
+    figure.subplots_adjust(left=0.085, right=0.99, top=0.89, bottom=0.27 if len(labels) > 10 else 0.22)
     figure.savefig(output_path, bbox_inches="tight", facecolor="white")
     plt.close(figure)
 

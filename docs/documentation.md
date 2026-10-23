@@ -1,9 +1,9 @@
 # Documentação técnica - Code Challenge ERAMIA-RS 2026
 
 Este projeto implementa uma solução reproduzível para o desafio de predição de
-óbito em pacientes hospitalizados. São treinados e comparados os seis modelos
-sugeridos no regulamento: regressão logística, árvore de decisão, random forest,
-gradient boosting, SVM com kernel RBF e perceptron multicamadas (MLP).
+óbito em pacientes hospitalizados. São treinados e comparados 19 modelos,
+abrangendo os seis sugeridos no regulamento e alternativas lineares,
+probabilísticas, de vizinhança, árvores, *boosting*, EBM e *stacking*.
 
 O objetivo operacional é receber o conjunto de teste sem rótulos e gerar um CSV
 com as colunas `id`, `prob` e `desfecho`. `prob` é a probabilidade estimada para
@@ -35,14 +35,15 @@ a classe positiva (óbito, classe `1`); `desfecho` é sempre calculado como
 │   ├── documentation.md        # Esta documentação
 │   └── graficos.md             # Painel visual gerado automaticamente
 ├── scripts/
-│   ├── train.py                # Treina, valida e salva os seis modelos
+│   ├── run_all.py              # Executa todos os modelos e atualiza os gráficos
+│   ├── train.py                # Treina, valida e salva os modelos
 │   ├── predict.py              # Produz o CSV de submissão
 │   └── generate_charts.py      # Cria os gráficos e substitui docs/graficos.md
 ├── src/
 │   ├── config.py              # Constantes, rótulos e configuração dos gráficos
 │   ├── data.py                # Leitura, validação e especificação das colunas
 │   ├── preprocessing.py       # Imputação, one-hot encoding e padronização
-│   ├── models.py              # Fábrica dos seis pipelines de ML
+│   ├── models.py              # Fábrica dos 19 pipelines de ML
 │   ├── metrics.py             # AUC-ROC, LR−, F1 e seleção de limiar
 │   ├── training.py            # Validação cruzada e ajuste final
 │   ├── artifacts.py           # Persistência e leitura dos artefatos
@@ -58,14 +59,19 @@ as decisões de validação necessárias para gerar uma submissão reproduzível
 O código foi separado por responsabilidade. `data.py` concentra o contrato dos
 CSV e impede que detalhes de leitura se espalhem pela aplicação. As
 transformações de atributos ficam em `preprocessing.py`, enquanto `models.py`
-contém apenas a configuração dos seis estimadores. As regras de avaliação e
+contém a configuração dos 19 estimadores. As regras de avaliação e
 limiar ficam isoladas em `metrics.py`; `training.py` orquestra os folds sem saber
 como os arquivos são gravados; `artifacts.py` centraliza essa persistência.
 
 Os scripts em `scripts/` são interfaces de linha de comando pequenas:
-`train.py` coordena dados, treinamento, artefatos e gráficos; `predict.py`
+`run_all.py` é o atalho para a execução completa. `train.py` coordena dados,
+treinamento, artefatos e gráficos; `predict.py`
 apenas carrega o pipeline e cria a submissão; `generate_charts.py` permite
 atualizar o painel visual sem executar outro treinamento.
+
+`run_all.py` delega para o mesmo fluxo de `train.py`; a diferença é apenas
+ergonômica: sem argumentos, usa `data/final_treino_val.csv`, grava em
+`artifacts/` e atualiza `docs/graficos.md`.
 
 ## Dados e validações de entrada
 
@@ -92,6 +98,7 @@ calculados apenas nos dados de treinamento daquele fold.
 | Grupo de variáveis | Tratamento |
 |---|---|
 | `sociodemografico4`, `sociodemografico5` | Imputação pela moda e codificação one-hot, pois são nominais. |
+| CatBoost | Imputação e preservação das categorias como texto, para tratamento nativo. |
 | Variáveis binárias e quantitativas | Imputação pela mediana. |
 | Regressão logística, SVM e MLP | Padronização das preditoras numéricas após a imputação. |
 | Modelos baseados em árvores | Valores numéricos imputados, sem padronização. |
@@ -108,24 +115,37 @@ reproduzível.
 | Nome usado na linha de comando | Modelo | Configuração principal |
 |---|---|---|
 | `logistic_regression` | `LogisticRegression` | `C=0.7`, até 2.000 iterações. |
+| `logistic_elastic_net` | Regressão logística Elastic Net | `saga`, `l1_ratio=0.5`, até 5.000 iterações. |
+| `lda` | Linear Discriminant Analysis | Solucionador `lsqr` com *shrinkage* automático. |
+| `qda` | Quadratic Discriminant Analysis | Regularização de covariância `reg_param=0.1`. |
+| `bernoulli_nb` | Bernoulli Naive Bayes | Suavização `alpha=1.0`. |
+| `knn` | K-Nearest Neighbors | 51 vizinhos, pesos por distância. |
 | `decision_tree` | `DecisionTreeClassifier` | Entropia, profundidade máxima 7, pelo menos 20 amostras por folha. |
 | `random_forest` | `RandomForestClassifier` | 400 árvores, `max_features=sqrt`, pelo menos 5 amostras por folha. |
+| `extra_trees` | `ExtraTreesClassifier` | 500 árvores, `max_features=sqrt`, pelo menos 4 amostras por folha. |
 | `gradient_boosting` | `GradientBoostingClassifier` | 250 estimadores, taxa 0,03, profundidade 2, subamostragem 0,85. |
+| `hist_gradient_boosting` | `HistGradientBoostingClassifier` | 300 iterações, taxa 0,04, até 15 folhas. |
+| `xgboost` | `XGBClassifier` | 400 árvores rasas, regularização e método `hist`. |
+| `lightgbm` | `LGBMClassifier` | 400 árvores, 15 folhas e regularização L2. |
+| `catboost` | `CatBoostClassifier` | 400 iterações, tratamento nativo das nominais. |
 | `svm_rbf` | `SVC` calibrado | Kernel RBF, `C=1.0`, calibração sigmoidal interna de 3 folds para disponibilizar probabilidades. |
+| `linear_svm_calibrated` | `LinearSVC` calibrado | `C=0.7`, calibração sigmoidal interna de 3 folds. |
 | `mlp` | `MLPClassifier` | Duas camadas ocultas (64, 32), parada antecipada e até 500 iterações. |
+| `ebm` | Explainable Boosting Machine | 10 interações, 8 ensembles externos e parada antecipada. |
+| `stacking_ensemble` | Stacking | Regressão logística sobre probabilidades de logística, Extra Trees e Hist. Gradient Boosting. |
 
 O SVM recebe uma etapa explícita de calibração; assim, `predict_proba` produz
 probabilidades apropriadas para AUC-ROC e para o arquivo de submissão.
 
 ## Fluxo de treinamento e validação
 
-Execute o treinamento completo com:
+Execute o treinamento completo com um único comando:
 
 ```bash
-python scripts/train.py --train data/final_treino_val.csv --output-dir artifacts --folds 5
+python scripts/run_all.py
 ```
 
-O processo executa o seguinte fluxo para cada um dos seis modelos:
+O processo executa o seguinte fluxo para cada um dos 19 modelos:
 
 ```text
 CSV de treino rotulado
@@ -232,7 +252,7 @@ A836141,0.4345000000,0
 
 | Arquivo | Conteúdo e finalidade |
 |---|---|
-| `metrics.csv` | Comparação consolidada dos seis modelos. |
+| `metrics.csv` | Comparação consolidada dos 19 modelos. |
 | `oof_<modelo>.csv` | Probabilidade OOF e classe real usadas na validação. |
 | `thresholds.json` | Um limiar reprodutível para cada modelo. |
 | `threshold_details.csv` | Métricas de confusão no limiar escolhido. |
@@ -243,10 +263,11 @@ A836141,0.4345000000,0
 
 ## Gráficos comparativos automatizados
 
-Após gravar `metrics.csv`, `train.py` chama a rotina de visualização. Ela cria
+Após gravar `metrics.csv`, `run_all.py`/`train.py` chama a rotina de visualização. Ela cria
 três gráficos de barras: AUC-ROC OOF (maior é melhor), LR− (menor é melhor) e
-F1-score (maior é melhor). Cada gráfico ordena os modelos pela métrica exibida e
-destaca o primeiro colocado.
+F1-score (maior é melhor). Os três gráficos preservam exatamente a mesma ordem
+canônica de modelos no eixo x; apenas a altura das barras varia. O melhor valor
+de cada métrica é destacado, inclusive em empates.
 
 As imagens são gravadas com nomes estáveis em `artifacts/figures/`. Em seguida,
 a rotina substitui integralmente `docs/graficos.md`, que contém as três referências
@@ -265,13 +286,14 @@ python scripts/generate_charts.py \
 ## Dependências e execução reproduzível
 
 O projeto requer Python 3.10 ou superior e as bibliotecas definidas em
-`config/requirements.txt`: NumPy, pandas, scikit-learn, joblib e Matplotlib.
+`config/requirements.txt`: NumPy, pandas, scikit-learn, joblib, Matplotlib,
+CatBoost, XGBoost, LightGBM e InterpretML Core (EBM).
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r config/requirements.txt
-python scripts/train.py --train data/final_treino_val.csv --output-dir artifacts --folds 5
+python scripts/run_all.py
 ```
 
 Para repetir exatamente a comparação, mantenha o mesmo arquivo de treinamento,
