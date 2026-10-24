@@ -143,9 +143,23 @@ def make_objective(
     return objective
 
 
-def _storage() -> str:
+def _storage() -> optuna.storages.RDBStorage:
+    """SQLite compartilhado; o tempo de espera por trava permite rodar dois processos
+    ao mesmo tempo (por exemplo, modelos de GPU e de CPU em paralelo)."""
     TUNING_DIR.mkdir(parents=True, exist_ok=True)
-    return f"sqlite:///{STORAGE_PATH.as_posix()}"
+    for attempt in range(5):
+        try:
+            return optuna.storages.RDBStorage(
+                f"sqlite:///{STORAGE_PATH.as_posix()}",
+                engine_kwargs={"connect_args": {"timeout": 60}},
+            )
+        except Exception as error:  # noqa: BLE001
+            # Dois processos criando o banco novo ao mesmo tempo: o segundo vê
+            # "table ... already exists"; basta esperar o primeiro terminar.
+            if "already exists" not in str(error) or attempt == 4:
+                raise
+            time.sleep(1 + attempt)
+    raise RuntimeError("inalcançável")
 
 
 def _study_name(name: str, study_suffix: str | None) -> str:
