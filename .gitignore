@@ -1,2 +1,5 @@
 .venv/
 skill/
+__pycache__/
+*.pyc
+artifacts/tuning/optuna_studies.db

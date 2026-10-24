@@ -1,0 +1,3 @@
+-- q17: Per sociodemografico4 code: patients, share of each sociodemografico5 code (read as IBGE race/colour) and median age, ordered by share of code 1
+-- basis: full
+SELECT 'code ' || sociodemografico4::VARCHAR AS sociodemografico4, count(*) AS n, 100.0 * avg(CASE WHEN sociodemografico5 = 1 THEN 1 ELSE 0 END) AS pct_s5_1, 100.0 * avg(CASE WHEN sociodemografico5 = 2 THEN 1 ELSE 0 END) AS pct_s5_2, 100.0 * avg(CASE WHEN sociodemografico5 = 3 THEN 1 ELSE 0 END) AS pct_s5_3, 100.0 * avg(CASE WHEN sociodemografico5 = 4 THEN 1 ELSE 0 END) AS pct_s5_4, 100.0 * avg(CASE WHEN sociodemografico5 = 5 THEN 1 ELSE 0 END) AS pct_s5_5, count(*) FILTER (sociodemografico5 = 5) AS n_s5_5, median(sociodemografico3) AS median_age FROM s1 GROUP BY sociodemografico4 ORDER BY pct_s5_1 DESC;

@@ -26496,7 +26496,3679 @@
     "origin": "chart c05"
   },
   {
-    "id": "f03313",
+    "id": "f03325",
+    "value": 1651,
+    "kind": "value",
+    "label": "query.q15[0].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03326",
+    "value": 1365,
+    "kind": "value",
+    "label": "query.q15[0].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03327",
+    "value": 51.33706467661692,
+    "kind": "pct",
+    "label": "query.q15[0].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03328",
+    "value": 43.806161745827985,
+    "kind": "pct",
+    "label": "query.q15[0].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03329",
+    "value": -7.53090293078893,
+    "kind": "value",
+    "label": "query.q15[0].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03330",
+    "value": -9.984276612707982,
+    "kind": "value",
+    "label": "query.q15[0].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03331",
+    "value": -5.077529248869878,
+    "kind": "value",
+    "label": "query.q15[0].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03332",
+    "value": 1955,
+    "kind": "value",
+    "label": "query.q15[1].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03333",
+    "value": 1707,
+    "kind": "value",
+    "label": "query.q15[1].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03334",
+    "value": 60.789800995024876,
+    "kind": "pct",
+    "label": "query.q15[1].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03335",
+    "value": 54.78177150192555,
+    "kind": "pct",
+    "label": "query.q15[1].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03336",
+    "value": -6.008029493099332,
+    "kind": "value",
+    "label": "query.q15[1].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03337",
+    "value": -8.437271875770946,
+    "kind": "value",
+    "label": "query.q15[1].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03338",
+    "value": -3.578787110427717,
+    "kind": "value",
+    "label": "query.q15[1].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03339",
+    "value": 1551,
+    "kind": "value",
+    "label": "query.q15[2].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03340",
+    "value": 1359,
+    "kind": "value",
+    "label": "query.q15[2].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03341",
+    "value": 48.22761194029851,
+    "kind": "pct",
+    "label": "query.q15[2].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03342",
+    "value": 43.61360718870347,
+    "kind": "pct",
+    "label": "query.q15[2].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03343",
+    "value": -4.614004751595041,
+    "kind": "value",
+    "label": "query.q15[2].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03344",
+    "value": -7.066440077385121,
+    "kind": "value",
+    "label": "query.q15[2].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03345",
+    "value": -2.1615694258049616,
+    "kind": "value",
+    "label": "query.q15[2].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03346",
+    "value": 714,
+    "kind": "value",
+    "label": "query.q15[3].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03347",
+    "value": 575,
+    "kind": "value",
+    "label": "query.q15[3].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03348",
+    "value": 22.20149253731343,
+    "kind": "pct",
+    "label": "query.q15[3].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03349",
+    "value": 18.453145057766367,
+    "kind": "pct",
+    "label": "query.q15[3].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03350",
+    "value": -3.748347479547065,
+    "kind": "value",
+    "label": "query.q15[3].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03351",
+    "value": -5.727853910904248,
+    "kind": "value",
+    "label": "query.q15[3].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03352",
+    "value": -1.768841048189883,
+    "kind": "value",
+    "label": "query.q15[3].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03353",
+    "value": 147,
+    "kind": "value",
+    "label": "query.q15[4].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03354",
+    "value": 249,
+    "kind": "value",
+    "label": "query.q15[4].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03355",
+    "value": 4.57089552238806,
+    "kind": "pct",
+    "label": "query.q15[4].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03356",
+    "value": 7.991014120667522,
+    "kind": "pct",
+    "label": "query.q15[4].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03357",
+    "value": 3.4201185982794624,
+    "kind": "value",
+    "label": "query.q15[4].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03358",
+    "value": 2.2253362583870016,
+    "kind": "value",
+    "label": "query.q15[4].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03359",
+    "value": 4.614900938171924,
+    "kind": "value",
+    "label": "query.q15[4].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03360",
+    "value": 2529,
+    "kind": "value",
+    "label": "query.q15[5].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03361",
+    "value": 2550,
+    "kind": "value",
+    "label": "query.q15[5].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03362",
+    "value": 78.63805970149254,
+    "kind": "pct",
+    "label": "query.q15[5].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03363",
+    "value": 81.83568677792042,
+    "kind": "pct",
+    "label": "query.q15[5].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03364",
+    "value": 3.197627076427878,
+    "kind": "value",
+    "label": "query.q15[5].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03365",
+    "value": 1.238219668665028,
+    "kind": "value",
+    "label": "query.q15[5].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03366",
+    "value": 5.157034484190729,
+    "kind": "value",
+    "label": "query.q15[5].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03367",
+    "value": 2402,
+    "kind": "value",
+    "label": "query.q15[6].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03368",
+    "value": 2238,
+    "kind": "value",
+    "label": "query.q15[6].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03369",
+    "value": 74.68905472636816,
+    "kind": "pct",
+    "label": "query.q15[6].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03370",
+    "value": 71.82284980744544,
+    "kind": "pct",
+    "label": "query.q15[6].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03371",
+    "value": -2.86620491892271,
+    "kind": "value",
+    "label": "query.q15[6].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03372",
+    "value": -5.04639230203054,
+    "kind": "value",
+    "label": "query.q15[6].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03373",
+    "value": -0.6860175358148795,
+    "kind": "value",
+    "label": "query.q15[6].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03374",
+    "value": 769,
+    "kind": "value",
+    "label": "query.q15[7].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03375",
+    "value": 687,
+    "kind": "value",
+    "label": "query.q15[7].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03376",
+    "value": 23.91169154228856,
+    "kind": "pct",
+    "label": "query.q15[7].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03377",
+    "value": 22.047496790757382,
+    "kind": "pct",
+    "label": "query.q15[7].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03378",
+    "value": -1.8641947515311759,
+    "kind": "value",
+    "label": "query.q15[7].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03379",
+    "value": -3.935955352441474,
+    "kind": "value",
+    "label": "query.q15[7].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03380",
+    "value": 0.20756584937912276,
+    "kind": "value",
+    "label": "query.q15[7].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03381",
+    "value": 53,
+    "kind": "value",
+    "label": "query.q15[8].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03382",
+    "value": 107,
+    "kind": "value",
+    "label": "query.q15[8].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03383",
+    "value": 1.6480099502487562,
+    "kind": "pct",
+    "label": "query.q15[8].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03384",
+    "value": 3.4338896020539154,
+    "kind": "pct",
+    "label": "query.q15[8].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03385",
+    "value": 1.7858796518051592,
+    "kind": "value",
+    "label": "query.q15[8].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03386",
+    "value": 1.0097166287777115,
+    "kind": "value",
+    "label": "query.q15[8].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03387",
+    "value": 2.562042674832607,
+    "kind": "value",
+    "label": "query.q15[8].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03388",
+    "value": 472,
+    "kind": "value",
+    "label": "query.q15[9].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03389",
+    "value": 407,
+    "kind": "value",
+    "label": "query.q15[9].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03390",
+    "value": 14.676616915422885,
+    "kind": "pct",
+    "label": "query.q15[9].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03391",
+    "value": 13.061617458279846,
+    "kind": "pct",
+    "label": "query.q15[9].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03392",
+    "value": -1.6149994571430404,
+    "kind": "value",
+    "label": "query.q15[9].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03393",
+    "value": -3.3167167122222367,
+    "kind": "value",
+    "label": "query.q15[9].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03394",
+    "value": 0.08671779793615574,
+    "kind": "value",
+    "label": "query.q15[9].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03395",
+    "value": 122,
+    "kind": "value",
+    "label": "query.q15[10].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03396",
+    "value": 78,
+    "kind": "value",
+    "label": "query.q15[10].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03397",
+    "value": 3.7935323383084576,
+    "kind": "pct",
+    "label": "query.q15[10].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03398",
+    "value": 2.503209242618742,
+    "kind": "pct",
+    "label": "query.q15[10].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03399",
+    "value": -1.2903230956897156,
+    "kind": "value",
+    "label": "query.q15[10].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03400",
+    "value": -2.148719064190701,
+    "kind": "value",
+    "label": "query.q15[10].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03401",
+    "value": -0.4319271271887304,
+    "kind": "value",
+    "label": "query.q15[10].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03402",
+    "value": 719,
+    "kind": "value",
+    "label": "query.q15[11].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03403",
+    "value": 731,
+    "kind": "value",
+    "label": "query.q15[11].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03404",
+    "value": 22.356965174129353,
+    "kind": "pct",
+    "label": "query.q15[11].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03405",
+    "value": 23.459563543003853,
+    "kind": "pct",
+    "label": "query.q15[11].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03406",
+    "value": 1.1025983688744967,
+    "kind": "value",
+    "label": "query.q15[11].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03407",
+    "value": -0.9679740207090611,
+    "kind": "value",
+    "label": "query.q15[11].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03408",
+    "value": 3.173170758458055,
+    "kind": "value",
+    "label": "query.q15[11].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03409",
+    "value": 683,
+    "kind": "value",
+    "label": "query.q15[12].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03410",
+    "value": 629,
+    "kind": "value",
+    "label": "query.q15[12].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03411",
+    "value": 21.237562189054728,
+    "kind": "pct",
+    "label": "query.q15[12].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03412",
+    "value": 20.186136071887034,
+    "kind": "pct",
+    "label": "query.q15[12].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03413",
+    "value": -1.051426117167692,
+    "kind": "value",
+    "label": "query.q15[12].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03414",
+    "value": -3.0475269997831367,
+    "kind": "value",
+    "label": "query.q15[12].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03415",
+    "value": 0.9446747654477526,
+    "kind": "value",
+    "label": "query.q15[12].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03416",
+    "value": 609,
+    "kind": "value",
+    "label": "query.q15[13].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03417",
+    "value": 573,
+    "kind": "value",
+    "label": "query.q15[13].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03418",
+    "value": 18.936567164179106,
+    "kind": "pct",
+    "label": "query.q15[13].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03419",
+    "value": 18.388960205391527,
+    "kind": "pct",
+    "label": "query.q15[13].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03420",
+    "value": -0.5476069587875776,
+    "kind": "value",
+    "label": "query.q15[13].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03421",
+    "value": -2.46695160665012,
+    "kind": "value",
+    "label": "query.q15[13].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03422",
+    "value": 1.3717376890749648,
+    "kind": "value",
+    "label": "query.q15[13].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03423",
+    "value": 156,
+    "kind": "value",
+    "label": "query.q15[14].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03424",
+    "value": 135,
+    "kind": "value",
+    "label": "query.q15[14].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03425",
+    "value": 4.850746268656716,
+    "kind": "pct",
+    "label": "query.q15[14].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03426",
+    "value": 4.332477535301669,
+    "kind": "pct",
+    "label": "query.q15[14].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03427",
+    "value": -0.5182687333550478,
+    "kind": "value",
+    "label": "query.q15[14].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03428",
+    "value": -1.5489586435283067,
+    "kind": "value",
+    "label": "query.q15[14].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03429",
+    "value": 0.5124211768182112,
+    "kind": "value",
+    "label": "query.q15[14].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03430",
+    "value": 224,
+    "kind": "value",
+    "label": "query.q15[15].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03431",
+    "value": 233,
+    "kind": "value",
+    "label": "query.q15[15].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03432",
+    "value": 6.965174129353234,
+    "kind": "pct",
+    "label": "query.q15[15].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03433",
+    "value": 7.477535301668806,
+    "kind": "pct",
+    "label": "query.q15[15].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03434",
+    "value": 0.5123611723155717,
+    "kind": "value",
+    "label": "query.q15[15].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03435",
+    "value": -0.7631786790606977,
+    "kind": "value",
+    "label": "query.q15[15].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03436",
+    "value": 1.787901023691841,
+    "kind": "value",
+    "label": "query.q15[15].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03437",
+    "value": 26,
+    "kind": "value",
+    "label": "query.q15[16].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03438",
+    "value": 38,
+    "kind": "value",
+    "label": "query.q15[16].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03439",
+    "value": 0.8084577114427861,
+    "kind": "pct",
+    "label": "query.q15[16].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03440",
+    "value": 1.2195121951219512,
+    "kind": "pct",
+    "label": "query.q15[16].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03441",
+    "value": 0.41105448367916525,
+    "kind": "value",
+    "label": "query.q15[16].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03442",
+    "value": -0.08322005081782954,
+    "kind": "value",
+    "label": "query.q15[16].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03443",
+    "value": 0.9053290181761601,
+    "kind": "value",
+    "label": "query.q15[16].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03444",
+    "value": 1272,
+    "kind": "value",
+    "label": "query.q15[17].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03445",
+    "value": 1221,
+    "kind": "value",
+    "label": "query.q15[17].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03446",
+    "value": 39.55223880597015,
+    "kind": "pct",
+    "label": "query.q15[17].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03447",
+    "value": 39.18485237483954,
+    "kind": "pct",
+    "label": "query.q15[17].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03448",
+    "value": -0.3673864311306063,
+    "kind": "value",
+    "label": "query.q15[17].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03449",
+    "value": -2.7744345759258224,
+    "kind": "value",
+    "label": "query.q15[17].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03450",
+    "value": 2.03966171366461,
+    "kind": "value",
+    "label": "query.q15[17].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03451",
+    "value": 100,
+    "kind": "value",
+    "label": "query.q15[18].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03452",
+    "value": 107,
+    "kind": "value",
+    "label": "query.q15[18].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03453",
+    "value": 3.109452736318408,
+    "kind": "pct",
+    "label": "query.q15[18].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03454",
+    "value": 3.4338896020539154,
+    "kind": "pct",
+    "label": "query.q15[18].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03455",
+    "value": 0.3244368657355074,
+    "kind": "value",
+    "label": "query.q15[18].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03456",
+    "value": -0.5523168719717968,
+    "kind": "value",
+    "label": "query.q15[18].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03457",
+    "value": 1.2011906034428117,
+    "kind": "value",
+    "label": "query.q15[18].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03458",
+    "value": 393,
+    "kind": "value",
+    "label": "query.q15[19].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03459",
+    "value": 377,
+    "kind": "value",
+    "label": "query.q15[19].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03460",
+    "value": 12.220149253731343,
+    "kind": "pct",
+    "label": "query.q15[19].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03461",
+    "value": 12.098844672657252,
+    "kind": "pct",
+    "label": "query.q15[19].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03462",
+    "value": -0.12130458107409148,
+    "kind": "value",
+    "label": "query.q15[19].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03463",
+    "value": -1.7314292536216729,
+    "kind": "value",
+    "label": "query.q15[19].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03464",
+    "value": 1.48882009147349,
+    "kind": "value",
+    "label": "query.q15[19].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03465",
+    "value": 86,
+    "kind": "value",
+    "label": "query.q15[20].cases_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03466",
+    "value": 86,
+    "kind": "value",
+    "label": "query.q15[20].cases_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03467",
+    "value": 2.674129353233831,
+    "kind": "pct",
+    "label": "query.q15[20].prev_pct_s1_0",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03468",
+    "value": 2.7599486521181,
+    "kind": "pct",
+    "label": "query.q15[20].prev_pct_s1_1",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03469",
+    "value": 0.08581929888426924,
+    "kind": "value",
+    "label": "query.q15[20].diff_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03470",
+    "value": -0.7152816286743403,
+    "kind": "value",
+    "label": "query.q15[20].diff_lo_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03471",
+    "value": 0.8869202264428787,
+    "kind": "value",
+    "label": "query.q15[20].diff_hi_pts",
+    "basis": "full",
+    "origin": "query q15"
+  },
+  {
+    "id": "f03472",
+    "value": 4.595704358812382,
+    "kind": "pct",
+    "label": "query.q16[0].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03473",
+    "value": 5,
+    "kind": "value",
+    "label": "query.q16[0].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03474",
+    "value": 199,
+    "kind": "value",
+    "label": "query.q16[0].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03475",
+    "value": 126,
+    "kind": "count",
+    "label": "query.q16[0].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03476",
+    "value": 1,
+    "kind": "value",
+    "label": "query.q16[0].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03477",
+    "value": 1.010739102969046,
+    "kind": "pct",
+    "label": "query.q16[1].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03478",
+    "value": 12,
+    "kind": "value",
+    "label": "query.q16[1].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03479",
+    "value": 483,
+    "kind": "value",
+    "label": "query.q16[1].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03480",
+    "value": 126,
+    "kind": "count",
+    "label": "query.q16[1].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03481",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[1].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03482",
+    "value": 2.5268477574226154,
+    "kind": "pct",
+    "label": "query.q16[2].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03483",
+    "value": 9,
+    "kind": "value",
+    "label": "query.q16[2].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03484",
+    "value": 214,
+    "kind": "value",
+    "label": "query.q16[2].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03485",
+    "value": 67,
+    "kind": "count",
+    "label": "query.q16[2].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03486",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[2].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03487",
+    "value": 3.1585596967782688,
+    "kind": "pct",
+    "label": "query.q16[3].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03488",
+    "value": 8,
+    "kind": "value",
+    "label": "query.q16[3].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03489",
+    "value": 183,
+    "kind": "value",
+    "label": "query.q16[3].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03490",
+    "value": 69,
+    "kind": "count",
+    "label": "query.q16[3].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03491",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[3].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03492",
+    "value": 6.253948199620973,
+    "kind": "pct",
+    "label": "query.q16[4].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03493",
+    "value": 7,
+    "kind": "value",
+    "label": "query.q16[4].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03494",
+    "value": 141,
+    "kind": "value",
+    "label": "query.q16[4].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03495",
+    "value": 43,
+    "kind": "count",
+    "label": "query.q16[4].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03496",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[4].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03497",
+    "value": 3.2691092861655084,
+    "kind": "pct",
+    "label": "query.q16[5].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03498",
+    "value": 7,
+    "kind": "value",
+    "label": "query.q16[5].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03499",
+    "value": 136,
+    "kind": "value",
+    "label": "query.q16[5].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03500",
+    "value": 43,
+    "kind": "count",
+    "label": "query.q16[5].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03501",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[5].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03502",
+    "value": 2.7163613392293113,
+    "kind": "pct",
+    "label": "query.q16[6].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03503",
+    "value": 6,
+    "kind": "value",
+    "label": "query.q16[6].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03504",
+    "value": 223,
+    "kind": "value",
+    "label": "query.q16[6].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03505",
+    "value": 134,
+    "kind": "count",
+    "label": "query.q16[6].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03506",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[6].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03507",
+    "value": 20.720151610865443,
+    "kind": "pct",
+    "label": "query.q16[7].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03508",
+    "value": 2,
+    "kind": "value",
+    "label": "query.q16[7].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03509",
+    "value": 20,
+    "kind": "value",
+    "label": "query.q16[7].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03510",
+    "value": 16,
+    "kind": "count",
+    "label": "query.q16[7].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03511",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[7].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03512",
+    "value": 13.881869867340493,
+    "kind": "pct",
+    "label": "query.q16[8].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03513",
+    "value": 2,
+    "kind": "value",
+    "label": "query.q16[8].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03514",
+    "value": 22,
+    "kind": "value",
+    "label": "query.q16[8].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03515",
+    "value": 16,
+    "kind": "count",
+    "label": "query.q16[8].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03516",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[8].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03517",
+    "value": 22.89955780164245,
+    "kind": "pct",
+    "label": "query.q16[9].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03518",
+    "value": 2,
+    "kind": "value",
+    "label": "query.q16[9].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03519",
+    "value": 22,
+    "kind": "value",
+    "label": "query.q16[9].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03520",
+    "value": 16,
+    "kind": "count",
+    "label": "query.q16[9].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03521",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[9].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03522",
+    "value": 7.217308907138345,
+    "kind": "pct",
+    "label": "query.q16[10].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03523",
+    "value": 1,
+    "kind": "value",
+    "label": "query.q16[10].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03524",
+    "value": 16,
+    "kind": "value",
+    "label": "query.q16[10].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03525",
+    "value": 16,
+    "kind": "count",
+    "label": "query.q16[10].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03526",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[10].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03527",
+    "value": 22.994314592545802,
+    "kind": "pct",
+    "label": "query.q16[11].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03528",
+    "value": 1,
+    "kind": "value",
+    "label": "query.q16[11].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03529",
+    "value": 8,
+    "kind": "value",
+    "label": "query.q16[11].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03530",
+    "value": 8,
+    "kind": "count",
+    "label": "query.q16[11].largest_zero_code_n",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03531",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[11].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03532",
+    "value": 57.83322804801011,
+    "kind": "pct",
+    "label": "query.q16[12].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03533",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[12].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03534",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[12].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03535",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[12].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03536",
+    "value": 12.160454832596336,
+    "kind": "pct",
+    "label": "query.q16[13].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03537",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[13].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03538",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[13].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03539",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[13].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03540",
+    "value": 73.27858496525585,
+    "kind": "pct",
+    "label": "query.q16[14].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03541",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[14].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03542",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[14].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03543",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[14].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03544",
+    "value": 39.371446620341125,
+    "kind": "pct",
+    "label": "query.q16[15].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03545",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[15].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03546",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[15].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03547",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[15].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03548",
+    "value": 18.66708780795957,
+    "kind": "pct",
+    "label": "query.q16[16].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03549",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[16].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03550",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[16].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03551",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[16].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03552",
+    "value": 80.21162349968415,
+    "kind": "pct",
+    "label": "query.q16[17].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03553",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[17].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03554",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[17].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03555",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[17].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03556",
+    "value": 20.356917245735946,
+    "kind": "pct",
+    "label": "query.q16[18].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03557",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[18].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03558",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[18].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03559",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[18].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03560",
+    "value": 45.95704358812382,
+    "kind": "pct",
+    "label": "query.q16[19].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03561",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[19].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03562",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[19].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03563",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[19].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03564",
+    "value": 47.6310802274163,
+    "kind": "pct",
+    "label": "query.q16[20].overall_prev_pct",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03565",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[20].codes_with_zero_cases",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03566",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[20].patients_in_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03567",
+    "value": 0,
+    "kind": "value",
+    "label": "query.q16[20].surprising_zero_codes",
+    "basis": "full",
+    "origin": "query q16"
+  },
+  {
+    "id": "f03580",
+    "value": 306,
+    "kind": "count",
+    "label": "query.q17[0].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03581",
+    "value": 92.15686274509804,
+    "kind": "pct",
+    "label": "query.q17[0].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03582",
+    "value": 3.2679738562091507,
+    "kind": "pct",
+    "label": "query.q17[0].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03583",
+    "value": 0.32679738562091504,
+    "kind": "pct",
+    "label": "query.q17[0].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03584",
+    "value": 1.9607843137254901,
+    "kind": "pct",
+    "label": "query.q17[0].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03585",
+    "value": 2.287581699346405,
+    "kind": "pct",
+    "label": "query.q17[0].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03586",
+    "value": 7,
+    "kind": "count",
+    "label": "query.q17[0].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03587",
+    "value": 70.0,
+    "kind": "value",
+    "label": "query.q17[0].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03588",
+    "value": 456,
+    "kind": "count",
+    "label": "query.q17[1].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03589",
+    "value": 90.13157894736842,
+    "kind": "pct",
+    "label": "query.q17[1].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03590",
+    "value": 1.9736842105263157,
+    "kind": "pct",
+    "label": "query.q17[1].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03591",
+    "value": 0.43859649122807015,
+    "kind": "pct",
+    "label": "query.q17[1].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03592",
+    "value": 7.456140350877193,
+    "kind": "pct",
+    "label": "query.q17[1].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03593",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[1].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03594",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[1].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03595",
+    "value": 68.0,
+    "kind": "value",
+    "label": "query.q17[1].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03596",
+    "value": 764,
+    "kind": "count",
+    "label": "query.q17[2].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03597",
+    "value": 77.35602094240838,
+    "kind": "pct",
+    "label": "query.q17[2].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03598",
+    "value": 4.057591623036649,
+    "kind": "pct",
+    "label": "query.q17[2].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03599",
+    "value": 1.4397905759162304,
+    "kind": "pct",
+    "label": "query.q17[2].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03600",
+    "value": 16.8848167539267,
+    "kind": "pct",
+    "label": "query.q17[2].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03601",
+    "value": 0.2617801047120419,
+    "kind": "pct",
+    "label": "query.q17[2].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03602",
+    "value": 2,
+    "kind": "count",
+    "label": "query.q17[2].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03603",
+    "value": 62.0,
+    "kind": "value",
+    "label": "query.q17[2].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03604",
+    "value": 2122,
+    "kind": "count",
+    "label": "query.q17[3].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03605",
+    "value": 73.6569274269557,
+    "kind": "pct",
+    "label": "query.q17[3].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03606",
+    "value": 5.466540999057493,
+    "kind": "pct",
+    "label": "query.q17[3].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03607",
+    "value": 1.7436380772855797,
+    "kind": "pct",
+    "label": "query.q17[3].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03608",
+    "value": 19.132893496701225,
+    "kind": "pct",
+    "label": "query.q17[3].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03609",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[3].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03610",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[3].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03611",
+    "value": 63.0,
+    "kind": "value",
+    "label": "query.q17[3].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03612",
+    "value": 745,
+    "kind": "count",
+    "label": "query.q17[4].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03613",
+    "value": 49.395973154362416,
+    "kind": "pct",
+    "label": "query.q17[4].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03614",
+    "value": 6.442953020134229,
+    "kind": "pct",
+    "label": "query.q17[4].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03615",
+    "value": 0.5369127516778524,
+    "kind": "pct",
+    "label": "query.q17[4].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03616",
+    "value": 43.48993288590604,
+    "kind": "pct",
+    "label": "query.q17[4].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03617",
+    "value": 0.1342281879194631,
+    "kind": "pct",
+    "label": "query.q17[4].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03618",
+    "value": 1,
+    "kind": "count",
+    "label": "query.q17[4].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03619",
+    "value": 60.0,
+    "kind": "value",
+    "label": "query.q17[4].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03620",
+    "value": 100,
+    "kind": "count",
+    "label": "query.q17[5].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03621",
+    "value": 47.0,
+    "kind": "pct",
+    "label": "query.q17[5].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03622",
+    "value": 3.0,
+    "kind": "pct",
+    "label": "query.q17[5].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03623",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[5].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03624",
+    "value": 44.0,
+    "kind": "pct",
+    "label": "query.q17[5].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03625",
+    "value": 6.0,
+    "kind": "pct",
+    "label": "query.q17[5].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03626",
+    "value": 6,
+    "kind": "count",
+    "label": "query.q17[5].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03627",
+    "value": 46.0,
+    "kind": "value",
+    "label": "query.q17[5].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03628",
+    "value": 199,
+    "kind": "count",
+    "label": "query.q17[6].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03629",
+    "value": 42.71356783919598,
+    "kind": "pct",
+    "label": "query.q17[6].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03630",
+    "value": 11.557788944723619,
+    "kind": "pct",
+    "label": "query.q17[6].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03631",
+    "value": 0.5025125628140703,
+    "kind": "pct",
+    "label": "query.q17[6].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03632",
+    "value": 45.22613065326633,
+    "kind": "pct",
+    "label": "query.q17[6].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03633",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[6].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03634",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[6].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03635",
+    "value": 33.0,
+    "kind": "value",
+    "label": "query.q17[6].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03636",
+    "value": 30,
+    "kind": "count",
+    "label": "query.q17[7].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03637",
+    "value": 40.0,
+    "kind": "pct",
+    "label": "query.q17[7].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03638",
+    "value": 3.3333333333333335,
+    "kind": "pct",
+    "label": "query.q17[7].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03639",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[7].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03640",
+    "value": 56.666666666666664,
+    "kind": "pct",
+    "label": "query.q17[7].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03641",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[7].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03642",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[7].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03643",
+    "value": 44.0,
+    "kind": "value",
+    "label": "query.q17[7].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03644",
+    "value": 126,
+    "kind": "count",
+    "label": "query.q17[8].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03645",
+    "value": 38.88888888888889,
+    "kind": "pct",
+    "label": "query.q17[8].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03646",
+    "value": 5.555555555555555,
+    "kind": "pct",
+    "label": "query.q17[8].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03647",
+    "value": 5.555555555555555,
+    "kind": "pct",
+    "label": "query.q17[8].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03648",
+    "value": 50.0,
+    "kind": "pct",
+    "label": "query.q17[8].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03649",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[8].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03650",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[8].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03651",
+    "value": 55.0,
+    "kind": "value",
+    "label": "query.q17[8].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03652",
+    "value": 8,
+    "kind": "count",
+    "label": "query.q17[9].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03653",
+    "value": 37.5,
+    "kind": "pct",
+    "label": "query.q17[9].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03654",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[9].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03655",
+    "value": 12.5,
+    "kind": "pct",
+    "label": "query.q17[9].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03656",
+    "value": 50.0,
+    "kind": "pct",
+    "label": "query.q17[9].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03657",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[9].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03658",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[9].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03659",
+    "value": 31.0,
+    "kind": "value",
+    "label": "query.q17[9].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03660",
+    "value": 134,
+    "kind": "count",
+    "label": "query.q17[10].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03661",
+    "value": 35.07462686567165,
+    "kind": "pct",
+    "label": "query.q17[10].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03662",
+    "value": 5.223880597014925,
+    "kind": "pct",
+    "label": "query.q17[10].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03663",
+    "value": 0.7462686567164178,
+    "kind": "pct",
+    "label": "query.q17[10].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03664",
+    "value": 58.2089552238806,
+    "kind": "pct",
+    "label": "query.q17[10].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03665",
+    "value": 0.7462686567164178,
+    "kind": "pct",
+    "label": "query.q17[10].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03666",
+    "value": 1,
+    "kind": "count",
+    "label": "query.q17[10].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03667",
+    "value": 35.5,
+    "kind": "value",
+    "label": "query.q17[10].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03668",
+    "value": 16,
+    "kind": "count",
+    "label": "query.q17[11].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03669",
+    "value": 31.25,
+    "kind": "pct",
+    "label": "query.q17[11].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03670",
+    "value": 6.25,
+    "kind": "pct",
+    "label": "query.q17[11].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03671",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[11].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03672",
+    "value": 56.25,
+    "kind": "pct",
+    "label": "query.q17[11].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03673",
+    "value": 6.25,
+    "kind": "pct",
+    "label": "query.q17[11].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03674",
+    "value": 1,
+    "kind": "count",
+    "label": "query.q17[11].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03675",
+    "value": 15.0,
+    "kind": "value",
+    "label": "query.q17[11].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03676",
+    "value": 43,
+    "kind": "count",
+    "label": "query.q17[12].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03677",
+    "value": 30.23255813953488,
+    "kind": "pct",
+    "label": "query.q17[12].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03678",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[12].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03679",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[12].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03680",
+    "value": 67.44186046511628,
+    "kind": "pct",
+    "label": "query.q17[12].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03681",
+    "value": 2.3255813953488373,
+    "kind": "pct",
+    "label": "query.q17[12].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03682",
+    "value": 1,
+    "kind": "count",
+    "label": "query.q17[12].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03683",
+    "value": 13.0,
+    "kind": "value",
+    "label": "query.q17[12].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03684",
+    "value": 4,
+    "kind": "count",
+    "label": "query.q17[13].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03685",
+    "value": 25.0,
+    "kind": "pct",
+    "label": "query.q17[13].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03686",
+    "value": 25.0,
+    "kind": "pct",
+    "label": "query.q17[13].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03687",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[13].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03688",
+    "value": 50.0,
+    "kind": "pct",
+    "label": "query.q17[13].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03689",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[13].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03690",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[13].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03691",
+    "value": 40.0,
+    "kind": "value",
+    "label": "query.q17[13].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03692",
+    "value": 519,
+    "kind": "count",
+    "label": "query.q17[14].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03693",
+    "value": 24.084778420038536,
+    "kind": "pct",
+    "label": "query.q17[14].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03694",
+    "value": 3.4682080924855487,
+    "kind": "pct",
+    "label": "query.q17[14].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03695",
+    "value": 0.9633911368015413,
+    "kind": "pct",
+    "label": "query.q17[14].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03696",
+    "value": 71.48362235067437,
+    "kind": "pct",
+    "label": "query.q17[14].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03697",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[14].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03698",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[14].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03699",
+    "value": 53.0,
+    "kind": "value",
+    "label": "query.q17[14].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03700",
+    "value": 40,
+    "kind": "count",
+    "label": "query.q17[15].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03701",
+    "value": 20.0,
+    "kind": "pct",
+    "label": "query.q17[15].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03702",
+    "value": 5.0,
+    "kind": "pct",
+    "label": "query.q17[15].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03703",
+    "value": 2.5,
+    "kind": "pct",
+    "label": "query.q17[15].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03704",
+    "value": 72.5,
+    "kind": "pct",
+    "label": "query.q17[15].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03705",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[15].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03706",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[15].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03707",
+    "value": 26.5,
+    "kind": "value",
+    "label": "query.q17[15].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03708",
+    "value": 197,
+    "kind": "count",
+    "label": "query.q17[16].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03709",
+    "value": 18.274111675126903,
+    "kind": "pct",
+    "label": "query.q17[16].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03710",
+    "value": 4.060913705583756,
+    "kind": "pct",
+    "label": "query.q17[16].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03711",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[16].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03712",
+    "value": 77.66497461928934,
+    "kind": "pct",
+    "label": "query.q17[16].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03713",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[16].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03714",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[16].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03715",
+    "value": 45.0,
+    "kind": "value",
+    "label": "query.q17[16].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03716",
+    "value": 69,
+    "kind": "count",
+    "label": "query.q17[17].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03717",
+    "value": 17.391304347826086,
+    "kind": "pct",
+    "label": "query.q17[17].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03718",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[17].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03719",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[17].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03720",
+    "value": 82.6086956521739,
+    "kind": "pct",
+    "label": "query.q17[17].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03721",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[17].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03722",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[17].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03723",
+    "value": 36.0,
+    "kind": "value",
+    "label": "query.q17[17].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03724",
+    "value": 6,
+    "kind": "count",
+    "label": "query.q17[18].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03725",
+    "value": 16.666666666666664,
+    "kind": "pct",
+    "label": "query.q17[18].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03726",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[18].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03727",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[18].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03728",
+    "value": 83.33333333333334,
+    "kind": "pct",
+    "label": "query.q17[18].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03729",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[18].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03730",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[18].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03731",
+    "value": 37.5,
+    "kind": "value",
+    "label": "query.q17[18].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03732",
+    "value": 197,
+    "kind": "count",
+    "label": "query.q17[19].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03733",
+    "value": 14.720812182741117,
+    "kind": "pct",
+    "label": "query.q17[19].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03734",
+    "value": 8.629441624365482,
+    "kind": "pct",
+    "label": "query.q17[19].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03735",
+    "value": 3.5532994923857872,
+    "kind": "pct",
+    "label": "query.q17[19].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03736",
+    "value": 73.09644670050761,
+    "kind": "pct",
+    "label": "query.q17[19].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03737",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[19].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03738",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[19].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03739",
+    "value": 34.0,
+    "kind": "value",
+    "label": "query.q17[19].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03740",
+    "value": 34,
+    "kind": "count",
+    "label": "query.q17[20].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03741",
+    "value": 14.705882352941178,
+    "kind": "pct",
+    "label": "query.q17[20].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03742",
+    "value": 2.941176470588235,
+    "kind": "pct",
+    "label": "query.q17[20].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03743",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[20].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03744",
+    "value": 82.35294117647058,
+    "kind": "pct",
+    "label": "query.q17[20].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03745",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[20].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03746",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[20].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03747",
+    "value": 14.5,
+    "kind": "value",
+    "label": "query.q17[20].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03748",
+    "value": 30,
+    "kind": "count",
+    "label": "query.q17[21].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03749",
+    "value": 13.333333333333334,
+    "kind": "pct",
+    "label": "query.q17[21].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03750",
+    "value": 3.3333333333333335,
+    "kind": "pct",
+    "label": "query.q17[21].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03751",
+    "value": 3.3333333333333335,
+    "kind": "pct",
+    "label": "query.q17[21].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03752",
+    "value": 76.66666666666667,
+    "kind": "pct",
+    "label": "query.q17[21].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03753",
+    "value": 3.3333333333333335,
+    "kind": "pct",
+    "label": "query.q17[21].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03754",
+    "value": 1,
+    "kind": "count",
+    "label": "query.q17[21].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03755",
+    "value": 27.5,
+    "kind": "value",
+    "label": "query.q17[21].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03756",
+    "value": 41,
+    "kind": "count",
+    "label": "query.q17[22].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03757",
+    "value": 9.75609756097561,
+    "kind": "pct",
+    "label": "query.q17[22].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03758",
+    "value": 4.878048780487805,
+    "kind": "pct",
+    "label": "query.q17[22].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03759",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[22].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03760",
+    "value": 85.36585365853658,
+    "kind": "pct",
+    "label": "query.q17[22].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03761",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[22].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03762",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[22].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03763",
+    "value": 23.0,
+    "kind": "value",
+    "label": "query.q17[22].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03764",
+    "value": 67,
+    "kind": "count",
+    "label": "query.q17[23].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03765",
+    "value": 7.462686567164178,
+    "kind": "pct",
+    "label": "query.q17[23].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03766",
+    "value": 1.4925373134328357,
+    "kind": "pct",
+    "label": "query.q17[23].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03767",
+    "value": 1.4925373134328357,
+    "kind": "pct",
+    "label": "query.q17[23].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03768",
+    "value": 89.55223880597015,
+    "kind": "pct",
+    "label": "query.q17[23].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03769",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[23].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03770",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[23].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03771",
+    "value": 24.0,
+    "kind": "value",
+    "label": "query.q17[23].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03772",
+    "value": 20,
+    "kind": "count",
+    "label": "query.q17[24].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03773",
+    "value": 5.0,
+    "kind": "pct",
+    "label": "query.q17[24].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03774",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[24].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03775",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[24].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03776",
+    "value": 95.0,
+    "kind": "pct",
+    "label": "query.q17[24].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03777",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[24].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03778",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[24].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03779",
+    "value": 43.5,
+    "kind": "value",
+    "label": "query.q17[24].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03780",
+    "value": 43,
+    "kind": "count",
+    "label": "query.q17[25].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03781",
+    "value": 2.3255813953488373,
+    "kind": "pct",
+    "label": "query.q17[25].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03782",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[25].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03783",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[25].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03784",
+    "value": 83.72093023255815,
+    "kind": "pct",
+    "label": "query.q17[25].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03785",
+    "value": 13.953488372093023,
+    "kind": "pct",
+    "label": "query.q17[25].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03786",
+    "value": 6,
+    "kind": "count",
+    "label": "query.q17[25].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03787",
+    "value": 41.0,
+    "kind": "value",
+    "label": "query.q17[25].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03788",
+    "value": 16,
+    "kind": "count",
+    "label": "query.q17[26].n",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03789",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[26].pct_s5_1",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03790",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[26].pct_s5_2",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03791",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[26].pct_s5_3",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03792",
+    "value": 100.0,
+    "kind": "pct",
+    "label": "query.q17[26].pct_s5_4",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03793",
+    "value": 0.0,
+    "kind": "pct",
+    "label": "query.q17[26].pct_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03794",
+    "value": 0,
+    "kind": "count",
+    "label": "query.q17[26].n_s5_5",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03795",
+    "value": 39.0,
+    "kind": "value",
+    "label": "query.q17[26].median_age",
+    "basis": "full",
+    "origin": "query q17"
+  },
+  {
+    "id": "f03796",
     "value": 1,
     "kind": "value",
     "label": "report.issues.issues_total",
@@ -26504,7 +30176,7 @@
     "origin": "report"
   },
   {
-    "id": "f03314",
+    "id": "f03797",
     "value": 0,
     "kind": "value",
     "label": "report.issues.severity.critical",
@@ -26512,7 +30184,7 @@
     "origin": "report"
   },
   {
-    "id": "f03315",
+    "id": "f03798",
     "value": 0,
     "kind": "value",
     "label": "report.issues.severity.high",
@@ -26520,7 +30192,7 @@
     "origin": "report"
   },
   {
-    "id": "f03316",
+    "id": "f03799",
     "value": 0,
     "kind": "value",
     "label": "report.issues.severity.medium",
@@ -26528,7 +30200,7 @@
     "origin": "report"
   },
   {
-    "id": "f03317",
+    "id": "f03800",
     "value": 1,
     "kind": "value",
     "label": "report.issues.severity.low",
@@ -26536,7 +30208,7 @@
     "origin": "report"
   },
   {
-    "id": "f03318",
+    "id": "f03801",
     "value": 0,
     "kind": "value",
     "label": "report.issues.dimension.completeness",
@@ -26544,7 +30216,7 @@
     "origin": "report"
   },
   {
-    "id": "f03319",
+    "id": "f03802",
     "value": 0,
     "kind": "value",
     "label": "report.issues.dimension.validity",
@@ -26552,7 +30224,7 @@
     "origin": "report"
   },
   {
-    "id": "f03320",
+    "id": "f03803",
     "value": 0,
     "kind": "value",
     "label": "report.issues.dimension.consistency",
@@ -26560,7 +30232,7 @@
     "origin": "report"
   },
   {
-    "id": "f03321",
+    "id": "f03804",
     "value": 0,
     "kind": "value",
     "label": "report.issues.dimension.uniqueness",
@@ -26568,7 +30240,7 @@
     "origin": "report"
   },
   {
-    "id": "f03322",
+    "id": "f03805",
     "value": 0,
     "kind": "value",
     "label": "report.issues.dimension.integrity",
@@ -26576,7 +30248,7 @@
     "origin": "report"
   },
   {
-    "id": "f03323",
+    "id": "f03806",
     "value": 0,
     "kind": "value",
     "label": "report.issues.dimension.freshness",
@@ -26584,11 +30256,291 @@
     "origin": "report"
   },
   {
-    "id": "f03324",
+    "id": "f03807",
     "value": 1,
     "kind": "value",
     "label": "report.issues.dimension.privacy",
     "basis": "full",
     "origin": "report"
+  },
+  {
+    "id": "f03808",
+    "value": 159,
+    "kind": "count",
+    "label": "query.q18[0].n",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03809",
+    "value": 71,
+    "kind": "value",
+    "label": "query.q18[0].deaths",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03810",
+    "value": 44.65408805031446,
+    "kind": "pct",
+    "label": "query.q18[0].death_rate_pct",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03811",
+    "value": 38.0,
+    "kind": "value",
+    "label": "query.q18[0].median_age",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03812",
+    "value": 0.9401969873359279,
+    "kind": "value",
+    "label": "query.q18[0].smr",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03813",
+    "value": 0.7450715166673172,
+    "kind": "value",
+    "label": "query.q18[0].smr_lo",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03814",
+    "value": 1.1864235247503867,
+    "kind": "value",
+    "label": "query.q18[0].smr_hi",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03815",
+    "value": 505,
+    "kind": "count",
+    "label": "query.q18[1].n",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03816",
+    "value": 215,
+    "kind": "value",
+    "label": "query.q18[1].deaths",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03817",
+    "value": 42.57425742574257,
+    "kind": "pct",
+    "label": "query.q18[1].death_rate_pct",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03818",
+    "value": 27.0,
+    "kind": "value",
+    "label": "query.q18[1].median_age",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03819",
+    "value": 0.9707521379986546,
+    "kind": "value",
+    "label": "query.q18[1].smr",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03820",
+    "value": 0.849289638354021,
+    "kind": "value",
+    "label": "query.q18[1].smr_lo",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03821",
+    "value": 1.1095857889604233,
+    "kind": "value",
+    "label": "query.q18[1].smr_hi",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03822",
+    "value": 950,
+    "kind": "count",
+    "label": "query.q18[2].n",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03823",
+    "value": 489,
+    "kind": "value",
+    "label": "query.q18[2].deaths",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03824",
+    "value": 51.473684210526315,
+    "kind": "pct",
+    "label": "query.q18[2].death_rate_pct",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03825",
+    "value": 47.0,
+    "kind": "value",
+    "label": "query.q18[2].median_age",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03826",
+    "value": 0.971392050845571,
+    "kind": "value",
+    "label": "query.q18[2].smr",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03827",
+    "value": 0.8889987975108267,
+    "kind": "value",
+    "label": "query.q18[2].smr_lo",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03828",
+    "value": 1.061421589194526,
+    "kind": "value",
+    "label": "query.q18[2].smr_hi",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03829",
+    "value": 3192,
+    "kind": "count",
+    "label": "query.q18[3].n",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03830",
+    "value": 1878,
+    "kind": "value",
+    "label": "query.q18[3].deaths",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03831",
+    "value": 58.83458646616541,
+    "kind": "pct",
+    "label": "query.q18[3].death_rate_pct",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03832",
+    "value": 60.0,
+    "kind": "value",
+    "label": "query.q18[3].median_age",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03833",
+    "value": 0.9963332178622476,
+    "kind": "value",
+    "label": "query.q18[3].smr",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03834",
+    "value": 0.9522748152628601,
+    "kind": "value",
+    "label": "query.q18[3].smr_lo",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03835",
+    "value": 1.0424300476136479,
+    "kind": "value",
+    "label": "query.q18[3].smr_hi",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03836",
+    "value": 1526,
+    "kind": "count",
+    "label": "query.q18[4].n",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03837",
+    "value": 971,
+    "kind": "value",
+    "label": "query.q18[4].deaths",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03838",
+    "value": 63.63040629095675,
+    "kind": "pct",
+    "label": "query.q18[4].death_rate_pct",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03839",
+    "value": 66.0,
+    "kind": "value",
+    "label": "query.q18[4].median_age",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03840",
+    "value": 1.0344166490026259,
+    "kind": "value",
+    "label": "query.q18[4].smr",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03841",
+    "value": 0.9713564817176601,
+    "kind": "value",
+    "label": "query.q18[4].smr_lo",
+    "basis": "full",
+    "origin": "query q18"
+  },
+  {
+    "id": "f03842",
+    "value": 1.1015706631634328,
+    "kind": "value",
+    "label": "query.q18[4].smr_hi",
+    "basis": "full",
+    "origin": "query q18"
   }
 ]

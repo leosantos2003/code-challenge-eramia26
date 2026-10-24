@@ -1,23 +1,34 @@
 # Code Challenge ERAMIA-RS 2026
 
-Implementação reproduzível de 26 modelos lineares, probabilísticos, baseados em
+Implementação reproduzível de 38 modelos lineares, probabilísticos, baseados em
 vizinhança, árvores, *boosting*, SVM, redes neurais e ensemble. A relação completa
 e as configurações estão em [documentation.md](docs/documentation.md).
 
 O identificador é excluído do treinamento. As variáveis `sociodemografico4` e
 `sociodemografico5`, definidas como nominais no enunciado, recebem codificação
-one-hot; as demais recebem imputação numérica. Para regressão logística, SVM e
+one-hot por padrão (o ajuste de hiperparâmetros também testa target, ordinal e
+nativa, conforme o modelo); as demais recebem imputação numérica. Para regressão logística, SVM e
 MLP, as numéricas também são padronizadas. Essas transformações ficam dentro de
 cada pipeline, evitando vazamento entre os folds da validação cruzada.
 
 ## Preparação
 
-Requer Python 3.10 ou superior. Crie um ambiente virtual e instale as dependências:
+Requer Python 3.11 ou superior. Com [uv](https://docs.astral.sh/uv/), o ambiente
+é criado a partir de `pyproject.toml`/`uv.lock` (inclui o Optuna para ajuste de
+hiperparâmetros):
+
+```bash
+uv sync
+uv run python scripts/run_all.py
+```
+
+Sem uv, crie um ambiente virtual e instale as dependências de execução:
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r config/requirements.txt
+python -m pip install --no-deps fasterrisk  # fixa versões antigas sem precisar delas
 ```
 
 ## Executar todos os modelos com um comando
@@ -28,7 +39,7 @@ Com `data/final_treino_val.csv` no projeto:
 python scripts/run_all.py
 ```
 
-O comando faz validação cruzada estratificada de 5 folds para os 26 modelos, grava
+O comando faz validação cruzada estratificada de 5 folds para os 38 modelos, grava
 as probabilidades *out-of-fold* e então treina a versão final de cada pipeline
 usando todos os 6.332 registros. Os resultados comparáveis ficam em
 `artifacts/metrics.csv`; os pipelines ficam em `artifacts/models/`.
@@ -53,9 +64,30 @@ python scripts/run_all.py --folds 5 --output-dir artifacts
 ```
 
 O limiar de cada modelo é escolhido somente pelas probabilidades OOF, primeiro
-minimizando LR− e, em caso de empate, maximizando F1. Assim, não há acesso ao
+minimizando LR− entre os limiares com especificidade de pelo menos 2% e, em caso
+de empate, maximizando F1. O piso evita que a LR− no teste fique infinita quando
+nenhum sobrevivente cai abaixo do limiar (ver documentation.md). Assim, não há acesso ao
 conjunto de teste nem uso das suas classes. AUC-ROC é reportada com valor completo
 e arredondado a três casas, como solicitado no regulamento.
+
+## Ajustar hiperparâmetros com Optuna
+
+Cada modelo tem seus hiperparâmetros e seu espaço de busca em
+`src/models/<modelo>.py`. O ajuste maximiza a AUC-ROC média de uma validação
+cruzada estratificada:
+
+```bash
+uv run python scripts/tune.py --names lightgbm --n-trials 100   # um modelo
+uv run python scripts/tune.py --hours 8                         # todos, tempo compartilhado
+uv run python scripts/tune.py --show                            # melhores resultados
+uv run python scripts/tune.py --n-trials 0 --recheck-top 10     # reavaliar em folds novos
+```
+
+Os estudos ficam em `artifacts/tuning/optuna_studies.db` e são retomados na
+execução seguinte (`--fresh` recomeça os modelos indicados). Os melhores
+parâmetros, junto com a AUC da configuração atual para comparação, vão para
+`artifacts/tuning/best_params.json`; para adotá-los, copie `params` para os
+padrões de `build_<modelo>` e rode `scripts/run_all.py` de novo.
 
 ## Gerar a submissão quando `data/teste.csv` for liberado
 
@@ -96,3 +128,15 @@ python scripts/generate_charts.py --metrics artifacts/metrics.csv
 
 Esse comando sobrescreve os PNGs em `artifacts/figures/` e todo o conteúdo de
 `docs/graficos.md`; portanto, o painel não acumula resultados ou imagens antigas.
+
+## Atribuições
+
+- **TabPFN** (Prior Labs): os modelos `tabpfn` e `tabpfn_finetuned` usam por
+  padrão o TabPFN-3.5: *The TABPFN-3.5 Model is licensed by Prior Labs GmbH under
+  the TABPFN-3.5 Non-Commercial License.* Exige aceitar a licença uma vez (chave em
+  `TABPFN_TOKEN`; ver documentation.md). Com `model_version="v2"`: *Built with
+  TabPFN* (Apache 2.0 com atribuição).
+  O `tabpfn_finetuned` ajusta esses pesos aos dados de treino: a cópia ajustada é
+  uma versão modificada do TabPFN-3.5 e é declarada como tal.
+- **RealMLP** e **TabM** via [pytabkit](https://github.com/dholzmueller/pytabkit);
+  **TabICL**; encolhimento hierárquico via [imodels](https://github.com/csinva/imodels).

@@ -153,6 +153,33 @@ Leads not pursued:
 - When `teste.csv` arrives, compare its predictor distributions (age, `sociodemografico4` codes, flag counts) against this file before predicting.
 - Pairwise interactions among clinical flags (e.g. `dadoclin8`–`dadoclin11`, V 0.47) were screened but not modelled.
 
+## Follow-up questions
+
+### Do all clinical signs and comorbidities occur for both sexes and in every region?
+
+**By `sociodemografico1` (read as sex):** yes — all 21 flags occur in both groups; the rarest, `comorbidade3`, still has 26 cases where `sociodemografico1 = 0` and 38 where it is 1. Differences in prevalence are small: the largest is `dadoclin8` (51.3% vs. 43.8%, −7.5 points [−10.0, −5.1]), then `dadoclin1` (−6.0) and `dadoclin11` (−4.6). Among comorbidities, `comorbidade7` (4.6% vs. 8.0%) and `comorbidade4` (1.6% vs. 3.4%) are more common where `sociodemografico1 = 1`.
+
+**By `sociodemografico4` (read as region):** 9 of the 21 flags occur in every code. The other 12 are missing from at least one code, but almost always in codes too small to expect a case — e.g. `comorbidade3` (1.0% overall) has no case in 12 codes covering 483 patients. Only one gap is unlikely by chance (probability of zero cases under 1% given the overall rate): `dadoclin4` (4.6% overall) never occurs among the 126 patients of code 8.
+
+*Evidence:* all 6,332 patients · clearly for the sex comparison · possibly for the `dadoclin4` / code 8 gap — 21 flags × 27 codes were screened, so one sub-1% gap can be chance
+
+**What it means:** no flag looks structurally unrecorded for a sex or region, so the features mean the same thing across groups. The code 8 gap is the one place where a region may not record `dadoclin4`; a tree model could learn "code 8 ⇒ no `dadoclin4`", which only matters if the test set shows the same gap.
+
+### Can the `sociodemografico4` codes be matched to Brazilian states (UFs)?
+
+Partly. Read against general knowledge of Brazil's demography (no external data was loaded), the race mix per code fits one hypothesis well: **the 27 codes are the UF abbreviations in alphabetical order** (1 = AC, 2 = AL, … 18 = PR, 19 = RJ, … 23 = RS, 24 = SC, 25 = SE, 26 = SP, 27 = TO).
+
+- **Strong anchors (large and distinctive):** the four codes with the highest share of `sociodemografico5 = 1` (read as *branca*) are 23 (92%, 306 patients), 24 (90%, 456), 18 (77%, 764) and 26 (74%, 2,122) — RS, SC, PR and SP under the hypothesis, Brazil's four whitest states, with SP the largest group. Code 11 (MG) is evenly split, 49% *branca* and 43% *parda*; code 19 (RJ) has the highest *preta* share among the larger codes, 11.6%.
+- **Supporting signals:** the *indígena* code is most frequent in code 3 (6 of 43 patients; AM) and code 12 (6 of 100; MS), the two states known for large indigenous populations. Code 5 (BA) has 8.6% *preta*.
+- **Not identifiable on their own:** most other codes are predominantly *parda*, a profile shared by most North and Northeast states, and several are tiny (code 22 has 4 patients, code 4 has 6, code 15 has 8). The data only shows they are *consistent* with the hypothesis; their names come from the ordering, not from evidence of their own.
+- **Alternative ruled out:** ordering by full state name would put SP at 25 and RS at 21; codes 25 and 21 have only 15% and 40% *branca*.
+
+The age profile also differs sharply by region: median age is 62 to 70 in codes 18, 23, 24 and 26 but 13 to 15 in codes 20, 25 and 16 — the sample is not population-proportional across states.
+
+*Evidence:* all 6,332 patients · likely for the ordering hypothesis (several independent anchors agree) · possibly for any single small code
+
+**What it means:** knowing the names does not change the models — the codes already work as categories. It would only matter for joining external state-level data, which works against the challenge's deliberate anonymization.
+
 ## Appendix
 
 ### How the data was read

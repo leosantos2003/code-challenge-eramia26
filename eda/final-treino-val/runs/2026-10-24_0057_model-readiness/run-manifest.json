@@ -229,6 +229,38 @@
     },
     "tables/quality-scorecard.csv": {
       "origin": "report"
+    },
+    "tables/q15.csv": {
+      "origin": "query q15",
+      "label": "Prevalence of each clinical sign and comorbidity by sociodemografico1 (read as sex), with difference in points and 95% interval",
+      "basis": "full",
+      "rows": 21,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q16.csv": {
+      "origin": "query q16",
+      "label": "Per clinical sign / comorbidity: sociodemografico4 codes where it never occurs, and how many of those zeros are surprising given the overall prevalence (chance of zero below 1%)",
+      "basis": "full",
+      "rows": 21,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q17.csv": {
+      "origin": "query q17",
+      "label": "Per sociodemografico4 code: patients, share of each sociodemografico5 code (read as IBGE race/colour) and median age, ordered by share of code 1",
+      "basis": "full",
+      "rows": 27,
+      "count_column": "n",
+      "masked": {}
+    },
+    "tables/q18.csv": {
+      "origin": "query q18",
+      "label": "Death rate and age-standardised mortality ratio per macro-region, with sociodemografico4 codes mapped by the inferred alphabetical-UF ordering",
+      "basis": "full",
+      "rows": 5,
+      "count_column": null,
+      "masked": {}
     }
   },
   "charts": {
@@ -314,6 +346,9 @@
     "queries/q12.sql",
     "queries/q13.sql",
     "queries/q14.sql",
+    "queries/q15.sql",
+    "queries/q16.sql",
+    "queries/q17.sql",
     "relations.json",
     "report.html",
     "report.md",
@@ -334,6 +369,9 @@
     "tables/q12.csv",
     "tables/q13.csv",
     "tables/q14.csv",
+    "tables/q15.csv",
+    "tables/q16.csv",
+    "tables/q17.csv",
     "tables/quality-scorecard.csv",
     "tables/relations-s1-matrix.csv",
     "tables/relations-s1.csv"

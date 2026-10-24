@@ -1,7 +1,7 @@
 # Documentação técnica - Code Challenge ERAMIA-RS 2026
 
 Este projeto implementa uma solução reproduzível para o desafio de predição de
-óbito em pacientes hospitalizados. São treinados e comparados 26 modelos,
+óbito em pacientes hospitalizados. São treinados e comparados 38 modelos,
 abrangendo os seis sugeridos no regulamento e alternativas lineares,
 probabilísticas, de vizinhança, árvores, *boosting*, EBM, *stacking*, regras,
 densidade, anomalia e um modelo fundacional tabular.
@@ -23,13 +23,18 @@ a classe positiva (óbito, classe `1`); `desfecho` é sempre calculado como
 │   ├── thresholds.json
 │   ├── threshold_details.csv
 │   ├── oof_<modelo>.csv
+│   ├── tuning/
+│   │   ├── best_params.json    # Melhores parâmetros por modelo (scripts/tune.py)
+│   │   └── optuna_studies.db   # Estudos Optuna retomáveis (fora do git)
 │   ├── figures/
 │   │   ├── auc_roc_oof.png
 │   │   ├── lr_negative.png
 │   │   └── f1_score.png
 │   └── models/<modelo>.joblib
+├── pyproject.toml              # Projeto e dependências para uv (inclui Optuna)
+├── uv.lock                     # Versões travadas pelo uv
 ├── config/
-│   └── requirements.txt        # Dependências Python
+│   └── requirements.txt        # Dependências de execução para pip
 ├── data/
 │   └── final_treino_val.csv   # Dados rotulados disponibilizados pela competição
 ├── docs/
@@ -37,6 +42,7 @@ a classe positiva (óbito, classe `1`); `desfecho` é sempre calculado como
 │   └── graficos.md             # Painel visual gerado automaticamente
 ├── scripts/
 │   ├── run_all.py              # Executa todos os modelos e atualiza os gráficos
+│   ├── tune.py                 # Ajuste de hiperparâmetros com Optuna
 │   ├── train.py                # Treina, valida e salva os modelos
 │   ├── predict.py              # Produz o CSV de submissão
 │   └── generate_charts.py      # Cria os gráficos e substitui docs/graficos.md
@@ -44,10 +50,20 @@ a classe positiva (óbito, classe `1`); `desfecho` é sempre calculado como
 │   ├── config.py              # Constantes, rótulos e configuração dos gráficos
 │   ├── data.py                # Leitura, validação e especificação das colunas
 │   ├── preprocessing.py       # Imputação, one-hot encoding e padronização
-│   ├── models.py              # Fábrica dos 26 pipelines de ML
-│   ├── experimental_models.py # RuleFit-like, densidade e anomalia
+│   ├── age_features.py        # Faixas etárias e curva (splines) da idade
+│   ├── encodings.py           # Codificações das nominais e opções de ajuste
+│   ├── feature_weighting.py   # Pesos aprendidos para modelos de distância
+│   ├── uf_features.py         # Atributos opcionais derivados da UF
+│   ├── models/                # Um arquivo por modelo (38) + registro
+│   │   ├── __init__.py        # MODELS, make_model, suggest_params
+│   │   ├── _common.py         # Pipelines de pré-processamento compartilhados
+│   │   ├── _estimators.py     # Adaptadores de densidade e anomalia
+│   │   ├── logistic_regression.py
+│   │   └── ...                # um <modelo>.py para cada nome de MODEL_NAMES
+│   ├── experimental_models.py # Compatibilidade com modelos salvos antigos
 │   ├── metrics.py             # AUC-ROC, LR−, F1 e seleção de limiar
 │   ├── training.py            # Validação cruzada e ajuste final
+│   ├── tuning.py              # Estudos Optuna, poda e agendador adaptativo
 │   ├── artifacts.py           # Persistência e leitura dos artefatos
 │   └── visualization.py       # Gráficos PNG e atualização de graficos.md
 └── ...                         # Diretórios locais de ferramentas do ambiente
@@ -60,9 +76,28 @@ as decisões de validação necessárias para gerar uma submissão reproduzível
 
 O código foi separado por responsabilidade. `data.py` concentra o contrato dos
 CSV e impede que detalhes de leitura se espalhem pela aplicação. As
-transformações de atributos ficam em `preprocessing.py`, enquanto `models.py`
-contém a configuração dos 26 estimadores. Os modelos que precisam adaptar uma
-interface não supervisionada a probabilidades ficam em experimental_models.py.
+transformações de atributos ficam em `preprocessing.py`, enquanto `src/models/`
+tem um arquivo por estimador. Cada `src/models/<modelo>.py` define:
+
+- `build_<modelo>(spec, random_state, **hiperparâmetros)`: monta o pipeline com o
+  pré-processamento; os valores padrão dos argumentos são a configuração atual,
+  descrita na tabela abaixo;
+- `suggest_<modelo>_params(trial)`: o espaço de busca do Optuna para esses
+  hiperparâmetros, devolvendo um `dict` aceito por `build_<modelo>`.
+
+`src/models/__init__.py` registra os 38 modelos em `MODELS` e expõe
+`make_model(nome, spec, random_state, **params)` e `suggest_params(nome, trial)`.
+Um ajuste com Optuna fica, por exemplo:
+
+```python
+params = suggest_params("lightgbm", trial)
+model = make_model("lightgbm", spec, random_state=seed, **params)
+```
+
+Os adaptadores que convertem densidades e detectores de anomalia em
+probabilidades ficam em `src/models/_estimators.py`; o RuleFit-like fica no
+próprio arquivo. `src/experimental_models.py` apenas reexporta essas classes para
+que os modelos salvos antes desta organização continuem carregando.
 As regras de avaliação e
 limiar ficam isoladas em `metrics.py`; `training.py` orquestra os folds sem saber
 como os arquivos são gravados; `artifacts.py` centraliza essa persistência.
@@ -78,6 +113,10 @@ ergonômica: sem argumentos, usa `data/final_treino_val.csv`, grava em
 `artifacts/` e atualiza `docs/graficos.md`.
 
 ## Dados e validações de entrada
+
+A fonte provável dos dados (SIVEP-Gripe, COVID-19 em UTI) e o significado
+inferido de cada variável estão em [fonte_dos_dados.md](fonte_dos_dados.md),
+com o grau de confiança e os limites de uso impostos pelo regulamento.
 
 O treinamento espera uma coluna de identificação (`ID` ou `id`) e uma coluna de
 alvo (`DESFECHO` ou `desfecho`). A leitura não diferencia maiúsculas de
@@ -101,7 +140,7 @@ calculados apenas nos dados de treinamento daquele fold.
 
 | Grupo de variáveis | Tratamento |
 |---|---|
-| `sociodemografico4`, `sociodemografico5` | Imputação pela moda e codificação one-hot, pois são nominais. |
+| `sociodemografico4`, `sociodemografico5` | Imputação pela moda e codificação one-hot (padrão), pois são nominais; ver "Codificação das nominais". |
 | CatBoost e TabICL | Imputação e preservação das categorias como texto, para tratamento nativo. |
 | Variáveis binárias e quantitativas | Imputação pela mediana. |
 | Regressão logística, SVM e MLP | Padronização das preditoras numéricas após a imputação. |
@@ -110,6 +149,91 @@ calculados apenas nos dados de treinamento daquele fold.
 O codificador one-hot ignora níveis categóricos inéditos no teste, em vez de
 interromper a submissão. Isso é importante porque o conjunto de teste pode ter
 uma categoria que não apareceu no treino.
+
+### Codificação das nominais
+
+A codificação das nominais é um hiperparâmetro (`categorical_encoding`) de cada
+modelo, definido em `src/encodings.py`. O padrão continua `"one_hot"`; as demais
+opções só existem nos modelos para os quais fazem sentido:
+
+| Codificação | O que faz | Modelos |
+|---|---|---|
+| `one_hot` | Uma coluna 0/1 por categoria | Todos (único para Bernoulli NB) |
+| `target` | Proporção de óbitos da categoria, suavizada (`target_smooth`), com validação cruzada interna para não vazar o rótulo da própria linha | Todos, exceto Bernoulli NB |
+| `ordinal` | Um inteiro arbitrário por categoria | Modelos de árvores (incluindo RuleFit, EBM e Isolation Forest) |
+| `native` | Inteiros declarados como categóricos ao estimador, que agrupa as categorias a cada divisão | Hist. Gradient Boosting, LightGBM e XGBoost |
+
+CatBoost e TabICL continuam com o tratamento nativo próprio. No stacking, a
+codificação vale para os três modelos de base. Categorias inéditas no teste
+são ignoradas (`one_hot`), viram −1 (`ordinal`), ausente (`native`) ou a média
+geral (`target`).
+
+Com os hiperparâmetros padrão e validação cruzada repetida (5 folds × 5
+repetições), `native` melhorou LightGBM (+0,002 de AUC) e XGBoost (+0,001), e
+`target` melhorou KNN (+0,006), em que as dezenas de colunas one-hot dominavam
+as distâncias. Nos demais modelos testados, as diferenças ficaram dentro do ruído.
+
+### Atributos derivados da idade (opcionais)
+
+A mortalidade tem forma de U na idade: cerca de 37% até 1 ano, 24% entre 5 e 11
+anos, subindo até perto de 90% acima dos 90. `src/age_features.py` oferece
+`age_feature`:
+
+| `age_feature` | O que acrescenta |
+|---|---|
+| `"none"` (padrão) | nada; só a idade como número |
+| `"faixas"` | `faixa_etaria`, nominal com 12 faixas (≤1, 2–4, 5–11, 12–17, 18–29, 30–39, …, 80–89, 90+) |
+| `"spline"` | 9 colunas de B-splines cúbicas da idade, com nós fixos em 0, 5, 18, 40, 60, 80 e 102 anos |
+
+A opção só existe nos modelos lineares, de distância, de densidade, na MLP e
+(apenas `faixas`) no Bernoulli NB, que lê toda entrada como 0/1 e não enxergava a
+idade. Com os padrões e validação cruzada repetida (5 × 5), a curva melhorou KNN
+(+0,020 de AUC), MLP (+0,005) e logística (+0,003), e as faixas melhoraram o
+Bernoulli NB (+0,034). Nos modelos de árvores, ambas pioraram a AUC, pois as
+árvores já dividem a idade onde precisam; por isso não recebem a opção. Interações
+(idade × comorbidade, idade × sexo) e contagens de comorbidades ou sinais clínicos
+também foram testadas e não ajudaram.
+
+### Pesos de atributos para modelos de distância (opcional)
+
+KNN, KDE e mistura gaussiana tratam todas as colunas padronizadas como igualmente
+importantes. Com `feature_weighting="coef"` (`src/feature_weighting.py`), um passo
+após o pré-processamento ajusta, só no treino, uma regressão logística com
+regularização `weighting_C` e multiplica cada coluna pelo valor absoluto do seu
+coeficiente (normalizado para média 1). Em validação cruzada repetida (5 × 2):
+
+| Modelo | AUC sem pesos | Com pesos (`weighting_C = 1`) |
+|---|---|---|
+| KDE | 0,630 | 0,725 (+0,095) |
+| Mistura gaussiana | 0,594 | 0,663 (+0,069) |
+| KNN | 0,699 | 0,720 (+0,021) |
+
+No SVM RBF não houve ganho (a largura do kernel já é ajustada), e NCA ficou
+abaixo dos pesos com custo cem vezes maior; nenhum dos dois foi adotado. No KNN,
+pesos e a curva da idade não se somam: os pesos já dão à idade a importância dela.
+
+### Atributos derivados da UF (opcionais)
+
+`src/uf_features.py` pode acrescentar ao pipeline um atributo calculado a partir
+de `sociodemografico4`. O enunciado não nomeia as UFs; a EDA inferiu que os
+códigos 1–27 seguem as siglas em ordem alfabética (1 AC … 27 TO), e os valores
+dependem dessa inferência.
+
+| `uf_feature` | Coluna acrescentada | Fonte |
+|---|---|---|
+| `"none"` (padrão) | nenhuma | — |
+| `"regiao"` | `regiao_uf`, nominal (one-hot) | Divisão regional do IBGE |
+| `"expectativa_vida"` | `expectativa_vida_uf`, numérica | Expectativa de vida ao nascer, IBGE, 2022 |
+
+Como cada atributo é função fixa da UF, ele não acrescenta informação: só
+permite que as árvores agrupem UFs semelhantes numa divisão. Em validação
+cruzada repetida (5 folds × 5 repetições), o ganho foi de cerca de 0,001 a 0,002
+de AUC (medido em Hist. Gradient Boosting e LightGBM), abaixo da faixa de
+empate de 0,010. Por isso `uf_feature` é um hiperparâmetro de todos os modelos
+ajustáveis (o Dummy fica de fora), com padrão `"none"`, e a escolha fica com o
+ajuste de hiperparâmetros, modelo a modelo. No CatBoost, `regiao_uf` entra como
+nominal nativa; no stacking, a opção vale para os três modelos de base. Um código
+de UF desconhecido vira ausente e é imputado, sem interromper a predição.
 
 ## Modelos implementados
 
@@ -121,20 +245,32 @@ reproduzível.
 | `dummy_classifier` | Dummy Classifier | Baseline que retorna a prevalência observada da classe. |
 | `logistic_regression` | `LogisticRegression` | `C=0.7`, até 2.000 iterações. |
 | `logistic_elastic_net` | Regressão logística Elastic Net | `saga`, `l1_ratio=0.5`, até 5.000 iterações. |
+| `logistic_random_intercept` | Logística com intercepto aleatório por UF | Bloco one-hot da UF multiplicado por `state_scale=0.5` antes de uma logística L2 (`C=0.7`): estimativa MAP de um modelo misto, que aproxima as UFs pequenas da média geral. |
+| `risk_score` | Escore de risco clínico (FasterRisk) | Até 10 itens binários (sinais, comorbidades, limiares de idade, região, raça) com pontos inteiros de −5 a 5; `score_card()` mostra a tabela. |
+| `symbolic_regression` | Regressão simbólica (PySR) | Busca evolutiva de uma fórmula `f(x)` com perda logística; probabilidade = sigmoide de `f`; numéricas padronizadas, nominais por target encoding. |
 | `lda` | Linear Discriminant Analysis | Solucionador `lsqr` com *shrinkage* automático. |
 | `qda` | Quadratic Discriminant Analysis | Regularização de covariância `reg_param=0.1`. |
 | `bernoulli_nb` | Bernoulli Naive Bayes | Suavização `alpha=1.0`. |
+| `aode` | AODE (Averaged One-Dependence Estimators) | Média de modelos em que cada atributo é "pai" dos demais; idade em 12 faixas, suavização `alpha=1`, pais com pelo menos 30 ocorrências. Implementação própria. |
 | `knn` | K-Nearest Neighbors | 51 vizinhos, pesos por distância. |
 | `decision_tree` | `DecisionTreeClassifier` | Entropia, profundidade máxima 7, pelo menos 20 amostras por folha. |
+| `hs_decision_tree` | Árvore com encolhimento hierárquico (`imodels`) | Mesma árvore (entropia, profundidade 7, 20 por folha) com predições dos nós puxadas para as dos ancestrais (`reg_param=50`). |
 | `random_forest` | `RandomForestClassifier` | 400 árvores, `max_features=sqrt`, pelo menos 5 amostras por folha. |
+| `hs_random_forest` | Random Forest com encolhimento hierárquico (`imodels`) | 400 árvores, 2 amostras por folha, `reg_param=10`. |
 | `extra_trees` | `ExtraTreesClassifier` | 500 árvores, `max_features=sqrt`, pelo menos 4 amostras por folha. |
 | `gradient_boosting` | `GradientBoostingClassifier` | 250 estimadores, taxa 0,03, profundidade 2, subamostragem 0,85. |
 | `rulefit_like` | Ensemble RuleFit-like | Regras de folhas de 120 árvores de boosting e regressão logística L1. |
+| `figs` | FIGS (`imodels`) | Soma de poucas árvores rasas crescidas juntas, até 20 divisões no total. |
 | `hist_gradient_boosting` | `HistGradientBoostingClassifier` | 300 iterações, taxa 0,04, até 15 folhas. |
-| `xgboost` | `XGBClassifier` | 400 árvores rasas, regularização e método `hist`. |
+| `xgboost` | `XGBClassifier` | 400 árvores rasas, regularização e método `hist`. Com `objective="pairwise"`, treina como ranqueador (perda logística par a par sobre todos os pacientes), um substituto direto da AUC. |
 | `lightgbm` | `LGBMClassifier` | 400 árvores, 15 folhas e regularização L2. |
 | `catboost` | `CatBoostClassifier` | 400 iterações, tratamento nativo das nominais. |
+| `bart` | BART (`stochtree`) | 200 árvores com prior bayesiano de profundidade (`alpha=0.95`, `beta=2`), 10 iterações GFR e 100 amostras MCMC, ligação probit. |
 | `tabicl` | TabICL | Modelo fundacional tabular pré-treinado, quatro visões do conjunto e seleção automática de dispositivo. |
+| `tabpfn` | TabPFN | Modelo fundacional pré-treinado; pesos v3.5 (licença não comercial, exige `TABPFN_TOKEN`) por padrão, 8 visões, nominais declaradas; GPU quando disponível. |
+| `tabpfn_finetuned` | TabPFN com ajuste fino (`tabpfn.finetuning`) | Pesos v3.5 ajustados no treino de cada fold (AdamW, taxa 1e-4, até 30 épocas, parada antecipada pela AUC numa validação interna de 10%); GPU. Em 5 folds não superou o TabPFN sem ajuste (+0,0003 com 1e-4; taxas maiores pioraram). |
+| `realmlp` | RealMLP (`pytabkit`) | MLP com embeddings periódicos e padrões "TD" meta-aprendidos; GPU quando disponível. |
+| `tabm` | TabM (`pytabkit`) | Ensemble eficiente de MLPs (BatchEnsemble) com padrões da biblioteca; GPU quando disponível. |
 | `svm_rbf` | `SVC` calibrado | Kernel RBF, `C=1.0`, calibração sigmoidal interna de 3 folds para disponibilizar probabilidades. |
 | `linear_svm_calibrated` | `LinearSVC` calibrado | `C=0.7`, calibração sigmoidal interna de 3 folds. |
 | `mlp` | `MLPClassifier` | Duas camadas ocultas (64, 32), parada antecipada e até 500 iterações. |
@@ -155,6 +291,55 @@ validação adicional.
 O SVM recebe uma etapa explícita de calibração; assim, `predict_proba` produz
 probabilidades apropriadas para AUC-ROC e para o arquivo de submissão.
 
+**Licença do TabPFN.** O padrão é o TabPFN-3.5: em 5 folds, AUC 0,7379 contra
+0,7361 do TabPFN-2 (+0,0019 ± 0,0009, melhor nos 5 folds). Os pesos têm licença
+não comercial, que permite "academic research" e "internal benchmarking" (§1(c)
+da licença do TabPFN-3.5), e exigem aceitar a licença uma vez. No Windows, o
+login pelo navegador do pacote falha (`select()` no console), então:
+
+1. aceite a licença em https://ux.priorlabs.ai/account/licenses e copie a chave
+   de API da conta;
+2. grave-a para o usuário: `[Environment]::SetEnvironmentVariable("TABPFN_TOKEN", "<chave>", "User")`;
+3. abra um terminal novo (os terminais do VS Code só veem a variável depois de
+   reiniciar o VS Code) e rode qualquer ajuste do TabPFN uma vez; a chave fica em
+   cache em `~/.cache/tabpfn/auth_token` e a variável deixa de ser necessária.
+
+Atribuição exigida: "The TABPFN-3.5 Model is licensed by Prior Labs GmbH under
+the TABPFN-3.5 Non-Commercial License." Sem a licença, use
+`model_version="v2"` (Apache 2.0 com atribuição, sem login).
+
+**AUC como objetivo (XGBoost).** Todos os modelos minimizam a log-loss e só
+indiretamente ordenam bem; a AUC é a fração de pares óbito × cura ordenados
+corretamente. Com `objective="pairwise"`, o XGBoost treina um ranqueador
+(`rank:pairwise`, pares sorteados na lista toda) com todos os pacientes num único
+grupo. Como o gradiente é normalizado pelo grupo, a hessiana por paciente é
+minúscula e o `min_child_weight` usual (10) impede qualquer divisão; por isso esse
+modo usa `pairwise_min_child_weight` (padrão 0,001). Com os demais padrões, a AUC
+ficou 0,002 abaixo da log-loss; a escolha fica com o ajuste. O LightGBM não recebe
+a opção: seus ranqueadores otimizam NDCG, que privilegia o topo da lista, e não a
+AUC.
+
+**Regressão simbólica e escore de risco.** O PySR roda em Julia, instalada
+automaticamente pelo `juliacall` na primeira execução (cerca de 1,5 minuto). O
+`fasterrisk` 0.1.10 fixa versões antigas (scikit-learn 1.2, numpy < 2, pandas
+1.5) sem precisar delas; `pyproject.toml` substitui essas exigências pelas faixas
+do projeto (`[tool.uv] override-dependencies`), e `src/models/risk_score.py`
+corrige em tempo de execução a única chamada incompatível com numpy 2
+(`tostring` → `tobytes`).
+
+**GPU.** TabPFN, TabICL, RealMLP e TabM usam a GPU NVIDIA quando o PyTorch a
+detecta. `pyproject.toml` instala o PyTorch com CUDA 13.2, que também funciona
+em CPU, só que mais devagar (RealMLP e TabPFN principalmente).
+
+### Pendências
+
+- **Seleção de ensemble de Caruana:** sobre as probabilidades OOF dos modelos
+  ajustados, adicionar gulosamente (com repetição) o modelo que mais aumenta a
+  AUC da média. É o núcleo dos ensembles do AutoGluon, que lideram o TabArena, e
+  deve substituir o stacking fixo de três modelos com hiperparâmetros padrão.
+  Como o XGBoost com `objective="pairwise"` devolve escores não calibrados, a
+  média deve ser feita sobre postos (ranks), não sobre probabilidades.
+
 ## Fluxo de treinamento e validação
 
 Execute o treinamento completo com um único comando:
@@ -163,7 +348,7 @@ Execute o treinamento completo com um único comando:
 python scripts/run_all.py
 ```
 
-O processo executa o seguinte fluxo para cada um dos 26 modelos:
+O processo executa o seguinte fluxo para cada um dos 38 modelos:
 
 ```text
 CSV de treino rotulado
@@ -206,9 +391,22 @@ O projeto reproduz as três métricas definidas no regulamento:
 Cada modelo tem seu limiar selecionado exclusivamente nas probabilidades OOF:
 
 1. são avaliados os valores únicos de probabilidade como candidatos;
-2. escolhe-se o menor LR−;
-3. em empate, escolhe-se o maior F1;
-4. persistindo o empate, usa-se o maior limiar, uma escolha determinística.
+2. descartam-se os limiares com especificidade OOF abaixo de 2%
+   (`THRESHOLD_MIN_SPECIFICITY` em `src/config.py`);
+3. escolhe-se o menor LR−;
+4. em empate, escolhe-se o maior F1;
+5. persistindo o empate, usa-se o maior limiar, uma escolha determinística.
+
+**Por que o piso de especificidade.** Sem ele, o menor LR− OOF era sempre obtido
+com sensibilidade 1 e especificidade entre 0,04% e 1,2% (o XGBoost acertava 15
+dos 2.708 sobreviventes). No teste, com cerca de 690 sobreviventes, isso deixa
+poucos verdadeiros negativos: um óbito abaixo do limiar já eleva a LR−, e nenhum
+sobrevivente abaixo dele a torna infinita, o pior valor do ranking. Em 400
+simulações por modelo (XGBoost, logística, CatBoost e Hist. GB), escolhendo o
+limiar em 4.727 linhas OOF e avaliando em outras 1.605, a regra antiga teve LR−
+infinita em até 1,75% dos casos; com o piso de 2%, nenhum caso infinito, LR−
+mediana entre 0,12 e 0,19 e F1 praticamente igual. Limiares por sensibilidade
+fixa (0,95) ou pelo índice de Youden dão LR− mediana de 0,23 a 0,47.
 
 Essa abordagem não utiliza os rótulos do conjunto de teste final. O limiar salvo
 em `artifacts/thresholds.json` é reutilizado sem alteração no momento da
@@ -219,6 +417,112 @@ LR−, F1, sensibilidade, especificidade, matriz de confusão e limiar de cada
 modelo. A ordenação do arquivo é por AUC-ROC não arredondada, seguida por LR− e
 F1; para o ranking oficial, deve-se considerar as faixas de empate especificadas
 pela organização.
+
+## Ajuste de hiperparâmetros
+
+`scripts/tune.py` usa o Optuna (amostrador TPE), com um estudo por modelo. Cada
+trial sorteia hiperparâmetros com `suggest_<modelo>_params`, monta o pipeline
+com `make_model` e é pontuado pela AUC-ROC média de uma validação cruzada
+estratificada (`--folds`, padrão 5; `--repeats` para repeti-la).
+
+- **Folds próprios:** a partição usa `--cv-seed` (padrão 42), diferente da
+  semente 2026 de `train.py`. Os dados continuam os mesmos, então a AUC do
+  melhor trial é otimista; a comparação válida é rodar `run_all.py` com os
+  parâmetros escolhidos.
+- **Atributo da UF e codificação:** todos os modelos ajustáveis incluem
+  `uf_feature` (`none`, `regiao` ou `expectativa_vida`) no espaço de busca; os
+  modelos não baseados em árvores incluem também `age_feature`; e,
+  exceto CatBoost e TabICL, `categorical_encoding` entre as codificações
+  permitidas para o modelo (com `target_smooth` quando a escolhida é `target`).
+- **Baseline:** cada estudo avalia uma vez a configuração atual (os padrões de
+  `build_<modelo>`), e os resultados mostram o ganho sobre ela.
+- **Amostrador:** TPE multivariado e agrupado (`multivariate=True, group=True`),
+  que modela a dependência entre hiperparâmetros (taxa de aprendizado × número
+  de árvores) e trata os ramos condicionais (DART, lossguide, tipo de bootstrap)
+  como subespaços próprios; os 20 primeiros trials são aleatórios.
+- **Poda:** a partir do 2º fold, um trial cuja média parcial fique entre os 25%
+  piores dos anteriores no mesmo fold é interrompido (`--no-prune` desliga). A
+  poda pela mediana foi trocada porque, perto do ótimo, a média de dois folds
+  (desvio de ~0,03 entre folds) não separa configurações que diferem ~0,002.
+- **Falhas:** um trial que falha (erro do CatBoost ou do XGBoost, falta de
+  memória na GPU) é marcado como FAIL e o ajuste continua, nos dois modos.
+- **Repetições:** o padrão é 5 folds × 1. Numa rodada final, `--repeats 2`
+  reduz pela metade o ruído do que o TPE otimiza, ao dobro do custo.
+- **Retomada:** os estudos ficam em `artifacts/tuning/optuna_studies.db`
+  (fora do git). Rodar de novo continua de onde parou; um trial interrompido
+  com Ctrl+C é repetido primeiro. Um estudo guarda folds, repetições e sementes,
+  e recusa ser retomado com valores diferentes; use `--study-suffix` para um
+  estudo separado ou `--fresh` para recomeçar os modelos indicados.
+- **Dois modos:** `--n-trials N` ajusta cada modelo em sequência; `--hours H`
+  divide H horas entre todos. Depois de um aquecimento em que cada modelo
+  roda por `--warmup-seconds`, o próximo trial vai sempre para o modelo de
+  maior prioridade: ganho recente da melhor AUC por segundo de trial, com
+  decaimento para modelos estagnados.
+- **Pesos de atributos:** KNN, KDE e mistura gaussiana incluem `feature_weighting`
+  (`none` ou `coef`) e, com `coef`, `weighting_C` entre 0,01 e 10.
+
+### Cobertura dos hiperparâmetros
+
+Cada `build_<modelo>` expõe os hiperparâmetros da biblioteca que podem mudar a
+AUC nestes dados, com o padrão da própria biblioteca (ou o valor já usado antes),
+de modo que `run_all.py` reproduz exatamente as predições anteriores. Uma revisão
+modelo a modelo acrescentou ao espaço de busca:
+
+| Modelo | Acrescentado |
+|---|---|
+| Árvore de decisão | `splitter`, `max_leaf_nodes`, `min_impurity_decrease` |
+| Random Forest, Extra Trees | `max_leaf_nodes`, `min_impurity_decrease`, `ccp_alpha` |
+| Gradient Boosting | `loss` (inclui `exponential`, equivalente ao AdaBoost), `criterion`, `min_samples_split`, `min_impurity_decrease`, parada antecipada |
+| Hist. Gradient Boosting | parada antecipada, `class_weight`, `interaction_cst` (`no_interactions` vira uma GAM) |
+| XGBoost | `grow_policy` e `max_leaves`, `colsample_bylevel`/`bynode`, `max_delta_step`, `max_bin`, booster DART (`rate_drop`, `skip_drop`), `max_cat_to_onehot` (só com `native`) |
+| LightGBM | DART (`drop_rate`, `skip_drop`), `extra_trees`, `path_smooth`, `max_bin`, `feature_fraction_bynode`, `class_weight`, suavização das nominais nativas (`cat_smooth`, `cat_l2`, `max_cat_threshold`, `min_data_per_group`) |
+| CatBoost | `bootstrap_type` com `bagging_temperature`/`subsample`, `border_count`, `grow_policy` com `min_data_in_leaf`/`max_leaves`, `one_hot_max_size` (UF em one-hot ou CTR), `rsm`, `leaf_estimation_iterations`, `auto_class_weights` |
+| TabICL | `softmax_temperature`, `average_logits`, `outlier_threshold` |
+| SVM linear | penalidade e perda (`l2`/`l1`, `hinge`/`squared_hinge`) |
+| MLP | `solver` (`adam`/`lbfgs`), `validation_fraction`, `n_iter_no_change` |
+| EBM | `max_bins`, `max_interaction_bins`, `inner_bags`, `smoothing_rounds`, `min_samples_leaf`, `max_leaves`, `reg_lambda`, `greedy_ratio`, `early_stopping_rounds` |
+| RuleFit-like | `include_linear` (termos lineares junto das regras), `l1_ratio` |
+| Mistura gaussiana | `n_init` |
+| Árvore e floresta com encolhimento | `shrinkage_scheme`; a floresta também `criterion`, `bootstrap`/`max_samples` |
+| RealMLP | `add_front_scale` (do espaço de busca do artigo) |
+| TabM | `arch_type` (TabM ou TabM-mini), `d_embedding` |
+| BART | `num_gfr` e `num_burnin` (sem GFR, exige aquecimento do MCMC) |
+| Escore de risco | `select_top_m`, `num_ray_search` |
+| Regressão simbólica | `populations`, conjunto de operadores unários |
+| Isolation Forest, SGD One-Class SVM | `calibration_C`; no SGD também `learning_rate`, `eta0`, `average` |
+
+Ficaram de fora parâmetros sem efeito no resultado (memória, threads, tolerâncias
+numéricas) e os que só mudam a escala das probabilidades sem mudar a ordem (como
+`balance_probabilities` do TabPFN), que não alteram AUC nem o limiar escolhido.
+O TabPFN mantém só os ajustes de inferência documentados (`n_estimators`,
+temperatura e forma de combinar as visões).
+
+`artifacts/tuning/best_params.json` guarda, por modelo, a melhor AUC, a AUC do
+baseline, o ganho, os argumentos prontos para `build_<modelo>` (`params`) e os
+parâmetros no formato do Optuna (`trial_params`, aceitos por
+`--seed-trial-json`). Para adotar um resultado, copie `params` para os padrões
+de `build_<modelo>` e rode `run_all.py`.
+
+### Reavaliação dos melhores trials
+
+Com diferenças de ~0,002 de AUC entre boas configurações, o melhor de centenas de
+trials é em parte o que teve sorte nos folds do ajuste, e sua AUC é otimista.
+`--recheck-top K` reavalia os K melhores trials de cada modelo (sem duplicatas)
+em folds novos (`--recheck-seed`, padrão 7, com `--recheck-repeats`, padrão 3),
+junto com a configuração atual nos mesmos folds, e escolhe o vencedor por essa
+AUC. `best_params.json` passa a trazer `selected_by: "recheck"`, o vencedor em
+`params` e o detalhe em `recheck` (AUC reavaliada, baseline, ganho e todos os
+candidatos). As AUCs reavaliadas ficam em cache no estudo; um novo ajuste
+reescreve a entrada com `selected_by: "tuning"`, e a reavaliação deve ser refeita.
+
+```bash
+uv run python scripts/tune.py --hours 8 --repeats 2       # ajuste
+uv run python scripts/tune.py --n-trials 0 --recheck-top 10  # só reavaliação
+```
+
+Num teste curto, o vencedor do ajuste do LightGBM (0,7337) caiu para 0,7319 em
+folds novos, e outro trial passou à frente: exatamente o efeito que a
+reavaliação corrige.
 
 ## Fluxo de predição e submissão
 
@@ -303,18 +607,31 @@ python scripts/generate_charts.py \
 
 ## Dependências e execução reproduzível
 
-O projeto requer Python 3.10 ou superior e as bibliotecas definidas em
+O projeto requer Python 3.11 ou superior e as bibliotecas definidas em
 `config/requirements.txt`: NumPy, pandas, scikit-learn, joblib, Matplotlib,
-CatBoost, XGBoost, LightGBM, InterpretML Core (EBM) e TabICL.
+CatBoost, XGBoost, LightGBM, InterpretML Core (EBM), TabICL, TabPFN, PyTorch,
+pytabkit (RealMLP e TabM), imodels (FIGS e encolhimento hierárquico), stochtree
+(BART), fasterrisk (escore de risco) e PySR (regressão simbólica). Com pip,
+instale o `fasterrisk` com `--no-deps`. `pyproject.toml` lista as mesmas bibliotecas
+mais o Optuna, com o PyTorch vindo do índice CUDA 13.2, e `uv.lock` trava as
+versões.
 
-Na primeira execução de TabICL, o pacote obtém automaticamente o checkpoint
-pré-treinado. Assim, o comando único precisa de acesso à internet enquanto esse
-arquivo ainda não estiver em cache; as execuções posteriores reutilizam o cache.
+Na primeira execução de TabICL e TabPFN, os pacotes obtêm automaticamente os
+checkpoints pré-treinados. Assim, o comando único precisa de acesso à internet enquanto esses
+arquivos ainda não estiverem em cache; as execuções posteriores reutilizam o cache.
+
+```bash
+uv sync
+uv run python scripts/run_all.py
+```
+
+Sem uv:
 
 ```bash
 python3 -m venv .venv
 . .venv/bin/activate
 python -m pip install -r config/requirements.txt
+python -m pip install --no-deps fasterrisk
 python scripts/run_all.py
 ```
 

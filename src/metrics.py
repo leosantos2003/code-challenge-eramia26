@@ -6,15 +6,23 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import f1_score, roc_auc_score
 
+from src.config import THRESHOLD_MIN_SPECIFICITY
+
 
 def select_threshold(
-    y_true: pd.Series | np.ndarray, probabilities: np.ndarray
+    y_true: pd.Series | np.ndarray,
+    probabilities: np.ndarray,
+    min_specificity: float = THRESHOLD_MIN_SPECIFICITY,
 ) -> tuple[float, dict[str, float | int]]:
     """Escolhe limiar pelo menor LR− e, depois, pelo maior F1.
 
-    São avaliadas as probabilidades OOF distintas. A regra de decisão devolvida é
-    sempre reproduzível por ``prob >= threshold``.
+    Só entram limiares com especificidade OOF de pelo menos ``min_specificity``
+    (ver ``THRESHOLD_MIN_SPECIFICITY``), para que a LR− no teste não dependa de
+    meia dúzia de sobreviventes. São avaliadas as probabilidades OOF distintas. A
+    regra de decisão devolvida é sempre reproduzível por ``prob >= threshold``.
     """
+    if not 0.0 <= min_specificity <= 1.0:
+        raise ValueError("min_specificity deve estar entre 0 e 1.")
     y = np.asarray(y_true, dtype=int)
     p = np.asarray(probabilities, dtype=float)
     if p.size == 0 or y.shape != p.shape or not np.isfinite(p).all() or ((p < 0) | (p > 1)).any():
@@ -51,6 +59,8 @@ def select_threshold(
         true_negative = total_negative - false_positive
         sensitivity = true_positive / total_positive
         specificity = true_negative / total_negative
+        if specificity < min_specificity:
+            continue
         lr_negative = float("inf") if specificity == 0 else (1 - sensitivity) / specificity
         f1 = (
             0.0

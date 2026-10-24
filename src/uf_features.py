@@ -1,0 +1,87 @@
+"""Atributos derivados da UF (``sociodemografico4``), opcionais por modelo.
+
+O enunciado não nomeia as UFs. Os códigos 1–27 foram inferidos na EDA como as
+siglas em ordem alfabética (1 AC, 2 AL, 3 AM, 4 AP, … 26 SP, 27 TO); se essa
+inferência estiver errada, os valores abaixo ficam associados às UFs erradas.
+
+Cada atributo é uma função fixa do código, então não traz informação nova para
+o modelo: só muda como ele agrupa UFs semelhantes (numa divisão de árvore, numa
+distância ou num coeficiente regularizado). Numa validação cruzada repetida, o
+ganho foi de cerca de 0,001–0,002 de AUC para Hist. Gradient Boosting e
+LightGBM; por isso a escolha é um hiperparâmetro de cada modelo (``uf_feature``),
+decidido no ajuste, com ``"none"`` como padrão.
+
+Fontes:
+- Região: divisão regional do IBGE.
+- Expectativa de vida ao nascer, ambos os sexos, 2022: estimativas do IBGE,
+  conforme https://en.wikipedia.org/wiki/List_of_Brazilian_states_by_life_expectancy
+"""
+
+from __future__ import annotations
+
+from dataclasses import replace
+
+import pandas as pd
+from sklearn.base import BaseEstimator, TransformerMixin
+
+from src.data import FeatureSpec
+
+UF_COLUMN = "sociodemografico4"
+REGION_COLUMN = "regiao_uf"
+LIFE_EXPECTANCY_COLUMN = "expectativa_vida_uf"
+UF_FEATURES = ("none", "regiao", "expectativa_vida")
+
+UF_REGION = {
+    **dict.fromkeys([1, 3, 4, 14, 21, 22, 27], "Norte"),
+    **dict.fromkeys([2, 5, 6, 10, 15, 16, 17, 20, 25], "Nordeste"),
+    **dict.fromkeys([7, 9, 12, 13], "Centro-Oeste"),
+    **dict.fromkeys([8, 11, 19, 26], "Sudeste"),
+    **dict.fromkeys([18, 23, 24], "Sul"),
+}
+
+UF_LIFE_EXPECTANCY_2022 = {
+    1: 77.49, 2: 75.40, 3: 75.18, 4: 77.16, 5: 76.75, 6: 76.87, 7: 81.11,
+    8: 81.63, 9: 76.97, 10: 74.11, 11: 80.42, 12: 78.80, 13: 77.62, 14: 75.21,
+    15: 76.78, 16: 77.62, 17: 74.00, 18: 80.53, 19: 79.45, 20: 79.17, 21: 74.50,
+    22: 75.28, 23: 81.00, 24: 82.51, 25: 75.90, 26: 81.26, 27: 76.81,
+}
+
+
+def _check(uf_feature: str) -> None:
+    if uf_feature not in UF_FEATURES:
+        raise ValueError(f"uf_feature deve ser um de {UF_FEATURES}, não {uf_feature!r}.")
+
+
+def spec_with_uf_feature(spec: FeatureSpec, uf_feature: str) -> FeatureSpec:
+    """Inclui a coluna derivada na especificação usada pelo pré-processamento."""
+    _check(uf_feature)
+    if uf_feature == "regiao":
+        return replace(spec, categorical_columns=[*spec.categorical_columns, REGION_COLUMN])
+    if uf_feature == "expectativa_vida":
+        return replace(spec, numeric_columns=[*spec.numeric_columns, LIFE_EXPECTANCY_COLUMN])
+    return spec
+
+
+class UFFeatureAdder(BaseEstimator, TransformerMixin):
+    """Acrescenta ao DataFrame a coluna derivada da UF.
+
+    Códigos desconhecidos (por exemplo, uma UF ausente do treino) viram ausentes
+    e são imputados pelo pré-processamento seguinte, em vez de interromper a predição.
+    """
+
+    def __init__(self, uf_feature: str = "none", uf_column: str = UF_COLUMN):
+        self.uf_feature = uf_feature
+        self.uf_column = uf_column
+
+    def fit(self, features: pd.DataFrame, y: object = None) -> "UFFeatureAdder":
+        _check(self.uf_feature)
+        return self
+
+    def transform(self, features: pd.DataFrame) -> pd.DataFrame:
+        frame = pd.DataFrame(features).copy()
+        codes = pd.to_numeric(frame[self.uf_column], errors="coerce")
+        if self.uf_feature == "regiao":
+            frame[REGION_COLUMN] = codes.map(UF_REGION)
+        elif self.uf_feature == "expectativa_vida":
+            frame[LIFE_EXPECTANCY_COLUMN] = codes.map(UF_LIFE_EXPECTANCY_2022)
+        return frame
