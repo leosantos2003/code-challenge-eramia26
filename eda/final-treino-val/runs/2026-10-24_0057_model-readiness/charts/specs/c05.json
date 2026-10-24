@@ -1,0 +1,12 @@
+{
+  "type": "histogram",
+  "title": "Patients span every age from 0 to 102, skewed toward older adults",
+  "description": "Distribution of sociodemografico3 (read as age in years), all 6,332 patients.",
+  "data": {
+    "profile": "s1",
+    "column": "sociodemografico3",
+    "view": "histogram"
+  },
+  "x_label": "sociodemografico3 (age, years)",
+  "id": "c05"
+}

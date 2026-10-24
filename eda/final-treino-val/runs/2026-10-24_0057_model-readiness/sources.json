@@ -1,0 +1,281 @@
+[
+  {
+    "id": "s1",
+    "path": "C:\\Users\\augus\\OneDrive\\Desktop\\code-challenge-eramia26\\data\\final_treino_val.csv",
+    "format": "text",
+    "size_bytes": 410324,
+    "settings": {},
+    "encoding": "utf-8",
+    "read_path": "C:\\Users\\augus\\OneDrive\\Desktop\\code-challenge-eramia26\\data\\final_treino_val.csv",
+    "dialect": {
+      "delimiter": ",",
+      "quote": "",
+      "escape": "",
+      "skip": 0,
+      "header": true,
+      "comment": ""
+    },
+    "columns_raw": [
+      "ID",
+      "dadoclin1",
+      "dadoclin2",
+      "dadoclin3",
+      "dadoclin4",
+      "dadoclin5",
+      "dadoclin6",
+      "dadoclin7",
+      "dadoclin8",
+      "dadoclin9",
+      "dadoclin10",
+      "dadoclin11",
+      "dadoclin12",
+      "dadoclin13",
+      "dadoclin14",
+      "sociodemografico1",
+      "sociodemografico2",
+      "sociodemografico3",
+      "sociodemografico4",
+      "sociodemografico5",
+      "comorbidade1",
+      "comorbidade2",
+      "comorbidade3",
+      "comorbidade4",
+      "comorbidade5",
+      "comorbidade6",
+      "comorbidade7",
+      "DESFECHO"
+    ],
+    "columns": [
+      {
+        "name": "ID",
+        "storage": "VARCHAR",
+        "type": "text",
+        "notes": []
+      },
+      {
+        "name": "dadoclin1",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin2",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin3",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin4",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin5",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin6",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin7",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin8",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin9",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin10",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin11",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin12",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin13",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "dadoclin14",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "sociodemografico1",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "sociodemografico2",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "sociodemografico3",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "sociodemografico4",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "sociodemografico5",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "comorbidade1",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "comorbidade2",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "comorbidade3",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "comorbidade4",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "comorbidade5",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "comorbidade6",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "comorbidade7",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      },
+      {
+        "name": "DESFECHO",
+        "storage": "VARCHAR",
+        "type": "number",
+        "notes": [],
+        "number_style": "dot",
+        "integer": true
+      }
+    ],
+    "total_candidates": [],
+    "rejected_rows": {},
+    "inspect_args": {},
+    "rows": 6332,
+    "personal": {
+      "columns": {},
+      "in_text": {}
+    }
+  }
+]

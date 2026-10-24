@@ -1,0 +1,3030 @@
+{
+  "sources": {
+    "s1": {
+      "source_id": "s1",
+      "path": "C:\\Users\\augus\\OneDrive\\Desktop\\code-challenge-eramia26\\data\\final_treino_val.csv",
+      "dataset": {
+        "rows": 6332,
+        "columns": 28,
+        "duplicate_rows": 0,
+        "empty_rows": 0,
+        "mostly_empty_rows": 0,
+        "missing_cells_pct": 0.0,
+        "candidate_keys": {
+          "unique_columns": [
+            "ID"
+          ],
+          "unique_pairs": [],
+          "nearly_unique": []
+        },
+        "co_missing_groups": [],
+        "read": {
+          "format": "text",
+          "encoding": "utf-8",
+          "dialect": {
+            "delimiter": ",",
+            "quote": "",
+            "escape": "",
+            "skip": 0,
+            "header": true,
+            "comment": ""
+          },
+          "size_bytes": 410324
+        },
+        "semantic_types": {
+          "identifier": 1,
+          "yes/no": 24,
+          "measurement": 1,
+          "coded category": 2
+        }
+      },
+      "columns": {
+        "ID": {
+          "storage": "VARCHAR",
+          "kind": "text",
+          "non_missing": 6332,
+          "distinct": 6332,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 100.0,
+          "values_seen_once": 6332,
+          "groups": 6332,
+          "text": {
+            "length": {
+              "min": 7,
+              "avg": 7,
+              "max": 7
+            },
+            "extra_spaces": 0,
+            "values_with_spaces": 0,
+            "pattern": {
+              "distinct_patterns": 1,
+              "top": [
+                {
+                  "pattern": "A######",
+                  "count": 6332
+                }
+              ]
+            }
+          },
+          "semantic": {
+            "type": "identifier",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "identifier"
+          },
+          "personal": {
+            "kind": "other personal",
+            "basis": "column review",
+            "risk": "standard"
+          }
+        },
+        "dadoclin1": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 1,
+              "count": 3662,
+              "pct": 57.8332
+            },
+            {
+              "value": 0,
+              "count": 2670,
+              "pct": 42.1668
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.578332,
+            "std": 0.493865,
+            "skew": -0.317322,
+            "median": 1,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 1,
+              "p75": 1,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 2670,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": -3,
+              "high_fence": 4,
+              "below": 0,
+              "above": 0
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                2670,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3662
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin2": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 5875,
+              "pct": 92.7827
+            },
+            {
+              "value": 1,
+              "count": 457,
+              "pct": 7.2173
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.072173,
+            "std": 0.258795,
+            "skew": 3.307348,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 5875,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 457
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                5875,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                457
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin3": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 4882,
+              "pct": 77.1004
+            },
+            {
+              "value": 1,
+              "count": 1450,
+              "pct": 22.8996
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.228996,
+            "std": 0.42022,
+            "skew": 1.29023,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 4882,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 1450
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                4882,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1450
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin4": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 6041,
+              "pct": 95.4043
+            },
+            {
+              "value": 1,
+              "count": 291,
+              "pct": 4.5957
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.045957,
+            "std": 0.209408,
+            "skew": 4.337803,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 0,
+              "p99": 1
+            },
+            "zeros": 6041,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 291
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                6041,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                291
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin5": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 6160,
+              "pct": 97.2836
+            },
+            {
+              "value": 1,
+              "count": 172,
+              "pct": 2.7164
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.027164,
+            "std": 0.162573,
+            "skew": 5.818756,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 0,
+              "p99": 1
+            },
+            "zeros": 6160,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 172
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                6160,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                172
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin6": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 1,
+              "count": 4640,
+              "pct": 73.2786
+            },
+            {
+              "value": 0,
+              "count": 1692,
+              "pct": 26.7214
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.732786,
+            "std": 0.44254,
+            "skew": -1.052377,
+            "median": 1,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 1,
+              "p75": 1,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 1692,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": -3,
+              "high_fence": 4,
+              "below": 0,
+              "above": 0
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                1692,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                4640
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin7": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 5043,
+              "pct": 79.6431
+            },
+            {
+              "value": 1,
+              "count": 1289,
+              "pct": 20.3569
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.203569,
+            "std": 0.402684,
+            "skew": 1.47274,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 5043,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 1289
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                5043,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1289
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin8": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 3316,
+              "pct": 52.3689
+            },
+            {
+              "value": 1,
+              "count": 3016,
+              "pct": 47.6311
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.476311,
+            "std": 0.499478,
+            "skew": 0.094886,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 1,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 3316,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": -3,
+              "high_fence": 4,
+              "below": 0,
+              "above": 0
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                3316,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3016
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin9": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 5453,
+              "pct": 86.1181
+            },
+            {
+              "value": 1,
+              "count": 879,
+              "pct": 13.8819
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.138819,
+            "std": 0.345785,
+            "skew": 2.089714,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 5453,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 879
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                5453,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                879
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin10": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 5150,
+              "pct": 81.3329
+            },
+            {
+              "value": 1,
+              "count": 1182,
+              "pct": 18.6671
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.186671,
+            "std": 0.389678,
+            "skew": 1.608652,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 5150,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 1182
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                5150,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1182
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin11": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 3422,
+              "pct": 54.043
+            },
+            {
+              "value": 1,
+              "count": 2910,
+              "pct": 45.957
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.45957,
+            "std": 0.498402,
+            "skew": 0.162288,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 1,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 3422,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": -3,
+              "high_fence": 4,
+              "below": 0,
+              "above": 0
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                3422,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2910
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin12": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 4876,
+              "pct": 77.0057
+            },
+            {
+              "value": 1,
+              "count": 1456,
+              "pct": 22.9943
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.229943,
+            "std": 0.420829,
+            "skew": 1.283856,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 4876,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 1456
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                4876,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1456
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin13": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 1,
+              "count": 5079,
+              "pct": 80.2116
+            },
+            {
+              "value": 0,
+              "count": 1253,
+              "pct": 19.7884
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.802116,
+            "std": 0.398436,
+            "skew": -1.516992,
+            "median": 1,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 1,
+              "p50": 1,
+              "p75": 1,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 1253,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 1,
+              "high_fence": 1,
+              "below": 1253,
+              "above": 0
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                1253,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                5079
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "dadoclin14": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 5562,
+              "pct": 87.8395
+            },
+            {
+              "value": 1,
+              "count": 770,
+              "pct": 12.1605
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.121605,
+            "std": 0.326854,
+            "skew": 2.316108,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 5562,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 770
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                5562,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                770
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "sociodemografico1": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 3216,
+              "pct": 50.7896
+            },
+            {
+              "value": 1,
+              "count": 3116,
+              "pct": 49.2104
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.492104,
+            "std": 0.499977,
+            "skew": 0.031597,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 1,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 3216,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": -3,
+              "high_fence": 4,
+              "below": 0,
+              "above": 0
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                3216,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3116
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "sociodemografico2": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 6252,
+              "pct": 98.7366
+            },
+            {
+              "value": 1,
+              "count": 80,
+              "pct": 1.2634
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.012634,
+            "std": 0.111699,
+            "skew": 8.729198,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 0,
+              "p99": 1
+            },
+            "zeros": 6252,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 80
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                6252,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                80
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "sociodemografico3": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 103,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 1.6267,
+          "top": [
+            {
+              "value": 74,
+              "count": 120,
+              "pct": 1.8951
+            },
+            {
+              "value": 76,
+              "count": 119,
+              "pct": 1.8793
+            },
+            {
+              "value": 70,
+              "count": 115,
+              "pct": 1.8162
+            },
+            {
+              "value": 84,
+              "count": 111,
+              "pct": 1.753
+            },
+            {
+              "value": 72,
+              "count": 108,
+              "pct": 1.7056
+            },
+            {
+              "value": 71,
+              "count": 106,
+              "pct": 1.674
+            },
+            {
+              "value": 69,
+              "count": 103,
+              "pct": 1.6267
+            },
+            {
+              "value": 78,
+              "count": 99,
+              "pct": 1.5635
+            },
+            {
+              "value": 81,
+              "count": 99,
+              "pct": 1.5635
+            },
+            {
+              "value": 68,
+              "count": 98,
+              "pct": 1.5477
+            }
+          ],
+          "values_seen_once": 1,
+          "groups": 103,
+          "number": {
+            "min": 0,
+            "max": 102,
+            "mean": 53.125237,
+            "std": 25.838794,
+            "skew": -0.351879,
+            "median": 58,
+            "percentiles": {
+              "p1": 0,
+              "p5": 8,
+              "p25": 32,
+              "p50": 58,
+              "p75": 75,
+              "p95": 88,
+              "p99": 94
+            },
+            "zeros": 97,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": -97,
+              "high_fence": 204,
+              "below": 0,
+              "above": 0
+            },
+            "largest": [
+              102,
+              101,
+              100,
+              99,
+              98
+            ],
+            "smallest": [
+              0,
+              1,
+              2,
+              3,
+              4
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 3.133333,
+              "counts": [
+                166,
+                95,
+                139,
+                150,
+                122,
+                155,
+                160,
+                211,
+                183,
+                158,
+                181,
+                168,
+                181,
+                191,
+                200,
+                239,
+                190,
+                203,
+                223,
+                225,
+                247,
+                287,
+                432,
+                314,
+                316,
+                282,
+                294,
+                248,
+                168,
+                144
+              ],
+              "below_start": 0,
+              "above_end": 60
+            }
+          },
+          "semantic": {
+            "type": "measurement",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "count"
+          }
+        },
+        "sociodemografico4": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 27,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.4264,
+          "top": [
+            {
+              "value": 26,
+              "count": 2122,
+              "pct": 33.5123
+            },
+            {
+              "value": 18,
+              "count": 764,
+              "pct": 12.0657
+            },
+            {
+              "value": 11,
+              "count": 745,
+              "pct": 11.7656
+            },
+            {
+              "value": 9,
+              "count": 519,
+              "pct": 8.1965
+            },
+            {
+              "value": 24,
+              "count": 456,
+              "pct": 7.2015
+            },
+            {
+              "value": 23,
+              "count": 306,
+              "pct": 4.8326
+            },
+            {
+              "value": 19,
+              "count": 199,
+              "pct": 3.1428
+            },
+            {
+              "value": 5,
+              "count": 197,
+              "pct": 3.1112
+            },
+            {
+              "value": 7,
+              "count": 197,
+              "pct": 3.1112
+            },
+            {
+              "value": 13,
+              "count": 134,
+              "pct": 2.1162
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 27,
+          "number": {
+            "min": 1,
+            "max": 27,
+            "mean": 18.313803,
+            "std": 7.488458,
+            "skew": -0.407444,
+            "median": 19,
+            "percentiles": {
+              "p1": 3,
+              "p5": 6,
+              "p25": 11,
+              "p50": 19,
+              "p75": 26,
+              "p95": 26,
+              "p99": 26
+            },
+            "zeros": 0,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": -34,
+              "high_fence": 71,
+              "below": 0,
+              "above": 0
+            },
+            "largest": [
+              27,
+              26,
+              25,
+              24,
+              23
+            ],
+            "smallest": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "histogram": {
+              "start": 3,
+              "bin_width": 0.766667,
+              "counts": [
+                43,
+                6,
+                197,
+                69,
+                0,
+                197,
+                126,
+                519,
+                0,
+                41,
+                745,
+                100,
+                0,
+                134,
+                40,
+                8,
+                16,
+                0,
+                67,
+                764,
+                199,
+                0,
+                43,
+                30,
+                4,
+                0,
+                306,
+                456,
+                34,
+                2122
+              ],
+              "below_start": 46,
+              "above_end": 20
+            }
+          },
+          "semantic": {
+            "type": "coded category",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "count"
+          }
+        },
+        "sociodemografico5": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 5,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.079,
+          "top": [
+            {
+              "value": 1,
+              "count": 3708,
+              "pct": 58.5597
+            },
+            {
+              "value": 4,
+              "count": 2211,
+              "pct": 34.9179
+            },
+            {
+              "value": 2,
+              "count": 307,
+              "pct": 4.8484
+            },
+            {
+              "value": 3,
+              "count": 80,
+              "pct": 1.2634
+            },
+            {
+              "value": 5,
+              "count": 26,
+              "pct": 0.4106
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 5,
+          "number": {
+            "min": 1,
+            "max": 5,
+            "mean": 2.137713,
+            "std": 1.418892,
+            "skew": 0.524334,
+            "median": 1,
+            "percentiles": {
+              "p1": 1,
+              "p5": 1,
+              "p25": 1,
+              "p50": 1,
+              "p75": 4,
+              "p95": 4,
+              "p99": 4
+            },
+            "zeros": 0,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": -8,
+              "high_fence": 13,
+              "below": 0,
+              "above": 0
+            },
+            "largest": [
+              5,
+              4,
+              3,
+              2,
+              1
+            ],
+            "smallest": [
+              1,
+              2,
+              3,
+              4,
+              5
+            ],
+            "histogram": {
+              "start": 1,
+              "bin_width": 0.1,
+              "counts": [
+                3708,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                307,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                80,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2211
+              ],
+              "below_start": 0,
+              "above_end": 26
+            }
+          },
+          "semantic": {
+            "type": "coded category",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "coded category"
+          }
+        },
+        "comorbidade1": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 6125,
+              "pct": 96.7309
+            },
+            {
+              "value": 1,
+              "count": 207,
+              "pct": 3.2691
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.032691,
+            "std": 0.177841,
+            "skew": 5.25702,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 0,
+              "p99": 1
+            },
+            "zeros": 6125,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 207
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                6125,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                207
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "comorbidade2": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 6132,
+              "pct": 96.8414
+            },
+            {
+              "value": 1,
+              "count": 200,
+              "pct": 3.1586
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.031586,
+            "std": 0.174908,
+            "skew": 5.357818,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 0,
+              "p99": 1
+            },
+            "zeros": 6132,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 200
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                6132,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                200
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "comorbidade3": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 6268,
+              "pct": 98.9893
+            },
+            {
+              "value": 1,
+              "count": 64,
+              "pct": 1.0107
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.010107,
+            "std": 0.100034,
+            "skew": 9.797611,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 0,
+              "p99": 0.69
+            },
+            "zeros": 6268,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 64
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.023,
+              "counts": [
+                6268,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "below_start": 0,
+              "above_end": 64
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "comorbidade4": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 6172,
+              "pct": 97.4732
+            },
+            {
+              "value": 1,
+              "count": 160,
+              "pct": 2.5268
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.025268,
+            "std": 0.156952,
+            "skew": 6.051303,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 0,
+              "p99": 1
+            },
+            "zeros": 6172,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 160
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                6172,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                160
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "comorbidade5": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 3839,
+              "pct": 60.6286
+            },
+            {
+              "value": 1,
+              "count": 2493,
+              "pct": 39.3714
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.393714,
+            "std": 0.488611,
+            "skew": 0.435189,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 1,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 3839,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": -3,
+              "high_fence": 4,
+              "below": 0,
+              "above": 0
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                3839,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                2493
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "comorbidade6": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 5020,
+              "pct": 79.2798
+            },
+            {
+              "value": 1,
+              "count": 1312,
+              "pct": 20.7202
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.207202,
+            "std": 0.405333,
+            "skew": 1.445186,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 5020,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 1312
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                5020,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                1312
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "comorbidade7": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 0,
+              "count": 5936,
+              "pct": 93.7461
+            },
+            {
+              "value": 1,
+              "count": 396,
+              "pct": 6.2539
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.062539,
+            "std": 0.242152,
+            "skew": 3.614249,
+            "median": 0,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 0,
+              "p75": 0,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 5936,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": 0,
+              "high_fence": 0,
+              "below": 0,
+              "above": 396
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                5936,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                396
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        },
+        "DESFECHO": {
+          "storage": "BIGINT",
+          "kind": "number",
+          "non_missing": 6332,
+          "distinct": 2,
+          "missing": 0,
+          "missing_pct": 0.0,
+          "unique_pct": 0.0316,
+          "top": [
+            {
+              "value": 1,
+              "count": 3624,
+              "pct": 57.2331
+            },
+            {
+              "value": 0,
+              "count": 2708,
+              "pct": 42.7669
+            }
+          ],
+          "values_seen_once": 0,
+          "groups": 2,
+          "number": {
+            "min": 0,
+            "max": 1,
+            "mean": 0.572331,
+            "std": 0.49478,
+            "skew": -0.292469,
+            "median": 1,
+            "percentiles": {
+              "p1": 0,
+              "p5": 0,
+              "p25": 0,
+              "p50": 1,
+              "p75": 1,
+              "p95": 1,
+              "p99": 1
+            },
+            "zeros": 2708,
+            "negatives": 0,
+            "whole_numbers": true,
+            "outliers": {
+              "rule": "beyond 3×IQR",
+              "low_fence": -3,
+              "high_fence": 4,
+              "below": 0,
+              "above": 0
+            },
+            "largest": [
+              1,
+              0
+            ],
+            "smallest": [
+              0,
+              1
+            ],
+            "histogram": {
+              "start": 0,
+              "bin_width": 0.033333,
+              "counts": [
+                2708,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                0,
+                3624
+              ],
+              "below_start": 0,
+              "above_end": 0
+            }
+          },
+          "semantic": {
+            "type": "yes/no",
+            "confidence": "confirmed",
+            "evidence": [
+              "column review"
+            ],
+            "value_guess": "yes/no"
+          }
+        }
+      },
+      "issues": [
+        {
+          "severity": "low",
+          "dimension": "privacy",
+          "columns": [
+            "ID"
+          ],
+          "issue": "Personal data (other personal, from column review)",
+          "rows_affected": 6332,
+          "pct_affected": 100.0,
+          "examples": [],
+          "suggested_next_step": "Masked in outputs; keep it out of shared results.",
+          "id": "s1-i001"
+        }
+      ],
+      "privacy": {
+        "sensitive_mode": false,
+        "raw_personal_data": false,
+        "masked_columns": {
+          "ID": "other personal"
+        }
+      }
+    }
+  }
+}

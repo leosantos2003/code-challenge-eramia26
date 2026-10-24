@@ -1,0 +1,317 @@
+{
+  "sources": {
+    "s1": {
+      "outcomes": {
+        "DESFECHO": {
+          "rows": [
+            {
+              "column": "sociodemografico3",
+              "metric": "eta",
+              "value": 0.3702077157445202,
+              "p": 1.5554085395849802e-84,
+              "n": 6332,
+              "strength": "moderate",
+              "q": 4.044062202920949e-83
+            },
+            {
+              "column": "comorbidade5",
+              "metric": "cramers_v",
+              "value": 0.25005762709257207,
+              "p": 1.8292751992720734e-44,
+              "n": 6332,
+              "strength": "weak",
+              "q": 2.3780577590536954e-43
+            },
+            {
+              "column": "sociodemografico4",
+              "metric": "cramers_v",
+              "value": 0.16322245593779755,
+              "p": 8.419754427651475e-26,
+              "n": 6332,
+              "strength": "weak",
+              "q": 7.297120503964611e-25
+            },
+            {
+              "column": "comorbidade6",
+              "metric": "cramers_v",
+              "value": 0.15078762080947997,
+              "p": 1.1193609480223136e-21,
+              "n": 6332,
+              "strength": "weak",
+              "q": 7.275846162145039e-21
+            },
+            {
+              "column": "dadoclin7",
+              "metric": "cramers_v",
+              "value": 0.11964301053317208,
+              "p": 1.2517502654645937e-15,
+              "n": 6332,
+              "strength": "weak",
+              "q": 6.509101380415888e-15
+            },
+            {
+              "column": "dadoclin1",
+              "metric": "cramers_v",
+              "value": 0.11169914875655533,
+              "p": 3.438410503962782e-14,
+              "n": 6332,
+              "strength": "weak",
+              "q": 1.489977885050539e-13
+            },
+            {
+              "column": "sociodemografico5",
+              "metric": "cramers_v",
+              "value": 0.10801914523916799,
+              "p": 6.493087319120088e-14,
+              "n": 6332,
+              "strength": "weak",
+              "q": 2.411718147101747e-13
+            },
+            {
+              "column": "comorbidade7",
+              "metric": "cramers_v",
+              "value": 0.1078532178439057,
+              "p": 1.646052317573243e-13,
+              "n": 6332,
+              "strength": "weak",
+              "q": 5.349670032113039e-13
+            },
+            {
+              "column": "dadoclin14",
+              "metric": "cramers_v",
+              "value": 0.09853493884336582,
+              "p": 6.567498277857791e-12,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 1.8972772802700284e-11
+            },
+            {
+              "column": "dadoclin13",
+              "metric": "cramers_v",
+              "value": 0.09603282153280093,
+              "p": 1.7201764603603512e-11,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 4.4724587969369134e-11
+            },
+            {
+              "column": "dadoclin9",
+              "metric": "cramers_v",
+              "value": 0.07941181116717982,
+              "p": 7.551434756659601e-09,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 1.784884578846815e-08
+            },
+            {
+              "column": "dadoclin3",
+              "metric": "cramers_v",
+              "value": 0.07714645701973097,
+              "p": 1.6551895638396147e-08,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 3.5862440549858315e-08
+            },
+            {
+              "column": "dadoclin5",
+              "metric": "cramers_v",
+              "value": 0.07045111778202923,
+              "p": 1.5735745049263589e-07,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 3.1471490098527177e-07
+            },
+            {
+              "column": "dadoclin11",
+              "metric": "cramers_v",
+              "value": 0.06964783032388065,
+              "p": 2.0473735461217475e-07,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 3.8022651570832455e-07
+            },
+            {
+              "column": "dadoclin4",
+              "metric": "cramers_v",
+              "value": 0.05584931795482445,
+              "p": 1.4633746742134682e-05,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 2.536516101970012e-05
+            },
+            {
+              "column": "sociodemografico2",
+              "metric": "cramers_v",
+              "value": 0.05220497835166913,
+              "p": 4.14969816323661e-05,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 6.743259515259492e-05
+            },
+            {
+              "column": "dadoclin8",
+              "metric": "cramers_v",
+              "value": 0.0490064233360498,
+              "p": 0.00010032565927744707,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 0.0001534392436008014
+            },
+            {
+              "column": "comorbidade1",
+              "metric": "cramers_v",
+              "value": 0.0365456556001456,
+              "p": 0.002285077653771175,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 0.0033006677221139196
+            },
+            {
+              "column": "dadoclin6",
+              "metric": "cramers_v",
+              "value": 0.029632048254358348,
+              "p": 0.010143919738906246,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 0.013881153326924339
+            },
+            {
+              "column": "dadoclin10",
+              "metric": "cramers_v",
+              "value": 0.02346978212743144,
+              "p": 0.03222511756057394,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 0.04064413613917663
+            },
+            {
+              "column": "comorbidade2",
+              "metric": "cramers_v",
+              "value": 0.023362500432496457,
+              "p": 0.0328279561124119,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 0.04064413613917663
+            },
+            {
+              "column": "sociodemografico1",
+              "metric": "cramers_v",
+              "value": 0.021954110301064356,
+              "p": 0.04164692794628373,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 0.04921909666378987
+            },
+            {
+              "column": "dadoclin2",
+              "metric": "cramers_v",
+              "value": 0.0,
+              "p": 0.35097051397243395,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 0.39674927666449056
+            },
+            {
+              "column": "dadoclin12",
+              "metric": "cramers_v",
+              "value": 0.0,
+              "p": 0.8596694681300878,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 0.8940562468552913
+            },
+            {
+              "column": "comorbidade3",
+              "metric": "cramers_v",
+              "value": 0.0,
+              "p": 0.5117380394547598,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 0.5543828760759898
+            },
+            {
+              "column": "comorbidade4",
+              "metric": "cramers_v",
+              "value": 0.0,
+              "p": 0.9019331772767422,
+              "n": 6332,
+              "strength": "negligible",
+              "q": 0.9019331772767422
+            }
+          ],
+          "balance": [
+            {
+              "value": "1",
+              "rows": 3624,
+              "pct": 57.2331
+            },
+            {
+              "value": "0",
+              "rows": 2708,
+              "pct": 42.7669
+            }
+          ]
+        }
+      },
+      "pairs_screened": 351,
+      "columns": {
+        "numeric": [
+          "sociodemografico3"
+        ],
+        "categorical": [
+          "dadoclin1",
+          "dadoclin2",
+          "dadoclin3",
+          "dadoclin4",
+          "dadoclin5",
+          "dadoclin6",
+          "dadoclin7",
+          "dadoclin8",
+          "dadoclin9",
+          "dadoclin10",
+          "dadoclin11",
+          "dadoclin12",
+          "dadoclin13",
+          "dadoclin14",
+          "sociodemografico1",
+          "sociodemografico2",
+          "sociodemografico4",
+          "sociodemografico5",
+          "comorbidade1",
+          "comorbidade2",
+          "comorbidade3",
+          "comorbidade4",
+          "comorbidade5",
+          "comorbidade6",
+          "comorbidade7",
+          "DESFECHO"
+        ]
+      },
+      "excluded": {
+        "identifier": [
+          "ID"
+        ]
+      },
+      "twins": [],
+      "clusters": [],
+      "rules": [],
+      "notes": [],
+      "kept_rules": [],
+      "stated_rules": [
+        {
+          "kind": "stated",
+          "rule": "sociodemografico2 = 0 OR sociodemografico1 = 0",
+          "columns": [
+            "sociodemografico1",
+            "sociodemografico2"
+          ],
+          "rows_checked": 6332,
+          "holds_pct": 100.0,
+          "violations": 0
+        }
+      ]
+    }
+  },
+  "joins": {},
+  "issues": []
+}

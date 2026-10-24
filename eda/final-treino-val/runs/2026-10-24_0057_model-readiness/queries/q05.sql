@@ -1,0 +1,3 @@
+-- q05: Identical predictor profiles: how many rows share their full predictor vector with another row, and how many such groups mix both outcomes
+-- basis: full
+WITH p AS (SELECT * EXCLUDE (ID, DESFECHO), DESFECHO FROM s1), g AS (SELECT COLUMNS(* EXCLUDE (DESFECHO)), count(*) AS n, sum(DESFECHO) AS k FROM p GROUP BY ALL) SELECT count(*) AS distinct_profiles, sum(n) AS rows_total, sum(n) FILTER (n > 1) AS rows_in_shared_profiles, count(*) FILTER (n > 1) AS shared_profiles, count(*) FILTER (k > 0 AND k < n) AS mixed_outcome_profiles, sum(n) FILTER (k > 0 AND k < n) AS rows_in_mixed_profiles, sum(least(k, n - k)) AS min_unavoidable_errors FROM g;

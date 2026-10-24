@@ -1,0 +1,16 @@
+{
+  "id": "c03",
+  "type": "bar",
+  "title": "Fewer clinical flags, more deaths, at every age",
+  "description": "Death rate (%) by number of dadoclin flags set (0-2, 3-5, 6+) within three age groups of sociodemografico3, all 6,332 patients.",
+  "data": {
+    "table": "tables/q11.csv"
+  },
+  "x": "age_group",
+  "y": "death_rate_pct",
+  "series": "clinical_flags",
+  "sort": false,
+  "format": "pct",
+  "x_label": "Age group",
+  "y_label": "Death rate (%)"
+}

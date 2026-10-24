@@ -1,0 +1,3 @@
+-- q03: Death rate and median age per sociodemografico4 code, with 95% Wilson interval
+-- basis: full
+WITH g AS (SELECT sociodemografico4 AS code, count(*) AS n, sum(DESFECHO) AS k, median(sociodemografico3) AS median_age FROM s1 GROUP BY sociodemografico4) SELECT 'code ' || code::VARCHAR AS sociodemografico4, n, 100.0 * n / sum(n) OVER () AS share_pct, k AS deaths, 100.0 * k / n AS death_rate_pct, 100 * ((k + 1.92) / (n + 3.84) - 1.96 * sqrt(k * (n - k) / n + 0.96) / (n + 3.84)) AS lo_pct, 100 * ((k + 1.92) / (n + 3.84) + 1.96 * sqrt(k * (n - k) / n + 0.96) / (n + 3.84)) AS hi_pct, median_age FROM g ORDER BY n DESC;

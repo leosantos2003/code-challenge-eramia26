@@ -1,0 +1,18 @@
+{
+  "id": "c01",
+  "type": "dot",
+  "title": "Death rate rises steadily with age",
+  "description": "Death rate (%) per 10-year band of sociodemografico3 with 95% Wilson intervals, all 6,332 patients.",
+  "data": {
+    "table": "tables/q01.csv"
+  },
+  "x": "age_group",
+  "y": "death_rate_pct",
+  "lo": "lo_pct",
+  "hi": "hi_pct",
+  "sort": false,
+  "format": "pct",
+  "x_label": "Age band (sociodemografico3)",
+  "y_label": "Death rate (%)",
+  "note": "Dot: estimate; line: its interval."
+}

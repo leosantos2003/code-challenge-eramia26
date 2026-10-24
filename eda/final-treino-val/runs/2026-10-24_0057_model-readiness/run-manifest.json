@@ -1,0 +1,341 @@
+{
+  "skill_version": "1.0.0",
+  "created": "2026-10-24T00:57:17",
+  "dataset": "final-treino-val",
+  "sources": [
+    "C:/Users/augus/OneDrive/Desktop/code-challenge-eramia26/data/final_treino_val.csv"
+  ],
+  "quick": false,
+  "privacy": {
+    "sensitive": null,
+    "raw_pii": false,
+    "mask_personal": false
+  },
+  "reviews": {
+    "C:\\Users\\augus\\OneDrive\\Desktop\\code-challenge-eramia26\\data\\final_treino_val.csv|null": {
+      "types": {
+        "ID": "identifier",
+        "dadoclin1": "yes/no",
+        "dadoclin2": "yes/no",
+        "dadoclin3": "yes/no",
+        "dadoclin4": "yes/no",
+        "dadoclin5": "yes/no",
+        "dadoclin6": "yes/no",
+        "dadoclin7": "yes/no",
+        "dadoclin8": "yes/no",
+        "dadoclin9": "yes/no",
+        "dadoclin10": "yes/no",
+        "dadoclin11": "yes/no",
+        "dadoclin12": "yes/no",
+        "dadoclin13": "yes/no",
+        "dadoclin14": "yes/no",
+        "sociodemografico1": "yes/no",
+        "sociodemografico2": "yes/no",
+        "sociodemografico3": "measurement",
+        "sociodemografico4": "coded category",
+        "sociodemografico5": "coded category",
+        "comorbidade1": "yes/no",
+        "comorbidade2": "yes/no",
+        "comorbidade3": "yes/no",
+        "comorbidade4": "yes/no",
+        "comorbidade5": "yes/no",
+        "comorbidade6": "yes/no",
+        "comorbidade7": "yes/no",
+        "DESFECHO": "yes/no"
+      },
+      "personal": {
+        "ID": "other personal"
+      },
+      "not_personal": [
+        "sociodemografico3",
+        "sociodemografico4",
+        "sociodemografico5"
+      ],
+      "columns": [
+        "DESFECHO",
+        "ID",
+        "comorbidade1",
+        "comorbidade2",
+        "comorbidade3",
+        "comorbidade4",
+        "comorbidade5",
+        "comorbidade6",
+        "comorbidade7",
+        "dadoclin1",
+        "dadoclin10",
+        "dadoclin11",
+        "dadoclin12",
+        "dadoclin13",
+        "dadoclin14",
+        "dadoclin2",
+        "dadoclin3",
+        "dadoclin4",
+        "dadoclin5",
+        "dadoclin6",
+        "dadoclin7",
+        "dadoclin8",
+        "dadoclin9",
+        "sociodemografico1",
+        "sociodemografico2",
+        "sociodemografico3",
+        "sociodemografico4",
+        "sociodemografico5"
+      ]
+    }
+  },
+  "python": "3.13.2",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "notes": {
+    "s1": {
+      "dir": "C:\\Users\\augus\\OneDrive\\Desktop\\code-challenge-eramia26\\eda\\final-treino-val",
+      "draft": "notes\\final-treino-val.md",
+      "draft_sha": "b0e9416d80473d40c2c03b2c75f4a9b68b9c27ddba4cb39b731d70994ef36fa0",
+      "renames": {},
+      "changes": {},
+      "found_by": "new"
+    }
+  },
+  "tables": {
+    "tables/outcome-s1-desfecho.csv": {
+      "origin": "relations",
+      "rows": 26
+    },
+    "tables/relations-s1.csv": {
+      "origin": "relations",
+      "rows": 351
+    },
+    "tables/relations-s1-matrix.csv": {
+      "origin": "relations",
+      "rows": 729
+    },
+    "tables/q01.csv": {
+      "origin": "query q01",
+      "label": "Death rate by age band (sociodemografico3) with 95% Wilson interval",
+      "basis": "full",
+      "rows": 10,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q02.csv": {
+      "origin": "query q02",
+      "label": "Death rate when each binary flag is 1 vs 0, crude and age-adjusted (Mantel-Haenszel risk difference over 10-year age bands)",
+      "basis": "full",
+      "rows": 23,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q03.csv": {
+      "origin": "query q03",
+      "label": "Death rate and median age per sociodemografico4 code, with 95% Wilson interval",
+      "basis": "full",
+      "rows": 27,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q04.csv": {
+      "origin": "query q04",
+      "label": "Death rate and median age per sociodemografico5 code, with 95% Wilson interval",
+      "basis": "full",
+      "rows": 5,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q05.csv": {
+      "origin": "query q05",
+      "label": "Identical predictor profiles: how many rows share their full predictor vector with another row, and how many such groups mix both outcomes",
+      "basis": "full",
+      "rows": 1,
+      "count_column": "distinct_profiles",
+      "masked": {}
+    },
+    "tables/q06.csv": {
+      "origin": "query q06",
+      "label": "sociodemografico1 x sociodemografico2: counts, age range and death rate (checks whether flag 2 is restricted to one group / an age window)",
+      "basis": "full",
+      "rows": 3,
+      "count_column": "n",
+      "masked": {}
+    },
+    "tables/q07.csv": {
+      "origin": "query q07",
+      "label": "Count of clinical flags set (dadoclin1-14) per patient vs death rate; zero-flag rows may hide 'not recorded'",
+      "basis": "full",
+      "rows": 10,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q08.csv": {
+      "origin": "query q08",
+      "label": "Comorbidity count per patient vs death rate",
+      "basis": "full",
+      "rows": 4,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q09.csv": {
+      "origin": "query q09",
+      "label": "Age-standardised mortality ratio (observed/expected deaths, expected from 10-year age-band rates) per sociodemografico4 code",
+      "basis": "full",
+      "rows": 27,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q10.csv": {
+      "origin": "query q10",
+      "label": "Age-standardised mortality ratio per sociodemografico5 code",
+      "basis": "full",
+      "rows": 5,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q11.csv": {
+      "origin": "query q11",
+      "label": "Death rate by number of clinical flags within age groups (does the inverse pattern survive age?)",
+      "basis": "full",
+      "rows": 9,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/q12.csv": {
+      "origin": "query q12",
+      "label": "Age (sociodemografico3) distribution by outcome, plus edge values",
+      "basis": "full",
+      "rows": 2,
+      "count_column": "n",
+      "masked": {}
+    },
+    "tables/q13.csv": {
+      "origin": "query q13",
+      "label": "Rare sociodemografico4 codes: how many codes and rows fall under 50 and under 20 rows (one-hot / target-encoding risk; 5-fold training folds see ~80% of these)",
+      "basis": "full",
+      "rows": 1,
+      "count_column": "codes_total",
+      "masked": {}
+    },
+    "tables/q14.csv": {
+      "origin": "query q14",
+      "label": "Age-standardised mortality ratio per sociodemografico4 code, codes with at least 20 rows (for chart)",
+      "basis": "full",
+      "rows": 22,
+      "count_column": null,
+      "masked": {}
+    },
+    "tables/c05.csv": {
+      "origin": "chart c05",
+      "x": "bin_start",
+      "y": "count",
+      "format": "count",
+      "count_column": null
+    },
+    "tables/quality-scorecard.csv": {
+      "origin": "report"
+    }
+  },
+  "charts": {
+    "c01": {
+      "png": "charts\\c01.png",
+      "table": "tables/q01.csv",
+      "spec": "charts\\specs\\c01.json",
+      "title": "Death rate rises steadily with age",
+      "description": "Death rate (%) per 10-year band of sociodemografico3 with 95% Wilson intervals, all 6,332 patients.",
+      "alt": "Death rate rises steadily with age. Death rate (%) per 10-year band of sociodemografico3 with 95% Wilson intervals, all 6,332 patients. Data in tables/q01.csv.",
+      "type": "dot",
+      "mode": "report"
+    },
+    "c02": {
+      "png": "charts\\c02.png",
+      "table": "tables/q02.csv",
+      "spec": "charts\\specs\\c02.json",
+      "title": "Age-adjusted: comorbidities up, clinical flags down",
+      "description": "Age-adjusted (Mantel-Haenszel over 10-year bands) difference in death rate, flag = 1 minus flag = 0, in percentage points, for all 23 binary predictors.",
+      "alt": "Age-adjusted: comorbidities up, clinical flags down. Age-adjusted (Mantel-Haenszel over 10-year bands) difference in death rate, flag = 1 minus flag = 0, in percentage points, for all 23 binary predictors. Data in tables/q02.csv.",
+      "type": "bar",
+      "mode": "report"
+    },
+    "c03": {
+      "png": "charts\\c03.png",
+      "table": "tables/q11.csv",
+      "spec": "charts\\specs\\c03.json",
+      "title": "Fewer clinical flags, more deaths, at every age",
+      "description": "Death rate (%) by number of dadoclin flags set (0-2, 3-5, 6+) within three age groups of sociodemografico3, all 6,332 patients.",
+      "alt": "Fewer clinical flags, more deaths, at every age. Death rate (%) by number of dadoclin flags set (0-2, 3-5, 6+) within three age groups of sociodemografico3, all 6,332 patients. Data in tables/q11.csv.",
+      "type": "bar",
+      "mode": "report"
+    },
+    "c04": {
+      "png": "charts\\c04.png",
+      "table": "tables/q14.csv",
+      "spec": "charts\\specs\\c04.json",
+      "title": "Region codes add little once age is known",
+      "description": "Age-standardised mortality ratio (observed / expected deaths) with 95% interval for the 22 sociodemografico4 codes with at least 20 patients; 1.0 means the code's deaths match its age mix.",
+      "alt": "Region codes add little once age is known. Age-standardised mortality ratio (observed / expected deaths) with 95% interval for the 22 sociodemografico4 codes with at least 20 patients; 1.0 means the code's deaths match its age mix. Data in tables/q14.csv.",
+      "type": "dot",
+      "mode": "report"
+    },
+    "c05": {
+      "png": "charts\\c05.png",
+      "table": "tables/c05.csv",
+      "spec": "charts\\specs\\c05.json",
+      "title": "Patients span every age from 0 to 102, skewed toward older adults",
+      "description": "Distribution of sociodemografico3 (read as age in years), all 6,332 patients.",
+      "alt": "Patients span every age from 0 to 102, skewed toward older adults. Distribution of sociodemografico3 (read as age in years), all 6,332 patients. Data in tables/c05.csv.",
+      "type": "histogram",
+      "mode": "report"
+    }
+  },
+  "level": "expert",
+  "files": [
+    "charts/c01.png",
+    "charts/c02.png",
+    "charts/c03.png",
+    "charts/c04.png",
+    "charts/c05.png",
+    "charts/specs/c01.json",
+    "charts/specs/c02.json",
+    "charts/specs/c03.json",
+    "charts/specs/c04.json",
+    "charts/specs/c05.json",
+    "data-dictionary.csv",
+    "facts.json",
+    "issues.csv",
+    "notes/final-treino-val.md",
+    "profile.json",
+    "queries/q01.sql",
+    "queries/q02.sql",
+    "queries/q03.sql",
+    "queries/q04.sql",
+    "queries/q05.sql",
+    "queries/q06.sql",
+    "queries/q07.sql",
+    "queries/q08.sql",
+    "queries/q09.sql",
+    "queries/q10.sql",
+    "queries/q11.sql",
+    "queries/q12.sql",
+    "queries/q13.sql",
+    "queries/q14.sql",
+    "relations.json",
+    "report.html",
+    "report.md",
+    "sources.json",
+    "tables/c05.csv",
+    "tables/outcome-s1-desfecho.csv",
+    "tables/q01.csv",
+    "tables/q02.csv",
+    "tables/q03.csv",
+    "tables/q04.csv",
+    "tables/q05.csv",
+    "tables/q06.csv",
+    "tables/q07.csv",
+    "tables/q08.csv",
+    "tables/q09.csv",
+    "tables/q10.csv",
+    "tables/q11.csv",
+    "tables/q12.csv",
+    "tables/q13.csv",
+    "tables/q14.csv",
+    "tables/quality-scorecard.csv",
+    "tables/relations-s1-matrix.csv",
+    "tables/relations-s1.csv"
+  ]
+}

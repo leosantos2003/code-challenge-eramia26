@@ -1,0 +1,428 @@
+{
+  "notes_version": 1,
+  "locations": [
+    "C:\\Users\\augus\\OneDrive\\Desktop\\code-challenge-eramia26\\data\\final_treino_val.csv|null"
+  ],
+  "schema": [
+    [
+      "ID",
+      "text"
+    ],
+    [
+      "dadoclin1",
+      "integer"
+    ],
+    [
+      "dadoclin2",
+      "integer"
+    ],
+    [
+      "dadoclin3",
+      "integer"
+    ],
+    [
+      "dadoclin4",
+      "integer"
+    ],
+    [
+      "dadoclin5",
+      "integer"
+    ],
+    [
+      "dadoclin6",
+      "integer"
+    ],
+    [
+      "dadoclin7",
+      "integer"
+    ],
+    [
+      "dadoclin8",
+      "integer"
+    ],
+    [
+      "dadoclin9",
+      "integer"
+    ],
+    [
+      "dadoclin10",
+      "integer"
+    ],
+    [
+      "dadoclin11",
+      "integer"
+    ],
+    [
+      "dadoclin12",
+      "integer"
+    ],
+    [
+      "dadoclin13",
+      "integer"
+    ],
+    [
+      "dadoclin14",
+      "integer"
+    ],
+    [
+      "sociodemografico1",
+      "integer"
+    ],
+    [
+      "sociodemografico2",
+      "integer"
+    ],
+    [
+      "sociodemografico3",
+      "integer"
+    ],
+    [
+      "sociodemografico4",
+      "integer"
+    ],
+    [
+      "sociodemografico5",
+      "integer"
+    ],
+    [
+      "comorbidade1",
+      "integer"
+    ],
+    [
+      "comorbidade2",
+      "integer"
+    ],
+    [
+      "comorbidade3",
+      "integer"
+    ],
+    [
+      "comorbidade4",
+      "integer"
+    ],
+    [
+      "comorbidade5",
+      "integer"
+    ],
+    [
+      "comorbidade6",
+      "integer"
+    ],
+    [
+      "comorbidade7",
+      "integer"
+    ],
+    [
+      "DESFECHO",
+      "integer"
+    ]
+  ],
+  "signatures": {
+    "ID": {
+      "distinct": 6332,
+      "top": []
+    },
+    "dadoclin1": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin2": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin3": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin4": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin5": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin6": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin7": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin8": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin9": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin10": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin11": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin12": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin13": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "dadoclin14": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "sociodemografico1": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "sociodemografico2": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "sociodemografico3": {
+      "distinct": 103,
+      "top": [
+        "349c41201b62",
+        "44c8031cb036",
+        "5316ca1c5ddc",
+        "7f2253d7e228",
+        "872261620421",
+        "a21855da08cb",
+        "c75cb66ae28d",
+        "eb624dbe56eb",
+        "f74efabef12e",
+        "ff5a1ae012af"
+      ]
+    },
+    "sociodemografico4": {
+      "distinct": 27,
+      "top": [
+        "19581e27de7c",
+        "3fdba35f04dc",
+        "4ec9599fc203",
+        "4fc82b26aecb",
+        "535fa30d7e25",
+        "5f9c4ab08cac",
+        "7902699be42c",
+        "9400f1b21cb5",
+        "c2356069e9d1",
+        "ef2d127de37b"
+      ]
+    },
+    "sociodemografico5": {
+      "distinct": 5,
+      "top": [
+        "4b227777d4dd",
+        "4e07408562be",
+        "6b86b273ff34",
+        "d4735e3a265e",
+        "ef2d127de37b"
+      ]
+    },
+    "comorbidade1": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "comorbidade2": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "comorbidade3": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "comorbidade4": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "comorbidade5": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "comorbidade6": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "comorbidade7": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    },
+    "DESFECHO": {
+      "distinct": 2,
+      "top": [
+        "5feceb66ffc8",
+        "6b86b273ff34"
+      ]
+    }
+  },
+  "reading": {
+    "C:\\Users\\augus\\OneDrive\\Desktop\\code-challenge-eramia26\\data\\final_treino_val.csv|null": {}
+  },
+  "rules": [
+    "sociodemografico2 = 0 OR sociodemografico1 = 0"
+  ],
+  "joins": [],
+  "reviews": {
+    "C:\\Users\\augus\\OneDrive\\Desktop\\code-challenge-eramia26\\data\\final_treino_val.csv|null": {
+      "types": {
+        "ID": "identifier",
+        "dadoclin1": "yes/no",
+        "dadoclin2": "yes/no",
+        "dadoclin3": "yes/no",
+        "dadoclin4": "yes/no",
+        "dadoclin5": "yes/no",
+        "dadoclin6": "yes/no",
+        "dadoclin7": "yes/no",
+        "dadoclin8": "yes/no",
+        "dadoclin9": "yes/no",
+        "dadoclin10": "yes/no",
+        "dadoclin11": "yes/no",
+        "dadoclin12": "yes/no",
+        "dadoclin13": "yes/no",
+        "dadoclin14": "yes/no",
+        "sociodemografico1": "yes/no",
+        "sociodemografico2": "yes/no",
+        "sociodemografico3": "measurement",
+        "sociodemografico4": "coded category",
+        "sociodemografico5": "coded category",
+        "comorbidade1": "yes/no",
+        "comorbidade2": "yes/no",
+        "comorbidade3": "yes/no",
+        "comorbidade4": "yes/no",
+        "comorbidade5": "yes/no",
+        "comorbidade6": "yes/no",
+        "comorbidade7": "yes/no",
+        "DESFECHO": "yes/no"
+      },
+      "personal": {
+        "ID": "other personal"
+      },
+      "not_personal": [
+        "sociodemografico3",
+        "sociodemografico4",
+        "sociodemografico5"
+      ],
+      "columns": [
+        "DESFECHO",
+        "ID",
+        "comorbidade1",
+        "comorbidade2",
+        "comorbidade3",
+        "comorbidade4",
+        "comorbidade5",
+        "comorbidade6",
+        "comorbidade7",
+        "dadoclin1",
+        "dadoclin10",
+        "dadoclin11",
+        "dadoclin12",
+        "dadoclin13",
+        "dadoclin14",
+        "dadoclin2",
+        "dadoclin3",
+        "dadoclin4",
+        "dadoclin5",
+        "dadoclin6",
+        "dadoclin7",
+        "dadoclin8",
+        "dadoclin9",
+        "sociodemografico1",
+        "sociodemografico2",
+        "sociodemografico3",
+        "sociodemografico4",
+        "sociodemografico5"
+      ]
+    }
+  },
+  "front": {
+    "notes_version": 1,
+    "dataset": "final-treino-val",
+    "locations": [
+      "C:\\Users\\augus\\OneDrive\\Desktop\\code-challenge-eramia26\\data\\final_treino_val.csv"
+    ],
+    "schema_fingerprint": "b824c9b4afd94305",
+    "last_run": "2026-10-24",
+    "sensitive_mode": null,
+    "hide_personal_values": false,
+    "raw_pii_output": false
+  },
+  "body": "# final-treino-val — dataset notes\n\n## What a row is\n\n**Row** — one hospitalised patient; `ID` is unique per row. [inferred]\n\n## Columns\n\n- `DESFECHO` — outcome: 1 = death (positive class), 0 = cure, per the challenge rules. [inferred]\n- `sociodemografico3` — read as age in years; the challenge calls it quantitative discrete. [inferred]\n- `sociodemografico1` — binary; 0 read as female, because `sociodemografico2` only occurs when it is 0. [inferred]\n- `sociodemografico2` — pregnancy-like flag nested within `sociodemografico1 = 0`, young adults. [inferred]\n- `sociodemografico4` — nominal code with 27 levels, region/state-like; many rare levels. [inferred]\n- `sociodemografico5` — nominal code with 5 levels, demographic group. [inferred]\n- `dadoclin1`–`dadoclin14` — binary clinical signs; 0 may mean absent or not recorded. [inferred]\n- `comorbidade1`–`comorbidade7` — binary comorbidities. [inferred]\n\n## How to read the file\n\nComma-delimited UTF-8 with header; all predictors are integers. [inferred]\n\n## Relationships\n\n- **Nesting rule** — `sociodemografico2 = 1` only when `sociodemografico1 = 0` (stated rule, rechecked each run). [inferred]\n- **Age confounding** — `sociodemografico3` is tied to comorbidities and to `sociodemografico4`/`sociodemografico5`; adjust for age before reading their effects. [inferred]\n\n## Quirks and things to ignore\n\n- **Inverse clinical flags** — more `dadoclin` flags set goes with lower death rate, within every age group. [inferred]\n\n## Open questions\n\n- Does `dadoclin = 0` mean \"absent\" or \"absent or not recorded\"?\n- What do `sociodemografico4` and `sociodemografico5` codes stand for?\n\n## History\n\n- 2026-10-24 — first run; 28 columns, 6,332 rows\n",
+  "last_run_dir": "C:\\Users\\augus\\OneDrive\\Desktop\\code-challenge-eramia26\\eda\\final-treino-val\\runs\\2026-10-24_0057_model-readiness",
+  "previous_run_dir": null
+}

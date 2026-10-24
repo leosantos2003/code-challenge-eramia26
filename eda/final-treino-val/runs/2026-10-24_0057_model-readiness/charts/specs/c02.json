@@ -1,0 +1,15 @@
+{
+  "id": "c02",
+  "type": "bar",
+  "title": "Age-adjusted: comorbidities up, clinical flags down",
+  "description": "Age-adjusted (Mantel-Haenszel over 10-year bands) difference in death rate, flag = 1 minus flag = 0, in percentage points, for all 23 binary predictors.",
+  "data": {
+    "table": "tables/q02.csv"
+  },
+  "x": "feature",
+  "y": "age_adjusted_diff_pts",
+  "top": 23,
+  "format": "number",
+  "x_label": "Predictor",
+  "y_label": "Age-adjusted difference (points)"
+}

@@ -1,0 +1,3 @@
+-- q01: Death rate by age band (sociodemografico3) with 95% Wilson interval
+-- basis: full
+WITH b AS (SELECT least(floor(sociodemografico3 / 10) * 10, 90)::INT AS age_band, DESFECHO FROM s1), g AS (SELECT age_band, count(*) AS n, sum(DESFECHO) AS k FROM b GROUP BY age_band) SELECT CASE WHEN age_band = 90 THEN '90+' ELSE age_band::VARCHAR || '-' || (age_band + 9)::VARCHAR END AS age_group, n, k AS deaths, 100.0 * k / n AS death_rate_pct, 100 * ((k + 1.92) / (n + 3.84) - 1.96 * sqrt(k * (n - k) / n + 0.96) / (n + 3.84)) AS lo_pct, 100 * ((k + 1.92) / (n + 3.84) + 1.96 * sqrt(k * (n - k) / n + 0.96) / (n + 3.84)) AS hi_pct FROM g ORDER BY age_band;

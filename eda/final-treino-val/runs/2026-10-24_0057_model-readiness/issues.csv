@@ -1,0 +1,2 @@
+id,severity,dimension,columns,issue,rows_affected,pct_affected,examples,impact,suggested_next_step
+s1-i001,low,privacy,ID,"Personal data (other personal, from column review)",6332,100.0,,Personal data must stay out of shared results.,Masked in outputs; keep it out of shared results.

@@ -1,0 +1,3 @@
+-- q14: Age-standardised mortality ratio per sociodemografico4 code, codes with at least 20 rows (for chart)
+-- basis: full
+WITH b AS (SELECT *, least(floor(sociodemografico3 / 10) * 10, 90)::INT AS age_band FROM s1), r AS (SELECT age_band, avg(DESFECHO) AS band_rate FROM b GROUP BY age_band), e AS (SELECT b.sociodemografico4 AS code, count(*) AS n, sum(b.DESFECHO) AS observed, sum(r.band_rate) AS expected FROM b JOIN r USING (age_band) GROUP BY b.sociodemografico4) SELECT 'code ' || code::VARCHAR AS sociodemografico4, n, observed / expected AS smr, observed / expected * exp(-1.96 / sqrt(observed)) AS smr_lo, observed / expected * exp(1.96 / sqrt(observed)) AS smr_hi FROM e WHERE n >= 20 ORDER BY smr;

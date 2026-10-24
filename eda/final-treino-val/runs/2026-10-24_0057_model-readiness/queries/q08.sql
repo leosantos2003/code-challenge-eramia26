@@ -1,0 +1,3 @@
+-- q08: Comorbidity count per patient vs death rate
+-- basis: full
+WITH c AS (SELECT comorbidade1 + comorbidade2 + comorbidade3 + comorbidade4 + comorbidade5 + comorbidade6 + comorbidade7 AS comorb_flags, sociodemografico3 AS age, DESFECHO FROM s1), g AS (SELECT least(comorb_flags, 3) AS f, count(*) AS n, sum(DESFECHO) AS k, median(age) AS median_age FROM c GROUP BY ALL) SELECT CASE WHEN f = 3 THEN '3+' ELSE f::VARCHAR END AS comorbidities, n, 100.0 * k / n AS death_rate_pct, 100 * ((k + 1.92) / (n + 3.84) - 1.96 * sqrt(k * (n - k) / n + 0.96) / (n + 3.84)) AS lo_pct, 100 * ((k + 1.92) / (n + 3.84) + 1.96 * sqrt(k * (n - k) / n + 0.96) / (n + 3.84)) AS hi_pct, median_age FROM g ORDER BY f;

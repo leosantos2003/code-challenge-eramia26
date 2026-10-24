@@ -1,0 +1,18 @@
+{
+  "id": "c04",
+  "type": "dot",
+  "title": "Region codes add little once age is known",
+  "description": "Age-standardised mortality ratio (observed / expected deaths) with 95% interval for the 22 sociodemografico4 codes with at least 20 patients; 1.0 means the code's deaths match its age mix.",
+  "data": {
+    "table": "tables/q14.csv"
+  },
+  "x": "sociodemografico4",
+  "y": "smr",
+  "lo": "smr_lo",
+  "hi": "smr_hi",
+  "sort": false,
+  "format": "number",
+  "x_label": "sociodemografico4 code",
+  "y_label": "Observed / expected deaths",
+  "note": "Dot: estimate; line: its interval."
+}

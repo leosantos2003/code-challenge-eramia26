@@ -1,0 +1,7 @@
+dimension,status,issues,top_issue,top_issue_id
+Completeness,✅ No problems found,0,,
+Validity,✅ No problems found,0,,
+Consistency,✅ No problems found,0,,
+Uniqueness,✅ No problems found,0,,
+Integrity,— Not checked (one source),0,,
+Freshness,— Not checked (no date column),0,,
