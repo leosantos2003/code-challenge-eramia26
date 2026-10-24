@@ -12,7 +12,7 @@ from sklearn.model_selection import StratifiedKFold
 from src.config import MODEL_NAMES
 from src.data import FeatureSpec
 from src.metrics import evaluate, select_threshold
-from src.models import make_model
+from src.models import make_model, validate_model_dependencies
 
 
 @dataclass
@@ -38,6 +38,7 @@ def train_models(
     report: Callable[[str], None] | None = None,
 ) -> list[TrainingResult]:
     """Gera probabilidades OOF e pipelines finais para cada modelo solicitado."""
+    validate_model_dependencies(list(model_names))
     cv = StratifiedKFold(n_splits=folds, shuffle=True, random_state=seed)
     results: list[TrainingResult] = []
     for name in model_names:

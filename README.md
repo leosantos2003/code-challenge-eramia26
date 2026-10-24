@@ -1,6 +1,6 @@
 # Code Challenge ERAMIA-RS 2026
 
-Implementação reproduzível de 19 modelos lineares, probabilísticos, baseados em
+Implementação reproduzível de 26 modelos lineares, probabilísticos, baseados em
 vizinhança, árvores, *boosting*, SVM, redes neurais e ensemble. A relação completa
 e as configurações estão em [documentation.md](docs/documentation.md).
 
@@ -28,7 +28,7 @@ Com `data/final_treino_val.csv` no projeto:
 python scripts/run_all.py
 ```
 
-O comando faz validação cruzada estratificada de 5 folds para os 19 modelos, grava
+O comando faz validação cruzada estratificada de 5 folds para os 26 modelos, grava
 as probabilidades *out-of-fold* e então treina a versão final de cada pipeline
 usando todos os 6.332 registros. Os resultados comparáveis ficam em
 `artifacts/metrics.csv`; os pipelines ficam em `artifacts/models/`.
@@ -37,6 +37,14 @@ Ao fim do treinamento, os gráficos de AUC-ROC OOF, LR− e F1 também são gera
 em `artifacts/figures/` e o painel [graficos.md](docs/graficos.md) é substituído
 automaticamente para apontar para as imagens mais recentes. Os três gráficos
 mantêm a mesma ordem de modelos no eixo x, mesmo que as métricas variem.
+
+Além dos classificadores supervisionados, a comparação contém um baseline
+(DummyClassifier), um ensemble de regras estilo RuleFit, TabICL, dois
+classificadores por densidade (KDE e mistura gaussiana) e dois detectores de
+anomalia calibrados. Na primeira execução, TabICL baixa seu checkpoint
+pré-treinado automaticamente; portanto, essa etapa precisa de acesso à internet
+e pode instalar/baixar componentes consideravelmente maiores que os demais
+modelos.
 
 Parâmetros como `--folds`, `--seed` e `--output-dir` continuam disponíveis:
 

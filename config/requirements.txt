@@ -6,4 +6,5 @@ matplotlib>=3.8
 numpy>=1.26
 pandas>=2.1
 scikit-learn>=1.8,<1.10
+tabicl>=2.2,<3.0
 xgboost>=2.0,<3.0

@@ -2,10 +2,12 @@
 
 from __future__ import annotations
 
+from importlib.util import find_spec
 from typing import Any
 
 from sklearn.calibration import CalibratedClassifierCV
 from sklearn.discriminant_analysis import LinearDiscriminantAnalysis, QuadraticDiscriminantAnalysis
+from sklearn.dummy import DummyClassifier
 from sklearn.ensemble import (
     ExtraTreesClassifier,
     GradientBoostingClassifier,
@@ -23,7 +25,21 @@ from sklearn.tree import DecisionTreeClassifier
 
 from src.config import MODEL_NAMES, RANDOM_STATE
 from src.data import FeatureSpec
+from src.experimental_models import (
+    AnomalyScoreClassifier,
+    ClassConditionalDensityClassifier,
+    RuleFitLikeClassifier,
+)
 from src.preprocessing import CatBoostPreprocessor, make_preprocessor
+
+
+_EXTERNAL_DEPENDENCIES = {
+    "catboost": ("catboost", "catboost"),
+    "ebm": ("interpret", "interpret-core"),
+    "lightgbm": ("lightgbm", "lightgbm"),
+    "tabicl": ("tabicl", "tabicl"),
+    "xgboost": ("xgboost", "xgboost"),
+}
 
 
 def _missing_dependency(package: str, model_name: str, error: ImportError) -> ImportError:
@@ -31,6 +47,21 @@ def _missing_dependency(package: str, model_name: str, error: ImportError) -> Im
         f"O modelo {model_name!r} exige o pacote {package!r}. "
         "Instale as dependências com: python -m pip install -r config/requirements.txt"
     )
+
+
+def validate_model_dependencies(model_names: tuple[str, ...] | list[str]) -> None:
+    """Interrompe antes do treino se faltar pacote de algum modelo solicitado."""
+    missing = []
+    for model_name in model_names:
+        dependency = _EXTERNAL_DEPENDENCIES.get(model_name)
+        if dependency is not None and find_spec(dependency[0]) is None:
+            missing.append(f"{model_name} ({dependency[1]})")
+    if missing:
+        raise ImportError(
+            "Dependências ausentes para: "
+            + ", ".join(missing)
+            + ". Instale com: python -m pip install -r config/requirements.txt"
+        )
 
 
 def _make_catboost_model(spec: FeatureSpec, random_state: int) -> Pipeline:
@@ -51,6 +82,24 @@ def _make_catboost_model(spec: FeatureSpec, random_state: int) -> Pipeline:
         verbose=False,
         allow_writing_files=False,
     )
+    return Pipeline([("preprocess", CatBoostPreprocessor(spec)), ("model", estimator)])
+
+
+def _make_tabicl_model(spec: FeatureSpec, random_state: int) -> Pipeline:
+    try:
+        from tabicl import TabICLClassifier
+    except ImportError as error:
+        raise _missing_dependency("tabicl", "tabicl", error) from error
+    estimator = TabICLClassifier(
+        n_estimators=4,
+        batch_size=4,
+        kv_cache=False,
+        random_state=random_state,
+        n_jobs=-1,
+        verbose=False,
+    )
+    # TabICL lida nativamente com dados tabulares, inclusive as duas variáveis
+    # nominais. A transformação apenas completa ausências e preserva o DataFrame.
     return Pipeline([("preprocess", CatBoostPreprocessor(spec)), ("model", estimator)])
 
 
@@ -131,6 +180,8 @@ def make_model(name: str, spec: FeatureSpec, random_state: int = RANDOM_STATE) -
 
     if name == "catboost":
         return _make_catboost_model(spec, random_state)
+    if name == "tabicl":
+        return _make_tabicl_model(spec, random_state)
     if name == "stacking_ensemble":
         return _make_stacking_model(spec, random_state)
 
@@ -141,8 +192,14 @@ def make_model(name: str, spec: FeatureSpec, random_state: int = RANDOM_STATE) -
         "svm_rbf",
         "linear_svm_calibrated",
         "mlp",
+        "kde_bayes",
+        "gaussian_mixture_bayes",
+        "isolation_forest_anomaly",
+        "sgd_one_class_svm_anomaly",
     }
-    if name == "logistic_regression":
+    if name == "dummy_classifier":
+        estimator: Any = DummyClassifier(strategy="prior")
+    elif name == "logistic_regression":
         estimator: Any = LogisticRegression(C=0.7, max_iter=2_000, random_state=random_state)
     elif name == "logistic_elastic_net":
         estimator = LogisticRegression(
@@ -189,6 +246,8 @@ def make_model(name: str, spec: FeatureSpec, random_state: int = RANDOM_STATE) -
             subsample=0.85,
             random_state=random_state,
         )
+    elif name == "rulefit_like":
+        estimator = RuleFitLikeClassifier(random_state=random_state)
     elif name == "hist_gradient_boosting":
         estimator = HistGradientBoostingClassifier(
             learning_rate=0.04,
@@ -214,20 +273,36 @@ def make_model(name: str, spec: FeatureSpec, random_state: int = RANDOM_STATE) -
             method="sigmoid",
             cv=3,
         )
-    else:
-        if name == "mlp":
-            estimator = MLPClassifier(
-                hidden_layer_sizes=(64, 32),
-                alpha=1e-3,
-                batch_size=128,
-                early_stopping=True,
-                validation_fraction=0.15,
-                n_iter_no_change=25,
-                max_iter=500,
-                random_state=random_state,
-            )
-        else:  # ebm
-            estimator = _make_ebm_model(random_state)
+    elif name == "mlp":
+        estimator = MLPClassifier(
+            hidden_layer_sizes=(64, 32),
+            alpha=1e-3,
+            batch_size=128,
+            early_stopping=True,
+            validation_fraction=0.15,
+            n_iter_no_change=25,
+            max_iter=500,
+            random_state=random_state,
+        )
+    elif name == "ebm":
+        estimator = _make_ebm_model(random_state)
+    elif name == "kde_bayes":
+        estimator = ClassConditionalDensityClassifier(
+            density="kde",
+            bandwidth=0.8,
+            random_state=random_state,
+        )
+    elif name == "gaussian_mixture_bayes":
+        estimator = ClassConditionalDensityClassifier(
+            density="gaussian_mixture",
+            n_components=3,
+            reg_covar=1e-4,
+            random_state=random_state,
+        )
+    elif name == "isolation_forest_anomaly":
+        estimator = AnomalyScoreClassifier(detector="isolation_forest", random_state=random_state)
+    else:  # sgd_one_class_svm_anomaly
+        estimator = AnomalyScoreClassifier(detector="sgd_one_class_svm", random_state=random_state)
     return Pipeline(
         [("preprocess", make_preprocessor(spec, scale_numeric=scaled)), ("model", estimator)]
     )

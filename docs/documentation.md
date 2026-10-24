@@ -1,9 +1,10 @@
 # Documentação técnica - Code Challenge ERAMIA-RS 2026
 
 Este projeto implementa uma solução reproduzível para o desafio de predição de
-óbito em pacientes hospitalizados. São treinados e comparados 19 modelos,
+óbito em pacientes hospitalizados. São treinados e comparados 26 modelos,
 abrangendo os seis sugeridos no regulamento e alternativas lineares,
-probabilísticas, de vizinhança, árvores, *boosting*, EBM e *stacking*.
+probabilísticas, de vizinhança, árvores, *boosting*, EBM, *stacking*, regras,
+densidade, anomalia e um modelo fundacional tabular.
 
 O objetivo operacional é receber o conjunto de teste sem rótulos e gerar um CSV
 com as colunas `id`, `prob` e `desfecho`. `prob` é a probabilidade estimada para
@@ -43,7 +44,8 @@ a classe positiva (óbito, classe `1`); `desfecho` é sempre calculado como
 │   ├── config.py              # Constantes, rótulos e configuração dos gráficos
 │   ├── data.py                # Leitura, validação e especificação das colunas
 │   ├── preprocessing.py       # Imputação, one-hot encoding e padronização
-│   ├── models.py              # Fábrica dos 19 pipelines de ML
+│   ├── models.py              # Fábrica dos 26 pipelines de ML
+│   ├── experimental_models.py # RuleFit-like, densidade e anomalia
 │   ├── metrics.py             # AUC-ROC, LR−, F1 e seleção de limiar
 │   ├── training.py            # Validação cruzada e ajuste final
 │   ├── artifacts.py           # Persistência e leitura dos artefatos
@@ -59,7 +61,9 @@ as decisões de validação necessárias para gerar uma submissão reproduzível
 O código foi separado por responsabilidade. `data.py` concentra o contrato dos
 CSV e impede que detalhes de leitura se espalhem pela aplicação. As
 transformações de atributos ficam em `preprocessing.py`, enquanto `models.py`
-contém a configuração dos 19 estimadores. As regras de avaliação e
+contém a configuração dos 26 estimadores. Os modelos que precisam adaptar uma
+interface não supervisionada a probabilidades ficam em experimental_models.py.
+As regras de avaliação e
 limiar ficam isoladas em `metrics.py`; `training.py` orquestra os folds sem saber
 como os arquivos são gravados; `artifacts.py` centraliza essa persistência.
 
@@ -98,7 +102,7 @@ calculados apenas nos dados de treinamento daquele fold.
 | Grupo de variáveis | Tratamento |
 |---|---|
 | `sociodemografico4`, `sociodemografico5` | Imputação pela moda e codificação one-hot, pois são nominais. |
-| CatBoost | Imputação e preservação das categorias como texto, para tratamento nativo. |
+| CatBoost e TabICL | Imputação e preservação das categorias como texto, para tratamento nativo. |
 | Variáveis binárias e quantitativas | Imputação pela mediana. |
 | Regressão logística, SVM e MLP | Padronização das preditoras numéricas após a imputação. |
 | Modelos baseados em árvores | Valores numéricos imputados, sem padronização. |
@@ -114,6 +118,7 @@ reproduzível.
 
 | Nome usado na linha de comando | Modelo | Configuração principal |
 |---|---|---|
+| `dummy_classifier` | Dummy Classifier | Baseline que retorna a prevalência observada da classe. |
 | `logistic_regression` | `LogisticRegression` | `C=0.7`, até 2.000 iterações. |
 | `logistic_elastic_net` | Regressão logística Elastic Net | `saga`, `l1_ratio=0.5`, até 5.000 iterações. |
 | `lda` | Linear Discriminant Analysis | Solucionador `lsqr` com *shrinkage* automático. |
@@ -124,15 +129,28 @@ reproduzível.
 | `random_forest` | `RandomForestClassifier` | 400 árvores, `max_features=sqrt`, pelo menos 5 amostras por folha. |
 | `extra_trees` | `ExtraTreesClassifier` | 500 árvores, `max_features=sqrt`, pelo menos 4 amostras por folha. |
 | `gradient_boosting` | `GradientBoostingClassifier` | 250 estimadores, taxa 0,03, profundidade 2, subamostragem 0,85. |
+| `rulefit_like` | Ensemble RuleFit-like | Regras de folhas de 120 árvores de boosting e regressão logística L1. |
 | `hist_gradient_boosting` | `HistGradientBoostingClassifier` | 300 iterações, taxa 0,04, até 15 folhas. |
 | `xgboost` | `XGBClassifier` | 400 árvores rasas, regularização e método `hist`. |
 | `lightgbm` | `LGBMClassifier` | 400 árvores, 15 folhas e regularização L2. |
 | `catboost` | `CatBoostClassifier` | 400 iterações, tratamento nativo das nominais. |
+| `tabicl` | TabICL | Modelo fundacional tabular pré-treinado, quatro visões do conjunto e seleção automática de dispositivo. |
 | `svm_rbf` | `SVC` calibrado | Kernel RBF, `C=1.0`, calibração sigmoidal interna de 3 folds para disponibilizar probabilidades. |
 | `linear_svm_calibrated` | `LinearSVC` calibrado | `C=0.7`, calibração sigmoidal interna de 3 folds. |
 | `mlp` | `MLPClassifier` | Duas camadas ocultas (64, 32), parada antecipada e até 500 iterações. |
 | `ebm` | Explainable Boosting Machine | 10 interações, 8 ensembles externos e parada antecipada. |
 | `stacking_ensemble` | Stacking | Regressão logística sobre probabilidades de logística, Extra Trees e Hist. Gradient Boosting. |
+| `kde_bayes` | KDE Bayesiano | Uma densidade gaussiana por classe, combinada com a prevalência da classe. |
+| `gaussian_mixture_bayes` | Mistura Gaussiana Bayesiana | GMM diagonal de até três componentes por classe. |
+| `isolation_forest_anomaly` | Isolation Forest calibrado | Ajustado nos sobreviventes e convertido em probabilidade por calibração logística interna. |
+| `sgd_one_class_svm_anomaly` | SGD One-Class SVM calibrado | Ajustado nos sobreviventes e convertido em probabilidade por calibração logística interna. |
+
+O Dummy é apenas uma referência mínima: ele ignora os atributos. RuleFit-like,
+KDE, mistura gaussiana e os detectores de anomalia são experimentais. Em
+particular, os detectores aprendem somente o padrão dos sobreviventes (classe 0)
+e usam os rótulos do fold de treino apenas para transformar seu escore em uma
+probabilidade comparável; eles não são tratados como modelos clínicos finais sem
+validação adicional.
 
 O SVM recebe uma etapa explícita de calibração; assim, `predict_proba` produz
 probabilidades apropriadas para AUC-ROC e para o arquivo de submissão.
@@ -145,7 +163,7 @@ Execute o treinamento completo com um único comando:
 python scripts/run_all.py
 ```
 
-O processo executa o seguinte fluxo para cada um dos 19 modelos:
+O processo executa o seguinte fluxo para cada um dos 26 modelos:
 
 ```text
 CSV de treino rotulado
@@ -252,7 +270,7 @@ A836141,0.4345000000,0
 
 | Arquivo | Conteúdo e finalidade |
 |---|---|
-| `metrics.csv` | Comparação consolidada dos 19 modelos. |
+| `metrics.csv` | Comparação consolidada dos 26 modelos. |
 | `oof_<modelo>.csv` | Probabilidade OOF e classe real usadas na validação. |
 | `thresholds.json` | Um limiar reprodutível para cada modelo. |
 | `threshold_details.csv` | Métricas de confusão no limiar escolhido. |
@@ -287,7 +305,11 @@ python scripts/generate_charts.py \
 
 O projeto requer Python 3.10 ou superior e as bibliotecas definidas em
 `config/requirements.txt`: NumPy, pandas, scikit-learn, joblib, Matplotlib,
-CatBoost, XGBoost, LightGBM e InterpretML Core (EBM).
+CatBoost, XGBoost, LightGBM, InterpretML Core (EBM) e TabICL.
+
+Na primeira execução de TabICL, o pacote obtém automaticamente o checkpoint
+pré-treinado. Assim, o comando único precisa de acesso à internet enquanto esse
+arquivo ainda não estiver em cache; as execuções posteriores reutilizam o cache.
 
 ```bash
 python3 -m venv .venv
