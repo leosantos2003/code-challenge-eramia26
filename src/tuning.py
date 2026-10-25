@@ -64,7 +64,10 @@ TUNABLE_MODEL_NAMES = tuple(name for name in MODEL_NAMES if name != "dummy_class
 # Com a mediana, perto do ótimo quase todos os trials são bons e a média de 2 folds
 # (desvio de ~0,03 entre folds) é ruidosa demais para separá-los: o melhor podia
 # ser podado. O quartil inferior ainda corta a maior parte do tempo gasto em trials ruins.
-PRUNER_PERCENTILE = 25.0
+# Atenção: no Optuna, ``PercentilePruner(p)`` *mantém* os ``p``% melhores. Para podar
+# os 25% piores, p = 75. Até 25/10/2026 o valor era 25, que podava 75% dos trials,
+# inclusive bons (parciais de 0,741 eram cortados com o melhor completo em 0,735).
+PRUNER_PERCENTILE = 75.0
 PRUNER_STARTUP_TRIALS = 8
 PRUNER_WARMUP_STEPS = 1
 
