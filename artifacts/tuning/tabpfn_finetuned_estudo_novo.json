@@ -1,0 +1,96 @@
+{
+  "cv_auc": 0.7372996172176125,
+  "baseline_cv_auc": 0.7365138172702741,
+  "gain": 0.0007857999473384059,
+  "params": {
+    "epochs": 5,
+    "learning_rate": 0.000277162789606865,
+    "weight_decay": 0.0008809085606935385,
+    "early_stopping_patience": 11,
+    "n_estimators_final_inference": 12,
+    "uf_feature": "expectativa_vida"
+  },
+  "trial_params": {
+    "epochs": 5,
+    "learning_rate": 0.000277162789606865,
+    "weight_decay": 0.0008809085606935385,
+    "early_stopping_patience": 11,
+    "n_estimators_final_inference": 12,
+    "uf_regiao": false,
+    "uf_expectativa_vida": true
+  },
+  "trial_number": 57,
+  "completed_trials": 67,
+  "study": "tabpfn_finetuned (cv-auc)",
+  "cv": {
+    "folds": 5,
+    "repeats": 2,
+    "cv_seed": 42,
+    "random_state": 2026
+  },
+  "selected_by": "recheck",
+  "updated": "2026-10-25",
+  "recheck": {
+    "cv": {
+      "folds": 5,
+      "repeats": 3,
+      "cv_seed": 7
+    },
+    "auc": 0.7376474672722526,
+    "baseline_auc": 0.7365177438906082,
+    "gain": 0.0011297233816444097,
+    "trial_number": 57,
+    "candidates": [
+      {
+        "trial_number": 27,
+        "tuning_auc": 0.7372996172176125,
+        "recheck_auc": 0.7360949007923244
+      },
+      {
+        "trial_number": 34,
+        "tuning_auc": 0.7372996172176125,
+        "recheck_auc": 0.7364326406730975
+      },
+      {
+        "trial_number": 57,
+        "tuning_auc": 0.7372996172176125,
+        "recheck_auc": 0.7376474672722526
+      },
+      {
+        "trial_number": 67,
+        "tuning_auc": 0.7372996172176125,
+        "recheck_auc": 0.735879843714189
+      },
+      {
+        "trial_number": 68,
+        "tuning_auc": 0.7372996172176125,
+        "recheck_auc": 0.7350475108781447
+      },
+      {
+        "trial_number": 70,
+        "tuning_auc": 0.7372996172176125,
+        "recheck_auc": 0.7360190768102615
+      },
+      {
+        "trial_number": 28,
+        "tuning_auc": 0.7372888929865129,
+        "recheck_auc": 0.7363833510385108
+      },
+      {
+        "trial_number": 29,
+        "tuning_auc": 0.7372888929865129,
+        "recheck_auc": 0.7349374414350461
+      },
+      {
+        "trial_number": 30,
+        "tuning_auc": 0.7372888929865129,
+        "recheck_auc": 0.7350386577509254
+      },
+      {
+        "trial_number": 32,
+        "tuning_auc": 0.7372888929865129,
+        "recheck_auc": 0.7358602369789533
+      }
+    ]
+  }
+}

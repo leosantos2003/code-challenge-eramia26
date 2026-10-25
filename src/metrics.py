@@ -6,20 +6,37 @@ import numpy as np
 import pandas as pd
 from sklearn.metrics import f1_score, roc_auc_score
 
-from src.config import THRESHOLD_MIN_SPECIFICITY
+from src.config import THRESHOLD_MIN_SPECIFICITY, THRESHOLD_RULE, THRESHOLD_TARGET_CURA, TEST_SIZE
+
+_DETAIL_KEYS = ("threshold", "lr_negative", "f1", "sensitivity", "specificity",
+                "true_negative", "false_positive", "false_negative", "true_positive")
+
+
+def threshold_strategy(rule: str = THRESHOLD_RULE) -> str:
+    """Descrição da regra de limiar gravada nas métricas."""
+    if rule == "cura":
+        return f"OOF: quantil com ~{THRESHOLD_TARGET_CURA} 'cura' esperados em {TEST_SIZE} pacientes"
+    return f"OOF: menor LR- com especificidade >= {THRESHOLD_MIN_SPECIFICITY:.0%}, depois maior F1"
 
 
 def select_threshold(
     y_true: pd.Series | np.ndarray,
     probabilities: np.ndarray,
     min_specificity: float = THRESHOLD_MIN_SPECIFICITY,
+    *,
+    rule: str = THRESHOLD_RULE,
+    target_cura: int = THRESHOLD_TARGET_CURA,
 ) -> tuple[float, dict[str, float | int]]:
-    """Escolhe limiar pelo menor LR− e, depois, pelo maior F1.
+    """Escolhe o limiar pela regra ``rule`` (ver ``THRESHOLD_RULE`` em src/config.py).
 
-    Só entram limiares com especificidade OOF de pelo menos ``min_specificity``
-    (ver ``THRESHOLD_MIN_SPECIFICITY``), para que a LR− no teste não dependa de
-    meia dúzia de sobreviventes. São avaliadas as probabilidades OOF distintas. A
-    regra de decisão devolvida é sempre reproduzível por ``prob >= threshold``.
+    - ``"cura"``: quantil das probabilidades OOF que deixa abaixo do limiar a fração
+      ``target_cura / TEST_SIZE`` das linhas, ou seja, ~``target_cura`` "cura"
+      esperados no teste. Um limiar fixo escolhido no treino, não no teste.
+    - ``"lr"``: menor LR− e, depois, maior F1, entre limiares com especificidade OOF
+      de pelo menos ``min_specificity``, para que a LR− no teste não dependa de meia
+      dúzia de sobreviventes. São avaliadas as probabilidades OOF distintas.
+
+    A regra de decisão devolvida é sempre reproduzível por ``prob >= threshold``.
     """
     if not 0.0 <= min_specificity <= 1.0:
         raise ValueError("min_specificity deve estar entre 0 e 1.")
@@ -27,6 +44,23 @@ def select_threshold(
     p = np.asarray(probabilities, dtype=float)
     if p.size == 0 or y.shape != p.shape or not np.isfinite(p).all() or ((p < 0) | (p > 1)).any():
         raise ValueError("Probabilidades inválidas para escolha de limiar.")
+    if rule == "cura":
+        if target_cura < 1:
+            raise ValueError("target_cura deve ser no mínimo 1.")
+        # Entre os cortes possíveis (valores distintos), o que deixa abaixo dele o nº
+        # de linhas mais próximo do alvo, com pelo menos uma: com empates (árvores
+        # rasas, Dummy), o quantil exato podia cair num bloco e não deixar ninguém.
+        ordered = np.sort(p)
+        target_rows = target_cura / TEST_SIZE * len(ordered)
+        cuts = np.unique(ordered)[1:]
+        if cuts.size == 0:
+            cuts = np.array([float(np.nextafter(ordered[0], 2.0))])
+        below = np.searchsorted(ordered, cuts, side="left")
+        threshold = float(cuts[int(np.argmin(np.abs(below - target_rows)))])
+        metrics = evaluate(y, p, threshold)
+        return threshold, {key: metrics[key] for key in _DETAIL_KEYS}
+    if rule != "lr":
+        raise ValueError(f"rule deve ser 'cura' ou 'lr', não {rule!r}.")
 
     total_positive = int(y.sum())
     total_negative = int((y == 0).sum())

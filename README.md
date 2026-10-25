@@ -63,10 +63,10 @@ Parâmetros como `--folds`, `--seed` e `--output-dir` continuam disponíveis:
 python scripts/run_all.py --folds 5 --output-dir artifacts
 ```
 
-O limiar de cada modelo é escolhido somente pelas probabilidades OOF, primeiro
-minimizando LR− entre os limiares com especificidade de pelo menos 2% e, em caso
-de empate, maximizando F1. O piso evita que a LR− no teste fique infinita quando
-nenhum sobrevivente cai abaixo do limiar (ver documentation.md). Assim, não há acesso ao
+O limiar de cada modelo é escolhido somente pelas probabilidades OOF: o corte
+que deixa ~8 dos 1.605 pacientes do teste abaixo dele, como "cura"
+(`THRESHOLD_TARGET_CURA` em `src/config.py`). Poucos "cura", todos de risco
+mínimo, maximizam a chance de LR− = 0 (ver documentation.md). Assim, não há acesso ao
 conjunto de teste nem uso das suas classes. AUC-ROC é reportada com valor completo
 e arredondado a três casas, como solicitado no regulamento.
 
@@ -88,6 +88,16 @@ execução seguinte (`--fresh` recomeça os modelos indicados). Os melhores
 parâmetros, junto com a AUC da configuração atual para comparação, vão para
 `artifacts/tuning/best_params.json`. `scripts/run_all.py` usa esses parâmetros
 quando o ganho reavaliado passa de 0,001 de AUC (`--defaults` volta aos padrões).
+
+Para o desempate por LR−, `scripts/tune_lr.py` ajusta com dois objetivos (AUC e
+qualidade do fundo do ranking) e `scripts/rehearse_lr.py` ensaia modelos, blends e
+regras de limiar como no dia do evento (limiar escolhido em 4.727 linhas, LR−
+medida em 1.605); ver documentation.md.
+
+```bash
+uv run python scripts/tune_lr.py --names lightgbm --hours 6
+uv run python scripts/rehearse_lr.py --models lightgbm catboost --pareto lightgbm
+```
 
 ## Ensembles
 

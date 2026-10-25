@@ -22,6 +22,7 @@ Fontes:
 from __future__ import annotations
 
 from dataclasses import replace
+from itertools import combinations
 from typing import TYPE_CHECKING
 
 import pandas as pd
@@ -35,9 +36,24 @@ if TYPE_CHECKING:
 UF_COLUMN = "sociodemografico4"
 REGION_COLUMN = "regiao_uf"
 LIFE_EXPECTANCY_COLUMN = "expectativa_vida_uf"
-UF_PARTS = ("regiao", "expectativa_vida")
-# Combinações aceitas por ``uf_feature``; partes juntas são separadas por "+".
-UF_FEATURES = ("none", "regiao", "expectativa_vida", "regiao+expectativa_vida")
+# Combinações de comorbidades (parte "comorbidades"). Pelo formulário de notificação
+# de dengue do SINAN, identificado por ligação de registros com 99–100% de
+# concordância: comorbidade1 hematológica, 2 autoimune, 3 doença ácido-péptica,
+# 4 hepatopatia, 5 hipertensão, 6 diabetes, 7 doença renal crônica. O SINAN só foi
+# usado para nomear as colunas; nenhum dado dele entra no modelo.
+COMORBIDITY_COLUMNS = {
+    "comorb_metabolico": ("comorbidade5", "comorbidade6", "comorbidade7"),  # soma
+    "comorb_cardiorrenal": ("comorbidade5", "comorbidade7"),  # as duas
+    "comorb_imuno_hemato": ("comorbidade1", "comorbidade2"),  # alguma
+    "comorb_hepato_gastro": ("comorbidade3", "comorbidade4"),  # alguma
+}
+UF_PARTS = ("regiao", "expectativa_vida", "comorbidades")
+# Combinações aceitas por ``uf_feature``; partes juntas são separadas por "+", na
+# ordem de ``UF_PARTS``. O nome ficou ``uf_feature`` por histórico: é o gancho de
+# atributos derivados que já chega a todos os modelos.
+UF_FEATURES = ("none",) + tuple(
+    "+".join(parts) for size in range(1, len(UF_PARTS) + 1) for parts in combinations(UF_PARTS, size)
+)
 
 UF_REGION = {
     **dict.fromkeys([1, 3, 4, 14, 21, 22, 27], "Norte"),
@@ -62,17 +78,22 @@ def uf_parts(uf_feature: str) -> tuple[str, ...]:
     return () if uf_feature == "none" else tuple(uf_feature.split("+"))
 
 
-def uf_feature_from_flags(regiao: bool, expectativa_vida: bool) -> str:
-    """Combina as duas escolhas independentes no valor de ``uf_feature``."""
-    parts = [name for name, active in zip(UF_PARTS, (regiao, expectativa_vida)) if active]
+def uf_feature_from_flags(regiao: bool, expectativa_vida: bool, comorbidades: bool = False) -> str:
+    """Combina as escolhas independentes no valor de ``uf_feature``."""
+    parts = [name for name, active in zip(UF_PARTS, (regiao, expectativa_vida, comorbidades)) if active]
     return "+".join(parts) if parts else "none"
 
 
 def suggest_uf_feature(trial: optuna.Trial) -> str:
-    """Cada atributo da UF é um liga/desliga próprio no Optuna, e podem vir juntos."""
+    """Cada atributo derivado é um liga/desliga próprio no Optuna, e podem vir juntos.
+
+    Estudos antigos, sem ``comorbidades``, continuam válidos: o Optuna trata o
+    parâmetro novo como ausente nesses trials, equivalente a desligado.
+    """
     return uf_feature_from_flags(
         trial.suggest_categorical("uf_regiao", [False, True]),
         trial.suggest_categorical("uf_expectativa_vida", [False, True]),
+        trial.suggest_categorical("comorbidades", [False, True]),
     )
 
 
@@ -83,11 +104,13 @@ def spec_with_uf_feature(spec: FeatureSpec, uf_feature: str) -> FeatureSpec:
         spec = replace(spec, categorical_columns=[*spec.categorical_columns, REGION_COLUMN])
     if "expectativa_vida" in parts:
         spec = replace(spec, numeric_columns=[*spec.numeric_columns, LIFE_EXPECTANCY_COLUMN])
+    if "comorbidades" in parts:
+        spec = replace(spec, numeric_columns=[*spec.numeric_columns, *COMORBIDITY_COLUMNS])
     return spec
 
 
 class UFFeatureAdder(BaseEstimator, TransformerMixin):
-    """Acrescenta ao DataFrame a coluna derivada da UF.
+    """Acrescenta ao DataFrame as colunas derivadas (UF e combinações de comorbidades).
 
     Códigos desconhecidos (por exemplo, uma UF ausente do treino) viram ausentes
     e são imputados pelo pré-processamento seguinte, em vez de interromper a predição.
@@ -109,4 +132,13 @@ class UFFeatureAdder(BaseEstimator, TransformerMixin):
             frame[REGION_COLUMN] = codes.map(UF_REGION)
         if "expectativa_vida" in parts:
             frame[LIFE_EXPECTANCY_COLUMN] = codes.map(UF_LIFE_EXPECTANCY_2022)
+        if "comorbidades" in parts:
+            for name, sources in COMORBIDITY_COLUMNS.items():
+                values = frame[list(sources)].apply(pd.to_numeric, errors="coerce").fillna(0).astype(int)
+                if name == "comorb_metabolico":
+                    frame[name] = values.sum(axis=1)
+                elif name == "comorb_cardiorrenal":
+                    frame[name] = values.min(axis=1)
+                else:
+                    frame[name] = values.max(axis=1)
         return frame

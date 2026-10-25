@@ -44,6 +44,15 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument("--jobs", type=int, default=-1)
     parser.add_argument("--methods", nargs="*", default=None, help="Filtra combinadores pelo prefixo do nome.")
     parser.add_argument(
+        "--only",
+        nargs="+",
+        default=None,
+        choices=MODEL_NAMES,
+        metavar="MODELO",
+        help="Usa só estes modelos de base, todos juntos (sem escolha dos k melhores); "
+        "grava ensembles_<modelos>.csv em vez da tabela completa.",
+    )
+    parser.add_argument(
         "--save",
         default=None,
         metavar="MÉTODO@K",
@@ -52,10 +61,12 @@ def parse_args() -> argparse.Namespace:
     return parser.parse_args()
 
 
-def load_oof(artifacts_dir: Path, min_auc: float) -> tuple[pd.DataFrame, np.ndarray]:
+def load_oof(
+    artifacts_dir: Path, min_auc: float, only: list[str] | None = None
+) -> tuple[pd.DataFrame, np.ndarray]:
     columns: dict[str, np.ndarray] = {}
     target: np.ndarray | None = None
-    for name in MODEL_NAMES:
+    for name in only or MODEL_NAMES:
         path = artifacts_dir / f"oof_{name}.csv"
         if name == "dummy_classifier" or not path.exists():
             continue
@@ -64,7 +75,7 @@ def load_oof(artifacts_dir: Path, min_auc: float) -> tuple[pd.DataFrame, np.ndar
             target = frame["desfecho"].to_numpy(dtype=int)
         elif not np.array_equal(target, frame["desfecho"].to_numpy(dtype=int)):
             raise ValueError(f"oof_{name}.csv tem outra ordem de linhas.")
-        if _auc(target, frame["prob_oof"].to_numpy()) >= min_auc:
+        if only or _auc(target, frame["prob_oof"].to_numpy()) >= min_auc:
             columns[name] = frame["prob_oof"].to_numpy(dtype=float)
     if target is None:
         raise FileNotFoundError("Nenhum oof_<modelo>.csv encontrado; rode scripts/run_all.py antes.")
@@ -105,7 +116,11 @@ def build(method: str, k: int | None, catalog: dict) -> Combiner:
 def main() -> None:
     args = parse_args()
     artifacts_dir = Path(args.artifacts_dir)
-    frame, y = load_oof(artifacts_dir, args.min_auc)
+    frame, y = load_oof(artifacts_dir, args.min_auc, args.only)
+    if args.only and len(frame.columns) != len(args.only):
+        missing = sorted(set(args.only) - set(frame.columns))
+        raise SystemExit(f"Sem oof_<modelo>.csv para: {', '.join(missing)}.")
+    top_k = (None,) if args.only else TOP_K
     P = frame.to_numpy()
     names = list(frame.columns)
     catalog = combiner_catalog(random_state=args.seed)
@@ -138,7 +153,10 @@ def main() -> None:
         print(json.dumps(summary, indent=2, ensure_ascii=False, default=float))
         return
 
-    print(f"{len(names)} modelos com AUC OOF >= {args.min_auc}: {', '.join(names)}")
+    if args.only:
+        print(f"{len(names)} modelos (--only): {', '.join(names)}")
+    else:
+        print(f"{len(names)} modelos com AUC OOF >= {args.min_auc}: {', '.join(names)}")
     splits = _splits(args, y)
     tasks: list[tuple[str, Combiner]] = []
     for name in names:
@@ -147,7 +165,7 @@ def main() -> None:
     for method in catalog:
         if args.methods and not any(method.startswith(prefix) for prefix in args.methods):
             continue
-        for k in TOP_K:
+        for k in top_k:
             tasks.append((f"{method}@{'all' if k is None else k}", build(method, k, catalog)))
     print(f"{len(tasks)} combinações x {len(splits)} folds...", flush=True)
     rows = Parallel(n_jobs=args.jobs, verbose=5)(
@@ -158,10 +176,11 @@ def main() -> None:
     results = results.sort_values(["auc_mean", "lr_negative", "f1"], ascending=[False, True, False])
     output = artifacts_dir / "ensembles"
     output.mkdir(parents=True, exist_ok=True)
-    results.to_csv(output / "ensembles.csv", index=False, float_format="%.6f")
+    filename = f"ensembles_{'+'.join(names)}.csv" if args.only else "ensembles.csv"
+    results.to_csv(output / filename, index=False, float_format="%.6f")
     pd.set_option("display.width", 200)
     print(results.head(60).to_string(index=False))
-    print(f"\nTabela completa: {(output / 'ensembles.csv').resolve()}")
+    print(f"\nTabela completa: {(output / filename).resolve()}")
 
 
 class _Fixed(Combiner):

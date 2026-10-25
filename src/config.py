@@ -95,6 +95,20 @@ NOMINAL_FEATURES = frozenset({"sociodemografico4", "sociodemografico5"})
 # o piso de 2% nunca gerou LR− infinita e manteve a LR− mediana entre 0,12 e 0,19.
 THRESHOLD_MIN_SPECIFICITY = 0.02
 
+# Regra de limiar usada no projeto. "cura": o limiar é o quantil das probabilidades
+# OOF que deixa abaixo dele, em média, THRESHOLD_TARGET_CURA dos TEST_SIZE pacientes
+# do teste (só esses viram "cura"). "lr": menor LR− OOF com especificidade >=
+# THRESHOLD_MIN_SPECIFICITY, depois maior F1 (regra anterior). Ambas usam só o
+# treino; o limiar fica fixo antes de o teste existir.
+# No ensaio de LR− (scripts/rehearse_lr.py; limiar escolhido em 4.727 linhas e LR−
+# medida em 1.605), a regra "lr" chegava a LR− = 0 em 5–22% dos ensaios, porque
+# chamava ~18–23 pacientes de "cura"; mirando ~8, a fração foi de 43–62% nos
+# melhores modelos, com LR− infinita em 0–0,3% dos ensaios (nenhum sobrevivente
+# abaixo do limiar). Mirar ~6 sobe para 59–75%, com 0,3–0,8% de infinitas.
+THRESHOLD_RULE = "cura"
+THRESHOLD_TARGET_CURA = 8
+TEST_SIZE = 1605
+
 METRIC_CHARTS = (
     {
         "column": "auc_roc",

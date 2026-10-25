@@ -120,8 +120,7 @@ def rebuild_from_oof(
     Serve para recuperar uma execução interrompida depois de salvar as previsões
     OOF: os modelos finais em ``models/`` não são tocados.
     """
-    from src.config import THRESHOLD_MIN_SPECIFICITY
-    from src.metrics import evaluate, select_threshold
+    from src.metrics import evaluate, select_threshold, threshold_strategy
 
     output_path = Path(output_dir)
     results = []
@@ -133,9 +132,7 @@ def rebuild_from_oof(
         threshold, details = select_threshold(target, probability)
         metrics: dict[str, object] = evaluate(target, probability, threshold)
         metrics["model"] = name
-        metrics["threshold_strategy"] = (
-            f"OOF: menor LR- com especificidade >= {THRESHOLD_MIN_SPECIFICITY:.0%}, depois maior F1"
-        )
+        metrics["threshold_strategy"] = threshold_strategy()
         results.append(TrainingResult(name, probability, threshold, metrics, {"model": name, **details}, None))
     return save_training_artifacts(results, target, spec, output_dir, seed=seed, folds=folds)
 

@@ -10,9 +10,9 @@ import numpy as np
 import pandas as pd
 from sklearn.model_selection import StratifiedKFold
 
-from src.config import MODEL_NAMES, THRESHOLD_MIN_SPECIFICITY
+from src.config import MODEL_NAMES
 from src.data import FeatureSpec
-from src.metrics import evaluate, select_threshold
+from src.metrics import evaluate, select_threshold, threshold_strategy
 from src.models import make_model, validate_model_dependencies
 from src.quiet import silenced
 
@@ -73,9 +73,7 @@ def train_models(
         threshold, threshold_details = select_threshold(target, oof_probability)
         metrics: dict[str, object] = evaluate(target, oof_probability, threshold)
         metrics["model"] = name
-        metrics["threshold_strategy"] = (
-            f"OOF: menor LR- com especificidade >= {THRESHOLD_MIN_SPECIFICITY:.0%}, depois maior F1"
-        )
+        metrics["threshold_strategy"] = threshold_strategy()
         if report:
             report(
                 f"  AUC-ROC={metrics['auc_roc']:.4f} | LR-={metrics['lr_negative']:.4f} | "

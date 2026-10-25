@@ -2,7 +2,7 @@
 
 Este arquivo é gerado automaticamente por `generate_charts.py`. Cada nova execução substitui os gráficos e este conteúdo.
 
-Última atualização: 2026-10-24 21:25:11 -0300.
+Última atualização: 2026-10-25 02:26:46 -0300.
 
 ## Comparação de AUC-ROC OOF
 

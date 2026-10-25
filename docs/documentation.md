@@ -43,6 +43,8 @@ a classe positiva (óbito, classe `1`); `desfecho` é sempre calculado como
 ├── scripts/
 │   ├── run_all.py              # Executa todos os modelos e atualiza os gráficos
 │   ├── tune.py                 # Ajuste de hiperparâmetros com Optuna
+│   ├── tune_lr.py              # Ajuste com dois objetivos (AUC e fundo do ranking)
+│   ├── rehearse_lr.py          # Ensaio de LR−: modelos, blends e regras de limiar
 │   ├── train.py                # Treina, valida e salva os modelos
 │   ├── predict.py              # Produz o CSV de submissão
 │   └── generate_charts.py      # Cria os gráficos e substitui docs/graficos.md
@@ -53,7 +55,7 @@ a classe positiva (óbito, classe `1`); `desfecho` é sempre calculado como
 │   ├── age_features.py        # Faixas etárias e curva (splines) da idade
 │   ├── encodings.py           # Codificações das nominais e opções de ajuste
 │   ├── feature_weighting.py   # Pesos aprendidos para modelos de distância
-│   ├── uf_features.py         # Atributos opcionais derivados da UF
+│   ├── uf_features.py         # Atributos opcionais derivados da UF e das comorbidades
 │   ├── models/                # Um arquivo por modelo (38) + registro
 │   │   ├── __init__.py        # MODELS, make_model, suggest_params
 │   │   ├── _common.py         # Pipelines de pré-processamento compartilhados
@@ -64,6 +66,7 @@ a classe positiva (óbito, classe `1`); `desfecho` é sempre calculado como
 │   ├── metrics.py             # AUC-ROC, LR−, F1 e seleção de limiar
 │   ├── training.py            # Validação cruzada e ajuste final
 │   ├── tuning.py              # Estudos Optuna, poda e agendador adaptativo
+│   ├── lr_tuning.py           # Estudos com dois objetivos e fronteira de Pareto
 │   ├── artifacts.py           # Persistência e leitura dos artefatos
 │   └── visualization.py       # Gráficos PNG e atualização de graficos.md
 └── ...                         # Diretórios locais de ferramentas do ambiente
@@ -225,9 +228,36 @@ dependem dessa inferência.
 | `"regiao"` | `regiao_uf`, nominal (one-hot) | Divisão regional do IBGE |
 | `"expectativa_vida"` | `expectativa_vida_uf`, numérica | Expectativa de vida ao nascer, IBGE, 2022 |
 | `"regiao+expectativa_vida"` | as duas | — |
+| `"comorbidades"` | 4 combinações de comorbidades, numéricas (abaixo) | Significado das colunas |
 
-No Optuna, as duas colunas são liga/desliga independentes (`uf_regiao` e
-`uf_expectativa_vida`), combinados no valor de `uf_feature` acima.
+As partes podem vir juntas, separadas por "+", na ordem `regiao`,
+`expectativa_vida`, `comorbidades` (ex.: `"regiao+comorbidades"`). No Optuna,
+cada parte é um liga/desliga independente (`uf_regiao`, `uf_expectativa_vida` e
+`comorbidades`), combinados no valor de `uf_feature`. O nome `uf_feature` ficou
+por histórico: é o gancho de atributos derivados que já chega a todos os modelos.
+Estudos criados antes de `comorbidades` existir continuam válidos: nos trials
+antigos o parâmetro está ausente, o que equivale a desligado.
+
+**Combinações de comorbidades.** As colunas `comorbidade*` correspondem ao
+formulário de notificação de dengue do SINAN (ver `docs/fonte_dos_dados.md`):
+1 hematológica, 2 autoimune, 3 ácido-péptica, 4 hepatopatia, 5 hipertensão,
+6 diabetes, 7 renal crônica.
+
+| Coluna | Definição |
+|---|---|
+| `comorb_metabolico` | hipertensão + diabetes + renal (0 a 3) |
+| `comorb_cardiorrenal` | hipertensão e renal |
+| `comorb_imuno_hemato` | hematológica ou autoimune |
+| `comorb_hepato_gastro` | ácido-péptica ou hepatopatia |
+
+Em folds não usados no ajuste (5 × 3), com os parâmetros ajustados, o ganho de
+AUC foi pequeno e consistente: CatBoost +0,0007 (melhor em 11 de 15 folds),
+logística +0,0006, LightGBM +0,0003. No ensaio de LR− (abaixo), a LR− mediana do
+CatBoost caiu de 0,177 para 0,157; a do LightGBM não mudou. Outras ideias da
+mesma família não ajudaram e ficaram de fora: contagens de sintomas, definição de
+caso suspeito, quadros diferenciais (chikungunya, zika, meningite), grupo de
+risco, regras de "diagnóstico" combinando sinais e comorbidades, classes latentes
+(mistura de Bernoulli) e restrições monotônicas em idade e comorbidades.
 
 Como cada atributo é função fixa da UF, ele não acrescenta informação: só
 permite que as árvores agrupem UFs semelhantes numa divisão. Em validação
@@ -428,25 +458,42 @@ O projeto reproduz as três métricas definidas no regulamento:
    melhor. Quando a especificidade é zero, recebe valor infinito.
 3. **F1-score:** usado depois de LR− como desempate.
 
-Cada modelo tem seu limiar selecionado exclusivamente nas probabilidades OOF:
+Cada modelo tem seu limiar selecionado exclusivamente nas probabilidades OOF
+(`THRESHOLD_RULE = "cura"` em `src/config.py`): o limiar é o corte que deixa
+abaixo dele a fração `THRESHOLD_TARGET_CURA / TEST_SIZE` = 8 / 1.605 das linhas
+OOF, ou seja, ~8 pacientes "cura" esperados no teste. Entre os cortes possíveis
+(valores distintos de probabilidade), vale o de contagem mais próxima do alvo,
+com pelo menos uma linha abaixo, para modelos com muitos empates. O limiar fica
+fixo antes de o teste existir, como pede o regulamento (§3: o conjunto de
+treinamento é usado para "a escolha dos parâmetros e do limiar de decisão").
 
-1. são avaliados os valores únicos de probabilidade como candidatos;
-2. descartam-se os limiares com especificidade OOF abaixo de 2%
-   (`THRESHOLD_MIN_SPECIFICITY` em `src/config.py`);
-3. escolhe-se o menor LR−;
-4. em empate, escolhe-se o maior F1;
-5. persistindo o empate, usa-se o maior limiar, uma escolha determinística.
+**Por que poucos "cura".** A LR− é (1 − sensibilidade) / especificidade: vale 0
+quando nenhum óbito é chamado de "cura" e é infinita quando nenhum sobrevivente
+é. Como o desempate do ranking é a menor LR−, compensa chamar de "cura" só os
+poucos pacientes de menor risco, onde a chance de haver um óbito é mínima. No
+ensaio de LR− (`scripts/rehearse_lr.py`: limiar escolhido em 4.727 linhas, LR−
+medida em 1.605, 600 ensaios por combinação), a fração de ensaios com LR− = 0 foi:
 
-**Por que o piso de especificidade.** Sem ele, o menor LR− OOF era sempre obtido
-com sensibilidade 1 e especificidade entre 0,04% e 1,2% (o XGBoost acertava 15
-dos 2.708 sobreviventes). No teste, com cerca de 690 sobreviventes, isso deixa
-poucos verdadeiros negativos: um óbito abaixo do limiar já eleva a LR−, e nenhum
-sobrevivente abaixo dele a torna infinita, o pior valor do ranking. Em 400
-simulações por modelo (XGBoost, logística, CatBoost e Hist. GB), escolhendo o
-limiar em 4.727 linhas OOF e avaliando em outras 1.605, a regra antiga teve LR−
-infinita em até 1,75% dos casos; com o piso de 2%, nenhum caso infinito, LR−
-mediana entre 0,12 e 0,19 e F1 praticamente igual. Limiares por sensibilidade
-fixa (0,95) ou pelo índice de Youden dão LR− mediana de 0,23 a 0,47.
+| Modelo | Regra anterior (~18–23 "cura") | ~12 "cura" | ~8 "cura" | ~6 "cura" |
+|---|---|---|---|---|
+| TabPFN ajustado | 21% | 50% | 62% | 70% |
+| Regressão logística | 22% | 43% | 57% | 75% |
+| LightGBM | 11% | 28% | 50% | 68% |
+| LightGBM + XGBoost | 7% | 20% | 48% | 66% |
+| Os 4 ajustados | 8% | 23% | 43% | 63% |
+| XGBoost | 5% | 19% | 43% | 59% |
+| CatBoost | 2% | 10% | 22% | 36% |
+
+Com ~8 "cura", a LR− ficou infinita em 0–0,3% dos ensaios; com ~6, em 0,3–0,8%.
+A ideia de mirar poucos "cura" com um corte fixo vem do relatório de outra
+equipe, que chegou a LR− = 0 em 60% dos seus ensaios com ~8.
+
+**Regra anterior** (`THRESHOLD_RULE = "lr"`, ainda disponível): menor LR− OOF
+entre os limiares com especificidade de pelo menos 2%
+(`THRESHOLD_MIN_SPECIFICITY`), depois maior F1 e, persistindo o empate, o maior
+limiar. Sem o piso, o menor LR− OOF caía em especificidade de 0,04% a 1,2%, e a
+LR− no teste ficava infinita em até 1,75% das simulações; com o piso, nenhum
+caso infinito, mas ~20 "cura" por teste e LR− = 0 raramente.
 
 Essa abordagem não utiliza os rótulos do conjunto de teste final. O limiar salvo
 em `artifacts/thresholds.json` é reutilizado sem alteração no momento da
@@ -470,8 +517,8 @@ estratificada (`--folds`, padrão 5; `--repeats` para repeti-la).
   melhor trial é otimista; a comparação válida é rodar `run_all.py` com os
   parâmetros escolhidos.
 - **Atributo da UF e codificação:** todos os modelos ajustáveis incluem
-  `uf_feature` no espaço de busca, como dois liga/desliga (`uf_regiao` e
-  `uf_expectativa_vida`); os
+  `uf_feature` no espaço de busca, como três liga/desliga (`uf_regiao`,
+  `uf_expectativa_vida` e `comorbidades`); os
   modelos não baseados em árvores incluem também `age_feature`; e,
   exceto CatBoost e TabICL, `categorical_encoding` entre as codificações
   permitidas para o modelo (com `target_smooth` quando a escolhida é `target`).
@@ -580,6 +627,45 @@ uv run python scripts/tune.py --n-trials 0 --recheck-top 10  # só reavaliação
 Num teste curto, o vencedor do ajuste do LightGBM (0,7337) caiu para 0,7319 em
 folds novos, e outro trial passou à frente: exatamente o efeito que a
 reavaliação corrige.
+
+### Ajuste com dois objetivos (AUC e LR−)
+
+No ranking, a AUC é agrupada em faixas de 0,010 a partir da maior, e o desempate
+é a LR−. Dentro de um modelo o ajuste move a AUC em ~0,002, então trocar um pouco
+de AUC por uma LR− melhor pode valer a pena. A LR− depende dos ~20 pacientes de
+menor risco do fold e é ruidosa demais para guiar o Optuna; o segundo objetivo é
+a AUC parcial do fundo do ranking, `roc_auc_score(1 - y, -p, max_fpr=0.02)`
+(`src/lr_tuning.py`): invertidos rótulo e escore, o eixo x é a fração de óbitos
+abaixo do limiar e o y, a especificidade, e a LR− de cada limiar é x / y.
+
+`scripts/tune_lr.py` roda um estudo multiobjetivo por modelo, separado dos de AUC
+(sufixo `" (auc+fundo)"`, sem poda, que o Optuna não oferece nesse caso) e grava a
+fronteira de Pareto em `artifacts/tuning/pareto_<modelo>.json`. Não altera
+`best_params.json`: a escolha entre os candidatos é feita no ensaio de LR−.
+
+```bash
+uv run python scripts/tune_lr.py --names lightgbm --hours 6
+uv run python scripts/tune_lr.py --names catboost --hours 6
+```
+
+### Ensaio de LR−
+
+`scripts/rehearse_lr.py` compara candidatos (parâmetros de `best_params.json`,
+padrões, trials da fronteira de Pareto até `--pareto-window` de AUC abaixo do
+melhor e blends por média de logits) e regras de limiar sob o mesmo ensaio. Cada
+candidato gera OOF em folds não usados no ajuste (5 × 3, semente 7, em cache em
+`artifacts/rehearsal/oof/`). Para cada repetição, 200 divisões estratificadas
+escolhem o limiar em 4.727 linhas e medem LR− e F1 nas outras 1.605, o tamanho
+do teste. Regras: `regra` (a do projeto), `fixo-k` (limiar que deixa ~k "cura"
+esperados no teste) e `exato-k` (exatamente os k menores do teste; usa as
+probabilidades do teste, não os rótulos, e só vale se a organização confirmar que
+é permitido). A tabela traz LR− mediana e média, frações de LR− = 0 e infinita,
+"cura" mediano, F1 e a fração de ensaios em que cada combinação venceu as demais;
+vai para `artifacts/rehearsal/lr_rehearsal.csv`.
+
+```bash
+uv run python scripts/rehearse_lr.py --models lightgbm catboost xgboost tabpfn_finetuned --blend catboost,xgboost,tabpfn_finetuned --pareto lightgbm catboost
+```
 
 ## Fluxo de predição e submissão
 
