@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 from src.config import RANDOM_STATE
 from src.data import FeatureSpec
 from src.models._common import missing_dependency, native_categorical_pipeline
-from src.uf_features import UF_FEATURES, spec_with_uf_feature
+from src.uf_features import spec_with_uf_feature, suggest_uf_feature
 
 if TYPE_CHECKING:
     import optuna
@@ -97,5 +97,5 @@ def suggest_catboost_params(trial: optuna.Trial) -> dict[str, Any]:
         "learning_rate": trial.suggest_float("learning_rate", 1e-3, 0.3, log=True),
         "l2_leaf_reg": trial.suggest_float("l2_leaf_reg", 1e-2, 100.0, log=True),
         "random_strength": trial.suggest_float("random_strength", 1e-3, 10.0, log=True),
-        "uf_feature": trial.suggest_categorical("uf_feature", list(UF_FEATURES)),
+        "uf_feature": suggest_uf_feature(trial),
     }

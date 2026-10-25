@@ -3,3 +3,5 @@ skill/
 __pycache__/
 *.pyc
 artifacts/tuning/optuna_studies.db
+artifacts/models/tabpfn*.joblib
+artifacts/models/.*.tmp

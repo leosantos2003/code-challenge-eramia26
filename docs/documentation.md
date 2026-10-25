@@ -214,7 +214,7 @@ pesos e a curva da idade não se somam: os pesos já dão à idade a importânci
 
 ### Atributos derivados da UF (opcionais)
 
-`src/uf_features.py` pode acrescentar ao pipeline um atributo calculado a partir
+`src/uf_features.py` pode acrescentar ao pipeline atributos calculados a partir
 de `sociodemografico4`. O enunciado não nomeia as UFs; a EDA inferiu que os
 códigos 1–27 seguem as siglas em ordem alfabética (1 AC … 27 TO), e os valores
 dependem dessa inferência.
@@ -224,6 +224,10 @@ dependem dessa inferência.
 | `"none"` (padrão) | nenhuma | — |
 | `"regiao"` | `regiao_uf`, nominal (one-hot) | Divisão regional do IBGE |
 | `"expectativa_vida"` | `expectativa_vida_uf`, numérica | Expectativa de vida ao nascer, IBGE, 2022 |
+| `"regiao+expectativa_vida"` | as duas | — |
+
+No Optuna, as duas colunas são liga/desliga independentes (`uf_regiao` e
+`uf_expectativa_vida`), combinados no valor de `uf_feature` acima.
 
 Como cada atributo é função fixa da UF, ele não acrescenta informação: só
 permite que as árvores agrupem UFs semelhantes numa divisão. Em validação
@@ -331,14 +335,50 @@ corrige em tempo de execução a única chamada incompatível com numpy 2
 detecta. `pyproject.toml` instala o PyTorch com CUDA 13.2, que também funciona
 em CPU, só que mais devagar (RealMLP e TabPFN principalmente).
 
-### Pendências
+### Ensembles de segundo nível
 
-- **Seleção de ensemble de Caruana:** sobre as probabilidades OOF dos modelos
-  ajustados, adicionar gulosamente (com repetição) o modelo que mais aumenta a
-  AUC da média. É o núcleo dos ensembles do AutoGluon, que lideram o TabArena, e
-  deve substituir o stacking fixo de três modelos com hiperparâmetros padrão.
-  Como o XGBoost com `objective="pairwise"` devolve escores não calibrados, a
-  média deve ser feita sobre postos (ranks), não sobre probabilidades.
+`scripts/ensemble.py` combina as probabilidades OOF de todos os modelos com AUC
+OOF de pelo menos 0,70 (`--min-auc`). Os combinadores estão em
+`src/ensembles.py`; cada um é aplicado aos `k` melhores modelos (`k` = 2, 3, 5,
+8, 12 ou todos), escolhidos pela AUC no treino de cada fold:
+
+- **Regras fixas:** médias aritmética, de log-odds, geométrica, harmônica,
+  mediana, máximo, mínimo, produto, OU probabilístico, média de postos e de
+  escores normais dos postos, produto e soma de Einstein, t-norma e t-conorma de
+  Łukasiewicz, e médias ponderadas linha a linha pela confiança (|p − 0,5|) ou
+  pela entropia, em probabilidade e em log-odds.
+- **Fusão bayesiana ingênua:** soma dos log-odds menos (k − 1) vezes o log-odds
+  da prevalência (evidências independentes).
+- **Médias ponderadas com pesos aprendidos:** por log-loss (espaços de
+  probabilidade, log-odds, log e postos), proporcionais a AUC − 0,5, e
+  Bates–Granger (variância inversa dos erros e mínima variância com covariância).
+- **OWA** (média ponderada pela ordem, `orness` escolhido no treino) e **média
+  após recalibração isotônica** de cada modelo.
+- **Seleção de Caruana** (adição gulosa com reposição maximizando a AUC), simples
+  e com 20 sorteios de metade dos modelos ("bagged"), em probabilidade, log-odds
+  e postos; **hill climbing com pesos negativos** em postos.
+- **Stacking:** logística (log-odds e postos), logística L1, logística com
+  coeficientes não negativos, Gaussian NB, KNN (k = 25), Random Forest,
+  Hist. Gradient Boosting e LightGBM sobre as probabilidades.
+
+A validação é uma segunda validação cruzada repetida (5 × 3, semente 11) sobre as
+linhas OOF: pesos, escolha dos modelos e meta-modelos nunca veem as linhas em que
+são avaliados. Há um otimismo residual comum a todos os combinadores (os
+hiperparâmetros dos modelos de base foram ajustados nestas mesmas linhas), então
+a comparação entre combinadores é justa, mas a AUC absoluta é um pouco otimista.
+O resultado vai para `artifacts/ensembles/ensembles.csv`, com uma linha
+`single:<modelo>` por modelo de base como referência.
+
+```bash
+uv run python scripts/ensemble.py                            # avalia todos
+uv run python scripts/ensemble.py --save rule:mean@8         # ajusta e salva o escolhido
+uv run python scripts/predict.py --ensemble --test data/teste.csv
+```
+
+`--save` ajusta o combinador em todas as linhas OOF e grava
+`artifacts/models/ensemble.joblib` e o resumo `artifacts/ensemble.json`. O limiar
+vem das previsões de segundo nível (validadas), pela mesma regra dos modelos.
+Combinadores em postos calculam os postos dentro do próprio conjunto de teste.
 
 ## Fluxo de treinamento e validação
 
@@ -430,7 +470,8 @@ estratificada (`--folds`, padrão 5; `--repeats` para repeti-la).
   melhor trial é otimista; a comparação válida é rodar `run_all.py` com os
   parâmetros escolhidos.
 - **Atributo da UF e codificação:** todos os modelos ajustáveis incluem
-  `uf_feature` (`none`, `regiao` ou `expectativa_vida`) no espaço de busca; os
+  `uf_feature` no espaço de busca, como dois liga/desliga (`uf_regiao` e
+  `uf_expectativa_vida`); os
   modelos não baseados em árvores incluem também `age_feature`; e,
   exceto CatBoost e TabICL, `categorical_encoding` entre as codificações
   permitidas para o modelo (com `target_smooth` quando a escolhida é `target`).
@@ -457,7 +498,19 @@ estratificada (`--folds`, padrão 5; `--repeats` para repeti-la).
   divide H horas entre todos. Depois de um aquecimento em que cada modelo
   roda por `--warmup-seconds`, o próximo trial vai sempre para o modelo de
   maior prioridade: ganho recente da melhor AUC por segundo de trial, com
-  decaimento para modelos estagnados.
+  decaimento para modelos estagnados (só depois dos 20 trials aleatórios do
+  TPE). Um piso pequeno de ganho entra antes da divisão pelo custo, então entre
+  modelos estagnados os baratos recebem proporcionalmente mais trials; antes, o
+  piso empatava todos por trial, e o DART do XGBoost (~17 min por trial) ficou
+  com quase toda a noite enquanto o LightGBM (0,2 s) teve 23 trials.
+- **XGBoost:** o objetivo de ranking (`pairwise`) saiu da busca (melhor 0,732
+  contra 0,738 do binário) e o DART também, por ora: seu custo cresce com o
+  quadrado do número de árvores (20-40 min por trial com 1.000+ árvores). Ambos
+  continuam disponíveis em `build_xgboost`; o melhor trial atual (DART, 1.091
+  árvores) segue no estudo e concorre na reavaliação.
+- **Saída limpa:** `scripts/bootstrap.py` chama `src/quiet.py`, que silencia
+  logs e avisos de Lightning, TabPFN e outras bibliotecas; ajustes e
+  treinamentos rodam dentro de `silenced()`. `ERAMIA_VERBOSE=1` mostra tudo.
 - **Pesos de atributos:** KNN, KDE e mistura gaussiana incluem `feature_weighting`
   (`none` ou `coef`) e, com `coef`, `weighting_C` entre 0,01 e 10.
 
@@ -500,8 +553,12 @@ temperatura e forma de combinar as visões).
 `artifacts/tuning/best_params.json` guarda, por modelo, a melhor AUC, a AUC do
 baseline, o ganho, os argumentos prontos para `build_<modelo>` (`params`) e os
 parâmetros no formato do Optuna (`trial_params`, aceitos por
-`--seed-trial-json`). Para adotar um resultado, copie `params` para os padrões
-de `build_<modelo>` e rode `run_all.py`.
+`--seed-trial-json`). `run_all.py` lê esse arquivo (`src/tuned_params.py`): cada
+modelo usa `params` quando o ganho (o da reavaliação, se houver) passa de 0,001
+de AUC, e os padrões do arquivo caso contrário, porque ganhos menores ficam
+dentro do ruído entre configurações nos mesmos folds. A escolha de cada modelo
+vai para `artifacts/params_used.json`; `--defaults` ignora os ajustes e
+`--min-tuned-gain` muda o corte.
 
 ### Reavaliação dos melhores trials
 

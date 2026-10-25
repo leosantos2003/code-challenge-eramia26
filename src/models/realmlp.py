@@ -16,7 +16,7 @@ from src.config import RANDOM_STATE
 from src.data import FeatureSpec
 from src.models._common import missing_dependency, torch_device
 from src.preprocessing import CategoryDtypePreprocessor
-from src.uf_features import UF_FEATURES, UFFeatureAdder, spec_with_uf_feature
+from src.uf_features import UFFeatureAdder, spec_with_uf_feature, suggest_uf_feature
 
 if TYPE_CHECKING:
     import optuna
@@ -82,5 +82,5 @@ def suggest_realmlp_params(trial: optuna.Trial) -> dict[str, Any]:
         "plr_sigma": trial.suggest_float("plr_sigma", 0.05, 0.5, log=True),
         "ls_eps": trial.suggest_categorical("ls_eps", [0.0, 0.1]),
         "add_front_scale": trial.suggest_categorical("add_front_scale", [True, False]),
-        "uf_feature": trial.suggest_categorical("uf_feature", list(UF_FEATURES)),
+        "uf_feature": suggest_uf_feature(trial),
     }

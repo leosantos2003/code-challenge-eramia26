@@ -34,9 +34,11 @@ def select_threshold(
     ordered_probabilities = p[ordered]
     ordered_labels = y[ordered]
 
-    candidates: list[tuple[float, int, int]] = []
-    if ordered_probabilities[0] < 1.0:
-        candidates.append((1.0, 0, 0))
+    # "Todos negativos" sempre existe como candidato: sem ele, saídas saturadas em
+    # 1,0 deixariam nenhum limiar com a especificidade mínima.
+    candidates: list[tuple[float, int, int]] = [
+        (1.0 if ordered_probabilities[0] < 1.0 else float(np.nextafter(1.0, 2.0)), 0, 0)
+    ]
 
     true_positive = 0
     false_positive = 0

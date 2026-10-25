@@ -9,6 +9,7 @@ import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
 from sklearn.compose import ColumnTransformer
 from sklearn.impute import SimpleImputer
+from sklearn.model_selection import StratifiedKFold
 from sklearn.pipeline import Pipeline
 from sklearn.preprocessing import OneHotEncoder, OrdinalEncoder, StandardScaler, TargetEncoder
 
@@ -72,9 +73,7 @@ def _categorical_encoder(
                 TargetEncoder(
                     target_type="binary",
                     smooth=target_smooth,
-                    cv=5,
-                    shuffle=True,
-                    random_state=RANDOM_STATE,
+                    cv=StratifiedKFold(n_splits=5, shuffle=True, random_state=RANDOM_STATE),
                 ),
             )
         )

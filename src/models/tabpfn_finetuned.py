@@ -27,7 +27,7 @@ from src.data import FeatureSpec
 from src.models._common import missing_dependency, torch_device
 from src.models.tabpfn import TABPFN_VERSIONS
 from src.preprocessing import NumericMatrixPreprocessor
-from src.uf_features import UF_FEATURES, UFFeatureAdder, spec_with_uf_feature
+from src.uf_features import UFFeatureAdder, spec_with_uf_feature, suggest_uf_feature
 
 if TYPE_CHECKING:
     import optuna
@@ -93,5 +93,5 @@ def suggest_tabpfn_finetuned_params(trial: optuna.Trial) -> dict[str, Any]:
         "weight_decay": trial.suggest_float("weight_decay", 1e-4, 0.1, log=True),
         "early_stopping_patience": trial.suggest_int("early_stopping_patience", 3, 15),
         "n_estimators_final_inference": trial.suggest_int("n_estimators_final_inference", 2, 16, log=True),
-        "uf_feature": trial.suggest_categorical("uf_feature", list(UF_FEATURES)),
+        "uf_feature": suggest_uf_feature(trial),
     }

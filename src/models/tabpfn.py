@@ -22,7 +22,7 @@ from src.config import RANDOM_STATE
 from src.data import FeatureSpec
 from src.models._common import missing_dependency
 from src.preprocessing import NumericMatrixPreprocessor
-from src.uf_features import UF_FEATURES, UFFeatureAdder, spec_with_uf_feature
+from src.uf_features import UFFeatureAdder, spec_with_uf_feature, suggest_uf_feature
 
 if TYPE_CHECKING:
     import optuna
@@ -78,5 +78,5 @@ def suggest_tabpfn_params(trial: optuna.Trial) -> dict[str, Any]:
         "n_estimators": trial.suggest_int("n_estimators", 2, 32, log=True),
         "softmax_temperature": trial.suggest_float("softmax_temperature", 0.5, 1.2),
         "average_before_softmax": trial.suggest_categorical("average_before_softmax", [True, False]),
-        "uf_feature": trial.suggest_categorical("uf_feature", list(UF_FEATURES)),
+        "uf_feature": suggest_uf_feature(trial),
     }

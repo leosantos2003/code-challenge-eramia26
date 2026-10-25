@@ -1,0 +1,383 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>eramia-II</title>
+<style>
+/* House theme for standalone HTML pages. Names and values follow T3 Code's
+   injected theme (read from html_preview, 2026-10-23), so a page looks at home
+   beside T3 and its CSS moves to an inline T3 page unchanged. */
+:root {
+  color-scheme: light dark;
+  --background: #fcfcfc;
+  --foreground: #27272a;
+  --muted: #fafafa;
+  --muted-foreground: #71717b;
+  --card: #ffffff;
+  --border: #e4e4e7;
+  --primary: #1b4ed8;
+  --primary-foreground: #ffffff;
+  --destructive: #fb2c36;
+  --destructive-surface: #fcebec;
+  --warning: #b45309;
+  --warning-surface: #fcf4e8;
+  --success: #10b981;
+  --info: #3b82f6;
+  --code-background: #f4f4f5;
+  --chart-1: #1b4ed8;
+  --chart-2: #0d9488;
+  --chart-3: #d97706;
+  --chart-4: #9333ea;
+  --chart-5: #e11d48;
+  --chart-6: #65a30d;
+  --radius: 10px;
+  --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, "SF Mono", "Cascadia Mono", "Roboto Mono", monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #f5f5f5;
+    --muted: #111111;
+    --muted-foreground: #818181;
+    --card: #111111;
+    --border: #262626;
+    --primary: #346bf1;
+    --destructive: #fb414a;
+    --destructive-surface: #301214;
+    --warning: #fe9a00;
+    --warning-surface: #312108;
+    --code-background: #171717;
+    --chart-1: #346bf1;
+    --chart-2: #2dd4bf;
+    --chart-3: #fbbf24;
+    --chart-4: #c084fc;
+    --chart-5: #fb7185;
+    --chart-6: #a3e635;
+  }
+}
+html {
+  background: var(--background);
+  color: var(--foreground);
+  font: 16px/1.5 var(--font-sans);
+  -webkit-text-size-adjust: 100%;
+}
+body { margin: 0; }
+main { max-width: 720px; margin: 0 auto; padding: 24px 16px 48px; }
+h1 { font-size: 1.5rem; line-height: 1.25; margin: 0 0 8px; }
+h2 { font-size: 1.125rem; margin: 32px 0 8px; }
+h3 { font-size: 1rem; margin: 24px 0 4px; }
+p, ul, ol, table { margin: 0 0 12px; }
+small, .muted { color: var(--muted-foreground); font-size: 0.875rem; }
+a { color: var(--primary); }
+code, pre { font-family: var(--font-mono); font-size: 0.875em; background: var(--code-background); border-radius: 4px; }
+code { padding: 1px 4px; }
+pre { padding: 12px 16px; overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { text-align: left; padding: 8px 12px 8px 0; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { font-weight: 600; color: var(--muted-foreground); font-size: 0.875rem; }
+.scroll { overflow-x: auto; }
+.stats { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); padding: 12px 0; margin: 16px 0 12px; }
+.stats > div { padding: 0 12px; border-left: 1px solid var(--border); }
+.stats > div:first-child { padding-left: 0; border-left: 0; }
+.stats .k, .stats .s { color: var(--muted-foreground); font-size: 0.8125rem; line-height: 1.35; }
+.stats .n { font-size: 1.625rem; font-weight: 600; line-height: 1.2; font-variant-numeric: tabular-nums; margin: 2px 0; }
+.box { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; }
+button { font: inherit; min-height: 44px; padding: 0 16px; border-radius: var(--radius); border: 1px solid var(--border); background: var(--card); color: var(--foreground); }
+button.primary { background: var(--primary); border-color: var(--primary); color: var(--primary-foreground); }
+/* page additions */
+.cap{color:var(--muted-foreground);font-size:.875rem;margin:4px 0 8px}
+.chart{margin:8px 0 4px}
+svg{display:block;overflow:visible;-webkit-tap-highlight-color:transparent}
+svg text{fill:var(--muted-foreground);font-size:12px;font-variant-numeric:tabular-nums;font-family:var(--font-sans)}
+svg .lab{fill:var(--foreground);font-size:12px}
+svg .labb{fill:var(--foreground);font-size:12px;font-weight:600}
+svg .val{fill:var(--muted-foreground);font-weight:400}
+.axis{stroke:var(--border);stroke-width:1}
+.hit{fill:transparent}
+.hit.on{fill:var(--foreground);fill-opacity:.06}
+.halo{paint-order:stroke;stroke:var(--background);stroke-width:4px;stroke-linejoin:round}
+.band{fill:var(--foreground);opacity:.07}
+.key{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.875rem;color:var(--muted-foreground);margin:0 0 4px}
+.sw{display:inline-block;width:10px;height:10px;border-radius:5px;margin-right:6px;vertical-align:0}
+.sw.sq{border-radius:2px}
+.sw.hollow{background:transparent!important;border:2px solid var(--chart-1);width:6px;height:6px}
+.tip{position:fixed;pointer-events:none;background:var(--card);color:var(--foreground);border:1px solid var(--border);border-radius:8px;padding:8px 10px;font-size:.8125rem;line-height:1.4;box-shadow:0 4px 14px rgba(0,0,0,.14);opacity:0;transition:opacity .08s;max-width:260px;z-index:10}
+details{margin:0 0 12px}
+summary{cursor:pointer;color:var(--muted-foreground);font-size:.875rem;padding:12px 0}
+td.num,th.num{text-align:right;padding-right:0;padding-left:12px}
+tr.us td{font-weight:600}
+ol{padding-left:24px}
+.flow{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:8px 0}
+.flow .ar{color:var(--muted-foreground)}
+.ok{color:var(--success);font-weight:600}
+.warn{color:var(--warning);font-weight:600}
+</style></head><body><main>
+<h1>eramia-II</h1>
+<p class="muted">ERAMIA-RS 2026 code challenge · óbito vs cura · <span id="date" style="white-space:nowrap"></span></p>
+
+<div class="stats">
+<div><div class="k">CV AUC</div><div class="n" id="t-auc"></div><div class="s" id="t-auc-s"></div></div>
+<div><div class="k">Threshold</div><div class="n" id="t-thr"></div><div class="s" id="t-thr-s"></div></div>
+<div><div class="k">LR− = 0</div><div class="n" id="t-lr"></div><div class="s">in 200 rehearsals</div></div>
+</div>
+<p><b>Model:</b> the mean of a tuned LightGBM and a tuned XGBoost, 5 seeds each, trained on all 6,332 rows.</p>
+<p><b>Alternative:</b> exactly 6 cura (<code>predict.py --cura 6</code>) gets LR− = 0 in <span id="alt-lr"></span>. It takes its cut from the test predictions, so it needs the organisers' OK.</p>
+
+<h2>How the ranking works</h2>
+<ol>
+<li><b>AUC</b>, in bands of 0.010 from the top</li>
+<li><b>Lower LR−</b></li>
+<li><b>Higher F1</b></li>
+</ol>
+<p>Every model below lands within 0.008 AUC, so LR− should decide. It is 0 when no óbito is called cura and infinite when no one is, so only the few lowest-risk patients get cura.</p>
+
+<h2>Data</h2>
+<p>6,332 patients, 57% óbito, 26 predictors, none missing. Mortality is 23–37% even in children, so no simple subgroup is near zero risk.</p>
+<div class="chart" id="preds"></div>
+<div class="key" id="preds-key"></div>
+
+<h2>Models tried</h2>
+<div class="key"><span><span class="sw" style="background:var(--chart-3)"></span>submitted</span><span><span class="sw" style="background:var(--chart-1)"></span>alternatives</span><span><span class="sw hollow"></span>first CV repeat only</span></div>
+<div class="chart" id="models"></div>
+<p class="cap">AUC over 5 × 5 repeated cross-validation, ±1 SD. Hollow: first repeat only, where the blend scores <span id="r0"></span>. Grey strip: within 0.002 of the blend, the noise level.</p>
+<details><summary>All runs</summary><div class="scroll" id="allruns"></div></details>
+
+<h3>Other ideas</h3>
+<div class="chart" id="ideas"></div>
+<p class="cap">AUC change against the blend. None rose past the ±0.002 noise strip.</p>
+
+<h2>Threshold</h2>
+<p>A fixed cut lets the number of cura vary; the alternative fixes the count. Both ran on 200 rehearsals of 1,605 rows, refitting the model each time, against 72 opponent strategies.</p>
+<div class="key"><span><span class="sw" style="background:var(--chart-1)"></span>LR− = 0</span><span><span class="sw" style="background:var(--chart-2)"></span>beats aggressive opponents</span></div>
+<div class="chart" id="rules"></div>
+<p class="cap">Lines: exactly k cura. Rings: the fixed 0.168, at its average of <span id="fx-cura"></span> cura.</p>
+<div class="scroll" id="rules-pick"></div>
+<p class="cap">Aggr. / Mod. / Conv.: head-to-heads won against opponents who cut aggressively, moderately or conventionally. Without refits the two tie; both lean on the same ~30 lowest-risk patients.</p>
+<details><summary>All rules</summary>
+<p class="cap">With refits</p><div class="scroll" id="rules-t"></div>
+<p class="cap">Without refits (saved out-of-fold predictions)</p><div class="scroll" id="rules-oof"></div>
+<p class="cap">* Infinite LR− in some rehearsals.</p>
+</details>
+
+<h2>What the model uses</h2>
+<p>TreeSHAP on both boosters, in log-odds of óbito. An EBM ranks the same six features first.</p>
+<h3>Feature importance</h3>
+<div class="chart" id="imp"></div>
+<h3>Age effect</h3>
+<div class="chart" id="age"></div>
+<p class="cap">Mean SHAP per 5-year band.</p>
+<h3>Strongest interactions</h3>
+<div class="chart" id="int"></div>
+<p class="cap">Interactions carry about 40% of XGBoost's attributions.</p>
+<h3>Effect of each flag when set</h3>
+<div class="key"><span><span class="sw sq" style="background:var(--chart-1)"></span>lowers risk</span><span><span class="sw sq" style="background:var(--chart-5)"></span>raises risk</span></div>
+<div class="chart" id="flg"></div>
+<p class="cap">Most clinical flags lower the risk, so a 1 probably means "recorded", not "present". Comorbidities raise it.</p>
+<h3>Mortality by clinical flags set</h3>
+<div class="chart" id="kc"></div>
+<p class="cap">Faded: under 30 patients.</p>
+
+<h2>Calibration</h2>
+<div class="chart" id="cal"></div>
+<p class="cap" id="cal-cap"></p>
+
+<h2>Subgroups</h2>
+<div class="chart" id="sub"></div>
+<p class="cap" id="sub-cap"></p>
+<details><summary>Table</summary><div class="scroll" id="sub-t"></div></details>
+
+<h2>Submission</h2>
+<div class="flow"><code>teste.csv</code><span class="ar">→</span><code>predict.py</code><span class="ar">→</span><code>submissao.csv</code></div>
+<p class="cap">Trains on the 6,332 rows, writes id, prob and desfecho, and checks the file against the format rules.</p>
+<table>
+<tr><th>Setup</th><th>Result</th></tr>
+<tr><td>Python 3.12, pip, <code>requirements.txt</code></td><td><span class="ok">✓</span> Same file as the reference (3.14, uv)</td></tr>
+<tr><td>Python 3.11, versions pip picks</td><td><span class="warn">!</span> 2 of 1,605 labels flip; <code>predict.py</code> warns</td></tr>
+</table>
+</main>
+<div class="tip" id="tip"></div>
+<script>
+const D = {"date": "2026-10-24", "threshold": 0.168, "n": 6332, "mort": 0.572, "models": [{"label": "Submitted blend", "run": "final_s5", "fam": "submitted", "auc": 0.7401, "sd": 0.001, "r0": 0.7392, "one": false}, {"label": "Submitted, tuned per fold", "run": "nested_s1", "fam": "check", "auc": 0.7371, "sd": 0.0, "r0": 0.7371, "one": true}, {"label": "LightGBM, tuned", "run": "lgbm_tuned", "fam": "boosting", "auc": 0.7392, "sd": 0.001, "r0": 0.7386, "one": false}, {"label": "XGBoost, tuned", "run": "xgb_tuned", "fam": "boosting", "auc": 0.7382, "sd": 0.0015, "r0": 0.7365, "one": false}, {"label": "CatBoost, tuned", "run": "cat_tuned", "fam": "boosting", "auc": 0.7369, "sd": 0.0012, "r0": 0.7356, "one": false}, {"label": "TabPFN v3.5", "run": "pfn_v35_e8", "fam": "foundation", "auc": 0.7368, "sd": 0.0009, "r0": 0.7358, "one": false}, {"label": "TabPFN v3.5, fine-tuned", "run": "pfnft_v35_r1", "fam": "foundation", "auc": 0.7367, "sd": 0.0, "r0": 0.7367, "one": true}, {"label": "TabFM (Google)", "run": "tabfm_e32", "fam": "foundation", "auc": 0.7366, "sd": 0.0012, "r0": 0.7346, "one": false}, {"label": "AutoGluon extreme", "run": "ag_extreme_r1", "fam": "automl", "auc": 0.736, "sd": 0.0, "r0": 0.736, "one": true}, {"label": "TabICLv2", "run": "tabicl_e32", "fam": "foundation", "auc": 0.7359, "sd": 0.0009, "r0": 0.7354, "one": false}, {"label": "EBM", "run": "ebm_default", "fam": "additive", "auc": 0.7354, "sd": 0.0011, "r0": 0.7351, "one": false}, {"label": "TabPFN v2", "run": "pfn_v2_e8", "fam": "foundation", "auc": 0.7349, "sd": 0.0009, "r0": 0.7334, "one": false}, {"label": "Random forest", "run": "rf_raw", "fam": "trees", "auc": 0.7342, "sd": 0.0014, "r0": 0.7348, "one": false}, {"label": "Logistic regression", "run": "lr_C0.03", "fam": "additive", "auc": 0.7339, "sd": 0.001, "r0": 0.7324, "one": false}, {"label": "Extra trees", "run": "et_raw", "fam": "trees", "auc": 0.7306, "sd": 0.0021, "r0": 0.7314, "one": false}, {"label": "RealMLP", "run": "realmlp", "fam": "neural", "auc": 0.7284, "sd": 0.0023, "r0": 0.7278, "one": false}, {"label": "TabM", "run": "tabm_r1", "fam": "neural", "auc": 0.7281, "sd": 0.0, "r0": 0.7281, "one": true}, {"label": "XGBoost, ranking objective", "run": "xgb_rank_pairwise", "fam": "boosting", "auc": 0.7182, "sd": 0.0024, "r0": 0.718, "one": false}], "all_runs": [{"run": "lr_raw", "auc": 0.7338, "sd": 0.001, "note": "01 baseline defaults", "one": false}, {"run": "lr_eng", "auc": 0.7334, "sd": 0.0011, "note": "01 baseline defaults", "one": false}, {"run": "lgbm_raw", "auc": 0.7378, "sd": 0.0017, "note": "01 baseline defaults", "one": false}, {"run": "cat_raw", "auc": 0.7351, "sd": 0.0008, "note": "01 baseline defaults", "one": false}, {"run": "xgb_raw", "auc": 0.7367, "sd": 0.0013, "note": "01 baseline defaults", "one": false}, {"run": "rf_raw", "auc": 0.7342, "sd": 0.0014, "note": "01 baseline defaults", "one": false}, {"run": "et_raw", "auc": 0.7306, "sd": 0.0021, "note": "01 baseline defaults", "one": false}, {"run": "lgbm_slow", "auc": 0.7383, "sd": 0.001, "note": "02 gbdt variants", "one": false}, {"run": "lgbm_slow_mono", "auc": 0.7377, "sd": 0.0008, "note": "02 gbdt variants", "one": false}, {"run": "lgbm_stumps", "auc": 0.7371, "sd": 0.0009, "note": "02 gbdt variants", "one": false}, {"run": "lgbm_d2", "auc": 0.7378, "sd": 0.001, "note": "02 gbdt variants", "one": false}, {"run": "cat_d3", "auc": 0.7356, "sd": 0.0012, "note": "02 gbdt variants", "one": false}, {"run": "cat_d6", "auc": 0.7354, "sd": 0.0011, "note": "02 gbdt variants", "one": false}, {"run": "xgb_d2", "auc": 0.7364, "sd": 0.0008, "note": "02 gbdt variants", "one": false}, {"run": "xgb_d3", "auc": 0.737, "sd": 0.001, "note": "02 gbdt variants", "one": false}, {"run": "lr_C0.03", "auc": 0.7339, "sd": 0.001, "note": "04 additive models", "one": false}, {"run": "lr_C0.1", "auc": 0.7338, "sd": 0.001, "note": "04 additive models", "one": false}, {"run": "lr_C0.3", "auc": 0.7338, "sd": 0.001, "note": "04 additive models", "one": false}, {"run": "lr_int_C0.001", "auc": 0.7277, "sd": 0.0032, "note": "04 additive models", "one": false}, {"run": "lr_int_C0.003", "auc": 0.7149, "sd": 0.0045, "note": "04 additive models", "one": false}, {"run": "lr_int_C0.01", "auc": 0.696, "sd": 0.0053, "note": "04 additive models", "one": false}, {"run": "ebm_default", "auc": 0.7354, "sd": 0.0011, "note": "04 additive models", "one": false}, {"run": "pfn_v2_e8", "auc": 0.7349, "sd": 0.0009, "note": "03 tabpfn", "one": false}, {"run": "ebm_noint", "auc": 0.7341, "sd": 0.0009, "note": "04 additive models", "one": false}, {"run": "lgbm_tuned", "auc": 0.7392, "sd": 0.001, "note": "05 optuna best of 80 on tuning folds {'n_repeats': 3, 'seed': 7}", "one": false}, {"run": "xgb_tuned", "auc": 0.7382, "sd": 0.0015, "note": "05 optuna best of 60 on tuning folds {'n_repeats': 3, 'seed': 7}", "one": false}, {"run": "lgbm_tuned_eng", "auc": 0.7392, "sd": 0.0009, "note": "06 feature sets", "one": false}, {"run": "lgbm_tuned_dropweak", "auc": 0.7388, "sd": 0.001, "note": "06 feature sets", "one": false}, {"run": "lgbm_tuned_nouf", "auc": 0.735, "sd": 0.0009, "note": "06 feature sets", "one": false}, {"run": "cat_tuned", "auc": 0.7369, "sd": 0.0012, "note": "05 optuna best of 40 on tuning folds {'n_repeats': 3, 'seed': 7}", "one": false}, {"run": "final_s5", "auc": 0.7401, "sd": 0.001, "note": "08 submitted procedure", "one": false}, {"run": "final_s1", "auc": 0.7402, "sd": 0.0011, "note": "08 submitted procedure", "one": false}, {"run": "pfn_v35_e8", "auc": 0.7368, "sd": 0.0009, "note": "03 tabpfn", "one": false}, {"run": "tabicl_e8", "auc": 0.7355, "sd": 0.001, "note": "12 new families", "one": false}, {"run": "realmlp", "auc": 0.7284, "sd": 0.0023, "note": "12 new families", "one": false}, {"run": "xgb_rank_pairwise", "auc": 0.7182, "sd": 0.0024, "note": "14 rank objective", "one": false}, {"run": "tabm_r1", "auc": 0.7281, "sd": 0.0, "note": "12 new families", "one": true}, {"run": "tabicl_e32", "auc": 0.7359, "sd": 0.0009, "note": "12 new families", "one": false}, {"run": "final_s1_ctx", "auc": 0.7389, "sd": 0.0012, "note": "16 state features", "one": false}, {"run": "final_s1_te", "auc": 0.7395, "sd": 0.0008, "note": "16 state features", "one": false}, {"run": "final_s1_both", "auc": 0.7393, "sd": 0.001, "note": "16 state features", "one": false}, {"run": "tabfm_e32", "auc": 0.7366, "sd": 0.0012, "note": "12 new families", "one": false}, {"run": "tabfm_ens32", "auc": 0.7363, "sd": 0.001, "note": "12 new families", "one": false}, {"run": "pfnft_v35_r1", "auc": 0.7367, "sd": 0.0, "note": "12 new families", "one": true}, {"run": "ag_extreme_r1", "auc": 0.736, "sd": 0.0, "note": "21 autogluon, repeat 0", "one": true}, {"run": "nested_s1", "auc": 0.7371, "sd": 0.0, "note": "18 nested tuning, repeat 0", "one": true}], "importance": [{"f": "age (sociodemografico3)", "lgbm": 0.5669, "xgb": 0.4393}, {"f": "comorbidade5", "lgbm": 0.1506, "xgb": 0.183}, {"f": "state? (sociodemografico4)", "lgbm": 0.1313, "xgb": 0.061}, {"f": "dadoclin3", "lgbm": 0.0866, "xgb": 0.0869}, {"f": "dadoclin1", "lgbm": 0.0825, "xgb": 0.0915}, {"f": "dadoclin7", "lgbm": 0.0618, "xgb": 0.0659}, {"f": "comorbidade6", "lgbm": 0.0409, "xgb": 0.0645}, {"f": "comorbidade1", "lgbm": 0.0386, "xgb": 0.0354}, {"f": "comorbidade7", "lgbm": 0.0381, "xgb": 0.0435}, {"f": "dadoclin12", "lgbm": 0.0326, "xgb": 0.0305}, {"f": "race? (sociodemografico5)", "lgbm": 0.0326, "xgb": 0.0579}, {"f": "dadoclin14", "lgbm": 0.0267, "xgb": 0.0329}, {"f": "dadoclin5", "lgbm": 0.0255, "xgb": 0.024}, {"f": "dadoclin13", "lgbm": 0.0236, "xgb": 0.0359}], "agecurve": [{"a": 0, "lab": "0–4", "s": -0.911, "m": 0.35, "n": 197}, {"a": 5, "lab": "5–9", "s": -1.068, "m": 0.256, "n": 203}, {"a": 10, "lab": "10–14", "s": -1.062, "m": 0.248, "n": 230}, {"a": 15, "lab": "15–19", "s": -1.013, "m": 0.313, "n": 246}, {"a": 20, "lab": "20–24", "s": -0.94, "m": 0.299, "n": 274}, {"a": 25, "lab": "25–29", "s": -0.659, "m": 0.364, "n": 280}, {"a": 30, "lab": "30–34", "s": -0.251, "m": 0.534, "n": 290}, {"a": 35, "lab": "35–39", "s": -0.383, "m": 0.397, "n": 292}, {"a": 40, "lab": "40–44", "s": -0.347, "m": 0.448, "n": 319}, {"a": 45, "lab": "45–49", "s": -0.223, "m": 0.523, "n": 306}, {"a": 50, "lab": "50–54", "s": -0.216, "m": 0.521, "n": 328}, {"a": 55, "lab": "55–59", "s": -0.031, "m": 0.6, "n": 350}, {"a": 60, "lab": "60–64", "s": 0.01, "m": 0.584, "n": 380}, {"a": 65, "lab": "65–69", "s": 0.245, "m": 0.674, "n": 482}, {"a": 70, "lab": "70–74", "s": 0.318, "m": 0.688, "n": 545}, {"a": 75, "lab": "75–79", "s": 0.723, "m": 0.782, "n": 500}, {"a": 80, "lab": "80–84", "s": 0.873, "m": 0.8, "n": 490}, {"a": 85, "lab": "85–89", "s": 1.005, "m": 0.82, "n": 372}, {"a": 90, "lab": "90–94", "s": 1.345, "m": 0.894, "n": 188}, {"a": 95, "lab": "95+", "s": 1.354, "m": 0.867, "n": 60}], "inter": [{"p": "age × state", "v": 0.0357}, {"p": "dadoclin3 × age", "v": 0.0329}, {"p": "state × comorbidade5", "v": 0.0263}, {"p": "dadoclin3 × state", "v": 0.0248}, {"p": "dadoclin1 × age", "v": 0.0243}, {"p": "age × comorbidade1", "v": 0.0197}, {"p": "dadoclin3 × comorbidade5", "v": 0.0153}, {"p": "sociodemografico1 × age", "v": 0.0144}], "flags": [{"f": "dadoclin5", "s": -0.486, "prev": 0.027, "m1": 0.36, "m0": 0.578, "n": 172}, {"f": "dadoclin3", "s": -0.189, "prev": 0.229, "m1": 0.501, "m0": 0.593, "n": 1450}, {"f": "dadoclin7", "s": -0.148, "prev": 0.204, "m1": 0.455, "m0": 0.602, "n": 1289}, {"f": "dadoclin14", "s": -0.111, "prev": 0.122, "m1": 0.44, "m0": 0.591, "n": 770}, {"f": "dadoclin4", "s": -0.074, "prev": 0.046, "m1": 0.443, "m0": 0.579, "n": 291}, {"f": "dadoclin1", "s": -0.07, "prev": 0.578, "m1": 0.525, "m0": 0.637, "n": 3662}, {"f": "dadoclin9", "s": -0.022, "prev": 0.139, "m1": 0.473, "m0": 0.588, "n": 879}, {"f": "dadoclin13", "s": -0.015, "prev": 0.802, "m1": 0.549, "m0": 0.669, "n": 5079}, {"f": "comorbidade4", "s": -0.008, "prev": 0.025, "m1": 0.575, "m0": 0.572, "n": 160}, {"f": "comorbidade3", "s": -0.005, "prev": 0.01, "m1": 0.531, "m0": 0.573, "n": 64}, {"f": "dadoclin8", "s": -0.003, "prev": 0.476, "m1": 0.546, "m0": 0.596, "n": 3016}, {"f": "dadoclin6", "s": 0.001, "prev": 0.733, "m1": 0.563, "m0": 0.599, "n": 4640}, {"f": "dadoclin11", "s": 0.008, "prev": 0.46, "m1": 0.534, "m0": 0.605, "n": 2910}, {"f": "dadoclin10", "s": 0.011, "prev": 0.187, "m1": 0.545, "m0": 0.579, "n": 1182}, {"f": "dadoclin2", "s": 0.05, "prev": 0.072, "m1": 0.551, "m0": 0.574, "n": 457}, {"f": "dadoclin12", "s": 0.074, "prev": 0.23, "m1": 0.571, "m0": 0.573, "n": 1456}, {"f": "comorbidade6", "s": 0.107, "prev": 0.207, "m1": 0.719, "m0": 0.534, "n": 1312}, {"f": "comorbidade2", "s": 0.138, "prev": 0.032, "m1": 0.645, "m0": 0.57, "n": 200}, {"f": "comorbidade5", "s": 0.188, "prev": 0.394, "m1": 0.726, "m0": 0.473, "n": 2493}, {"f": "comorbidade7", "s": 0.296, "prev": 0.063, "m1": 0.78, "m0": 0.558, "n": 396}, {"f": "comorbidade1", "s": 0.55, "prev": 0.033, "m1": 0.676, "m0": 0.569, "n": 207}], "kcount": [{"k": 0, "m": 0.718, "n": 149}, {"k": 1, "m": 0.718, "n": 485}, {"k": 2, "m": 0.64, "n": 801}, {"k": 3, "m": 0.593, "n": 1132}, {"k": 4, "m": 0.588, "n": 1044}, {"k": 5, "m": 0.556, "n": 976}, {"k": 6, "m": 0.498, "n": 679}, {"k": 7, "m": 0.47, "n": 474}, {"k": 8, "m": 0.465, "n": 288}, {"k": 9, "m": 0.503, "n": 159}, {"k": 10, "m": 0.433, "n": 67}, {"k": 11, "m": 0.316, "n": 38}, {"k": 12, "m": 0.44, "n": 25}, {"k": 13, "m": 0.0, "n": 11}, {"k": 14, "m": 0.25, "n": 4}], "calib": {"brier": 0.2025, "brier_base": 0.2448, "slope": 1.077, "intercept": -0.019, "deciles": [{"pred": 0.244, "obs": 0.244, "n": 634}, {"pred": 0.329, "obs": 0.288, "n": 633}, {"pred": 0.409, "obs": 0.398, "n": 633}, {"pred": 0.489, "obs": 0.463, "n": 633}, {"pred": 0.558, "obs": 0.566, "n": 633}, {"pred": 0.625, "obs": 0.659, "n": 633}, {"pred": 0.687, "obs": 0.673, "n": 633}, {"pred": 0.742, "obs": 0.773, "n": 633}, {"pred": 0.793, "obs": 0.814, "n": 633}, {"pred": 0.849, "obs": 0.847, "n": 634}]}, "subgroups": [{"group": "age 0-17", "n": 779, "mort": 0.286, "auc": 0.629}, {"group": "age 18-39", "n": 1233, "mort": 0.395, "auc": 0.643}, {"group": "age 40-59", "n": 1303, "mort": 0.525, "auc": 0.644}, {"group": "age 60-79", "n": 1907, "mort": 0.689, "auc": 0.618}, {"group": "age 80+", "n": 1110, "mort": 0.826, "auc": 0.594}, {"group": "sociodem.1 = 0", "n": 3216, "mort": 0.56, "auc": 0.73}, {"group": "sociodem.1 = 1", "n": 3116, "mort": 0.585, "auc": 0.749}, {"group": "no comorbidity", "n": 3167, "mort": 0.438, "auc": 0.706}, {"group": "1+ comorbidities", "n": 3165, "mort": 0.706, "auc": 0.669}, {"group": "sociodem.5 = 1", "n": 3708, "mort": 0.616, "auc": 0.734}, {"group": "sociodem.5 = 2", "n": 307, "mort": 0.583, "auc": 0.751}, {"group": "sociodem.5 = 3", "n": 80, "mort": 0.525, "auc": 0.728}, {"group": "sociodem.5 = 4", "n": 2211, "mort": 0.499, "auc": 0.728}, {"group": "sociodem.5 = 5", "n": 26, "mort": 0.577, "auc": 0.749}, {"group": "state? 26", "n": 2122, "mort": 0.597, "auc": 0.716}, {"group": "state? 18", "n": 764, "mort": 0.618, "auc": 0.734}, {"group": "state? 11", "n": 745, "mort": 0.623, "auc": 0.731}, {"group": "state? 9", "n": 519, "mort": 0.568, "auc": 0.742}, {"group": "state? 24", "n": 456, "mort": 0.649, "auc": 0.794}, {"group": "state? 23", "n": 306, "mort": 0.663, "auc": 0.67}], "rules_refit": [{"rule": "fixed 0.168", "cura": 8.065, "LR-=0": 0.6, "inf": 0.0, "win_aggr": 0.708, "win_mode": 0.944, "win_conv": 0.976}, {"rule": "fixed 0.160", "cura": 5.255, "LR-=0": 0.775, "inf": 0.01, "win_aggr": 0.725, "win_mode": 0.94, "win_conv": 0.961}, {"rule": "exactly 1", "cura": 1.0, "LR-=0": 0.995, "inf": 0.005, "win_aggr": 0.56, "win_mode": 0.995, "win_conv": 0.995}, {"rule": "exactly 2", "cura": 2.0, "LR-=0": 0.98, "inf": 0.0, "win_aggr": 0.663, "win_mode": 0.98, "win_conv": 0.98}, {"rule": "exactly 3", "cura": 3.0, "LR-=0": 0.935, "inf": 0.0, "win_aggr": 0.731, "win_mode": 0.935, "win_conv": 0.96}, {"rule": "exactly 4", "cura": 4.0, "LR-=0": 0.9, "inf": 0.0, "win_aggr": 0.797, "win_mode": 0.933, "win_conv": 0.985}, {"rule": "exactly 5", "cura": 5.0, "LR-=0": 0.845, "inf": 0.0, "win_aggr": 0.766, "win_mode": 0.948, "win_conv": 0.975}, {"rule": "exactly 6", "cura": 6.0, "LR-=0": 0.755, "inf": 0.0, "win_aggr": 0.784, "win_mode": 0.956, "win_conv": 0.976}, {"rule": "exactly 8", "cura": 8.0, "LR-=0": 0.615, "inf": 0.0, "win_aggr": 0.728, "win_mode": 0.953, "win_conv": 0.985}, {"rule": "exactly 10", "cura": 10.0, "LR-=0": 0.475, "inf": 0.0, "win_aggr": 0.7, "win_mode": 0.949, "win_conv": 0.978}], "rules_oof": [{"rule": "fixed 0.168", "cura": 7.984, "LR-=0": 0.643, "inf": 0.0, "win_aggr": 0.747, "win_mode": 0.943, "win_conv": 0.981}, {"rule": "fixed 0.160", "cura": 6.006, "LR-=0": 0.736, "inf": 0.002, "win_aggr": 0.754, "win_mode": 0.952, "win_conv": 0.982}, {"rule": "exactly 1", "cura": 1.0, "LR-=0": 0.963, "inf": 0.037, "win_aggr": 0.526, "win_mode": 0.963, "win_conv": 0.963}, {"rule": "exactly 2", "cura": 2.0, "LR-=0": 0.9, "inf": 0.005, "win_aggr": 0.59, "win_mode": 0.9, "win_conv": 0.9}, {"rule": "exactly 3", "cura": 3.0, "LR-=0": 0.841, "inf": 0.001, "win_aggr": 0.648, "win_mode": 0.842, "win_conv": 0.894}, {"rule": "exactly 4", "cura": 4.0, "LR-=0": 0.801, "inf": 0.0, "win_aggr": 0.713, "win_mode": 0.856, "win_conv": 0.959}, {"rule": "exactly 5", "cura": 5.0, "LR-=0": 0.75, "inf": 0.0, "win_aggr": 0.696, "win_mode": 0.914, "win_conv": 0.958}, {"rule": "exactly 6", "cura": 6.0, "LR-=0": 0.695, "inf": 0.0, "win_aggr": 0.753, "win_mode": 0.928, "win_conv": 0.96}, {"rule": "exactly 8", "cura": 8.0, "LR-=0": 0.576, "inf": 0.0, "win_aggr": 0.699, "win_mode": 0.922, "win_conv": 0.98}, {"rule": "exactly 10", "cura": 10.0, "LR-=0": 0.426, "inf": 0.0, "win_aggr": 0.671, "win_mode": 0.929, "win_conv": 0.979}], "final_r0": 0.7392};
+const NS = "http://www.w3.org/2000/svg", tip = document.getElementById("tip");
+const $ = id => document.getElementById(id);
+function el(t, a, p) { const e = document.createElementNS(NS, t); for (const k in a) e.setAttribute(k, a[k]); if (p) p.appendChild(e); return e; }
+function txt(p, s, a) { const e = el("text", a, p); e.textContent = s; return e; }
+// A mouse shows tips on hover; a finger only on a tap (click), so a scroll that starts on a chart opens nothing.
+let tipOn = null;
+function hideTip() { tip.style.opacity = 0; if (tipOn) tipOn.classList.remove("on"); tipOn = null; }
+function showTip(n, e, h) {
+  tip.innerHTML = h; tip.style.opacity = 1;
+  if (tipOn !== n) { if (tipOn) tipOn.classList.remove("on"); n.classList.add("on"); tipOn = n; }
+  const tw = tip.offsetWidth, th = tip.offsetHeight;
+  let y = e.pointerType === "mouse" ? e.clientY + 14 : e.clientY - th - 16;
+  if (y < 8) y = e.clientY + 24; else if (y + th > innerHeight - 8) y = e.clientY - th - 14;
+  tip.style.left = Math.max(8, Math.min(e.clientX + 14, innerWidth - tw - 8)) + "px"; tip.style.top = y + "px";
+}
+function hook(n, h) {
+  n.addEventListener("pointermove", e => { if (e.pointerType === "mouse") showTip(n, e, h); });
+  n.addEventListener("pointerleave", e => { if (e.pointerType === "mouse") hideTip(); });
+  n.addEventListener("click", e => { e.stopPropagation(); if (tipOn === n && e.pointerType !== "mouse") hideTip(); else showTip(n, e, h); });
+}
+document.addEventListener("click", hideTip);
+addEventListener("scroll", hideTip, { passive: true });
+const pct = v => (v * 100).toFixed(0) + "%", f3 = v => v.toFixed(3), f4 = v => v.toFixed(4), sg = v => (v > 0 ? "+" : "") + v;
+const sgn = (v, d) => { const s = Math.abs(v).toFixed(d); return +s === 0 ? s : (v > 0 ? "+" : "−") + s; };
+const dl = v => v === 0 ? "±0.0000" : (v > 0 ? "+" : "−") + Math.abs(v).toFixed(4);
+function table(id, head, rows, opts = {}) {
+  let h = "<table><tr>" + head.map((x, i) => `<th class="${opts.num && opts.num.includes(i) ? "num" : ""}">${x}</th>`).join("") + "</tr>";
+  rows.forEach((r, ri) => { h += `<tr class="${opts.us && opts.us(ri) ? "us" : ""}">` + r.map((x, i) => `<td class="${opts.num && opts.num.includes(i) ? "num" : ""}">${x}</td>`).join("") + "</tr>"; });
+  $(id).innerHTML = h + "</table>";
+}
+function W(id) { return Math.max(300, $(id).clientWidth); }
+function hbar(x0, x1, y, h) { const r = Math.min(4, Math.abs(x1 - x0), h / 2); return x1 >= x0
+  ? `M${x0},${y}H${x1 - r}Q${x1},${y} ${x1},${y + r}V${y + h - r}Q${x1},${y + h} ${x1 - r},${y + h}H${x0}Z`
+  : `M${x0},${y}H${x1 + r}Q${x1},${y} ${x1},${y + r}V${y + h - r}Q${x1},${y + h} ${x1 + r},${y + h}H${x0}Z`; }
+function vbar(x, w, y0, y1) { const r = Math.min(4, Math.abs(y0 - y1), w / 2); return `M${x},${y0}V${y1 + r}Q${x},${y1} ${x + r},${y1}H${x + w - r}Q${x + w},${y1} ${x + w},${y1 + r}V${y0}Z`; }
+
+const PREDS = [["clinical flags", 14], ["comorbidities", 7], ["sex- and pregnancy-like flags", 2], ["age", 1], ["state? (27 levels)", 1], ["race? (5 levels)", 1]];
+function predsBar() {
+  const w = W("preds"), h = 16, svg = el("svg", { width: w, height: h }, $("preds")), u = (w - 2 * (PREDS.length - 1)) / 26;
+  let x0 = 0;
+  PREDS.forEach(([l, n], i) => {
+    const r = el("rect", { x: x0, y: 0, width: n * u, height: h, rx: 2, fill: `var(--chart-${i + 1})` }, svg);
+    hook(r, `<b>${n}</b> ${l}`); x0 += n * u + 2;
+  });
+}
+// Each label sits above its own full-width track, so the plot keeps the column's width on a phone,
+// and each row is 44px tall, so a finger taps the row it means.
+function dotRows(id, rows, o) {
+  const w = W(id), rh = 44, top = 22, ys = [];
+  let yy = top; rows.forEach(d => { if (d.gap) yy += 12; ys.push(yy); yy += rh; });
+  const bot = yy, H = bot + 22;
+  const svg = el("svg", { width: w, height: H }, $(id));
+  const x = v => 8 + (v - o.lo) / (o.hi - o.lo) * (w - 16);
+  if (o.band) el("rect", { x: x(o.band[0]), y: top, width: x(o.band[1]) - x(o.band[0]), height: bot - top, class: "band" }, svg);
+  for (const t of o.ticks) {
+    el("line", { x1: x(t), x2: x(t), y1: top, y2: bot, class: "axis" }, svg);
+    for (const y of [top - 8, H - 6]) txt(svg, o.tf(t), { x: x(t), y, "text-anchor": "middle" });
+  }
+  if (o.ref) el("line", { x1: x(o.ref.v), x2: x(o.ref.v), y1: top, y2: bot, stroke: o.ref.c, "stroke-width": 2 }, svg);
+  rows.forEach((d, i) => {
+    const y0 = ys[i], cy = y0 + 30, c = d.c || "var(--chart-1)";
+    const lab = txt(svg, d.label, { x: 0, y: y0 + 16, class: (d.bold ? "labb" : "lab") + " halo" });
+    el("tspan", { dx: 6, class: "val" }, lab).textContent = d.val;
+    if (d.bar) el("path", { d: hbar(x(0), x(d.v), cy - 6, 12), fill: c }, svg);
+    else if (d.lo != null) el("line", { x1: x(d.lo), x2: x(d.hi), y1: cy, y2: cy, stroke: c, "stroke-width": d.range ? 6 : 2, "stroke-linecap": "round" }, svg);
+    if (d.v != null && !d.bar) el("circle", d.hollow ? { cx: x(d.v), cy, r: 4, fill: "var(--background)", stroke: c, "stroke-width": 2 } : { cx: x(d.v), cy, r: 5, fill: c, stroke: "var(--background)", "stroke-width": 2 }, svg);
+    if (d.tip) hook(el("rect", { x: 0, y: y0, width: w, height: rh, class: "hit" }, svg), d.tip);
+  });
+}
+function modelsChart() {
+  const fin = D.models[0].auc;
+  dotRows("models", D.models.map(d => {
+    const v = d.one ? d.r0 : d.auc, sub = d.fam === "submitted";
+    return { label: d.label, val: f4(v) + (d.one ? " (first repeat)" : ""), v, lo: !d.one && d.sd > 0 ? v - d.sd : null, hi: v + d.sd,
+      hollow: d.one, bold: sub, c: sub ? "var(--chart-3)" : "var(--chart-1)",
+      tip: `<b>${d.label}</b><br><code>${d.run}</code><br>` + (d.one ? `AUC ${f4(d.r0)} on the first repeat (blend ${f4(D.final_r0)})` : `AUC ${f4(d.auc)} ± ${f4(d.sd)}; first repeat ${f4(d.r0)}`) };
+  }), { lo: 0.715, hi: 0.742, ticks: [0.72, 0.725, 0.73, 0.735, 0.74], tf: f3, band: [fin - 0.002, fin + 0.002] });
+}
+const IDEAS = [  // AUC change against the blend, from docs/journal.md
+  ["Mixing any run into the blend, 10–50%", -0.003, 0.0003], ["Symptom and comorbidity counts", 0],
+  ["Dropping the 4 weakest columns", -0.0004], ["Risk forced to rise with age", -0.0006], ["State target encoding", -0.0007],
+  ["Greedy stacking of all runs", -0.0009], ["State context features", -0.0013], ["Dropping the state", -0.004]];
+function ideasChart() {
+  dotRows("ideas", IDEAS.map(([label, a, b]) => b == null ? { label, val: dl(a), v: a } : { label, val: `${dl(a)} to ${dl(b)}`, lo: a, hi: b, range: true }),
+    { lo: -0.0045, hi: 0.0025, ticks: [-0.004, -0.002, 0, 0.002], tf: t => t === 0 ? "0" : dl(t).slice(0, 6), band: [-0.002, 0.002] });
+}
+function rulesChart() {
+  const R = D.rules_refit, ks = R.filter(r => r.rule.startsWith("exactly")).map(r => ({ k: +r.rule.split(" ")[1], z: r["LR-=0"], a: r.win_aggr }));
+  const fx = R.find(r => r.rule === "fixed 0.168"), w = W("rules"), H = 220, l = 40, r = 14, t = 10, b = 34;
+  const svg = el("svg", { width: w, height: H }, $("rules"));
+  const x = k => l + (k - 1) / 9 * (w - l - r), y = v => t + (1 - (v - 0.4) / 0.6) * (H - t - b);
+  for (const v of [0.4, 0.6, 0.8, 1.0]) { el("line", { x1: l, x2: w - r, y1: y(v), y2: y(v), class: "axis" }, svg); txt(svg, pct(v), { x: l - 6, y: y(v) + 4, "text-anchor": "end" }); }
+  for (const k of [1, 2, 3, 4, 5, 6, 8, 10]) txt(svg, k, { x: x(k), y: H - b + 16, "text-anchor": "middle" });
+  txt(svg, "cura (rows)", { x: (l + w - r) / 2, y: H - 4, "text-anchor": "middle" });
+  for (const [key, c] of [["z", "var(--chart-1)"], ["a", "var(--chart-2)"]]) {
+    el("path", { d: ks.map((d, i) => (i ? "L" : "M") + x(d.k) + "," + y(d[key])).join(""), fill: "none", stroke: c, "stroke-width": 2, "stroke-linejoin": "round", "stroke-linecap": "round" }, svg);
+    ks.forEach(d => el("circle", { cx: x(d.k), cy: y(d[key]), r: 4, fill: c, stroke: "var(--background)", "stroke-width": 2 }, svg));
+    el("circle", { cx: x(fx.cura), cy: y(key === "z" ? fx["LR-=0"] : fx.win_aggr), r: 6, fill: "var(--background)", stroke: c, "stroke-width": 2 }, svg);
+  }
+  txt(svg, "fixed 0.168", { x: x(fx.cura) - 9, y: y(fx["LR-=0"]) + 16, "text-anchor": "end", class: "halo" });
+  el("line", { x1: x(6), x2: x(6), y1: t, y2: H - b, stroke: "var(--muted-foreground)", "stroke-width": 1, opacity: 0.4 }, svg);
+  txt(svg, "6", { x: x(6) + 4, y: t + 10 });
+  ks.forEach(d => { const hit = el("rect", { x: x(d.k) - 14, y: t, width: 28, height: H - t - b, class: "hit" }, svg);
+    hook(hit, `<b>exactly ${d.k} cura</b><br>LR− = 0 in ${pct(d.z)}<br>beats aggressive opponents ${pct(d.a)}`); });
+  const fh = el("rect", { x: x(fx.cura) - 10, y: t, width: 20, height: H - t - b, class: "hit" }, svg);
+  hook(fh, `<b>fixed 0.168</b> (${fx.cura.toFixed(1)} cura on average)<br>LR− = 0 in ${pct(fx["LR-=0"])}<br>beats aggressive opponents ${pct(fx.win_aggr)}`);
+}
+function rulesTable(id, R, mark = true) {
+  table(id, ["Rule", "Cura", "LR− = 0", "Aggr.", "Mod.", "Conv."],
+    R.map(r => [r.rule + (r.inf ? "*" : ""), r.cura.toFixed(1), pct(r["LR-=0"]), pct(r.win_aggr), pct(r.win_mode), pct(r.win_conv)]),
+    { num: [1, 2, 3, 4, 5], us: i => mark && (R[i].rule === "fixed 0.168" || R[i].rule === "exactly 6") });
+}
+function bars(id, rows, o) {
+  const vals = rows.map(o.v);
+  dotRows(id, rows.map(d => ({ label: o.l(d), val: o.fmt(o.v(d)), v: o.v(d), bar: true, c: o.c ? o.c(d) : null, tip: o.tip(d) })),
+    { lo: Math.min(0, ...vals), hi: Math.max(0, ...vals), ticks: o.ticks, tf: o.tf || (t => t) });
+}
+function subChart() {
+  const S = D.subgroups, grp = s => /comorbid/.test(s.group) ? "comorb" : s.group.split(" ")[0];
+  dotRows("sub", S.map((s, i) => ({ label: s.group, val: f3(s.auc), v: s.auc, gap: i > 0 && grp(s) !== grp(S[i - 1]),
+    tip: `<b>${s.group}</b><br>AUC ${f3(s.auc)}<br>${s.n} patients, mortality ${pct(s.mort)}` })),
+    { lo: 0.575, hi: 0.8, ticks: [0.6, 0.65, 0.7, 0.75, 0.8], tf: t => t.toFixed(2), ref: { v: D.models[0].auc, c: "var(--chart-3)" } });
+}
+function ageChart() {
+  const A = D.agecurve, w = W("age"), H = 220, l = 38, r = 12, t = 10, b = 34;
+  const svg = el("svg", { width: w, height: H }, $("age"));
+  const x = i => l + i * (w - l - r) / (A.length - 1), y = v => t + (1.5 - v) / 2.75 * (H - t - b);
+  for (const v of [-1, -0.5, 0, 0.5, 1, 1.5]) { el("line", { x1: l, x2: w - r, y1: y(v), y2: y(v), class: "axis" }, svg); txt(svg, sg(v), { x: l - 6, y: y(v) + 4, "text-anchor": "end" }); }
+  A.forEach((d, i) => { if (i % 2 === 0) txt(svg, d.a, { x: x(i), y: H - b + 16, "text-anchor": "middle" }); });
+  txt(svg, "age", { x: (l + w - r) / 2, y: H - 4, "text-anchor": "middle" });
+  el("path", { d: A.map((d, i) => (i ? "L" : "M") + x(i) + "," + y(d.s)).join(""), fill: "none", stroke: "var(--chart-1)", "stroke-width": 2, "stroke-linejoin": "round" }, svg);
+  A.forEach((d, i) => el("circle", { cx: x(i), cy: y(d.s), r: 4, fill: "var(--chart-1)", stroke: "var(--background)", "stroke-width": 2 }, svg));
+  const last = A[A.length - 1]; txt(svg, sg(last.s.toFixed(2)) + " at 95+", { x: x(A.length - 1) - 6, y: y(last.s) - 9, "text-anchor": "end" });
+  A.forEach((d, i) => { const ww = (w - l - r) / (A.length - 1); hook(el("rect", { x: x(i) - ww / 2, y: t, width: ww, height: H - t - b, class: "hit" }, svg), `<b>age ${d.lab}</b> (${d.n} patients)<br>mean SHAP ${sg(d.s.toFixed(2))}<br>mortality ${pct(d.m)}`); });
+}
+function kChart() {
+  const K = D.kcount, w = W("kc"), H = 190, l = 40, r = 8, t = 14, b = 34;
+  const svg = el("svg", { width: w, height: H }, $("kc"));
+  const step = (w - l - r) / K.length, bw = Math.min(24, step - 6), y = v => t + (1 - v) * (H - t - b);
+  for (const v of [0, 0.25, 0.5, 0.75]) { el("line", { x1: l, x2: w - r, y1: y(v), y2: y(v), class: "axis" }, svg); txt(svg, pct(v), { x: l - 6, y: y(v) + 4, "text-anchor": "end" }); }
+  K.forEach((d, i) => { const cx = l + step * i + step / 2;
+    el("path", { d: vbar(cx - bw / 2, bw, y(0), y(Math.max(d.m, 0.004))), fill: "var(--chart-1)", opacity: d.n < 30 ? 0.4 : 1 }, svg);
+    txt(svg, d.k, { x: cx, y: H - b + 16, "text-anchor": "middle" });
+    if (d.k === 0 || d.k === 13) txt(svg, pct(d.m), { x: cx, y: y(d.m) - 5, "text-anchor": "middle" });
+    hook(el("rect", { x: cx - step / 2, y: t, width: step, height: H - t - b, class: "hit" }, svg), `<b>${d.k} flags set</b><br>${d.n} patients, mortality ${pct(d.m)}`); });
+  txt(svg, "clinical flags set (of 14)", { x: (l + w - r) / 2, y: H - 4, "text-anchor": "middle" });
+}
+function calChart() {
+  const C = D.calib.deciles, w = W("cal"), H = 238, l = 40, r = 12, t = 18, b = 36;
+  const svg = el("svg", { width: w, height: H }, $("cal"));
+  const x = v => l + (v - 0.2) / 0.7 * (w - l - r), y = v => t + (1 - (v - 0.2) / 0.7) * (H - t - b);
+  for (const v of [0.2, 0.4, 0.6, 0.8]) { el("line", { x1: l, x2: w - r, y1: y(v), y2: y(v), class: "axis" }, svg); txt(svg, pct(v), { x: l - 6, y: y(v) + 4, "text-anchor": "end" }); txt(svg, pct(v), { x: x(v), y: H - b + 16, "text-anchor": "middle" }); }
+  el("line", { x1: x(0.2), y1: y(0.2), x2: x(0.9), y2: y(0.9), stroke: "var(--muted-foreground)", "stroke-width": 1, opacity: 0.6 }, svg);
+  txt(svg, "perfect", { x: x(0.9), y: y(0.9) - 6, "text-anchor": "end" });
+  txt(svg, "predicted mortality (deciles)", { x: (l + w - r) / 2, y: H - 4, "text-anchor": "middle" });
+  C.forEach((d, i) => { el("circle", { cx: x(d.pred), cy: y(d.obs), r: 5, fill: "var(--chart-1)", stroke: "var(--background)", "stroke-width": 2 }, svg);
+    const a = i ? (x(C[i - 1].pred) + x(d.pred)) / 2 : l, z = i < C.length - 1 ? (x(d.pred) + x(C[i + 1].pred)) / 2 : w - r;
+    hook(el("rect", { x: a, y: t, width: z - a, height: H - t - b, class: "hit" }, svg), `<b>decile ${i + 1}</b> (${d.n} patients)<br>predicted ${pct(d.pred)}, observed ${pct(d.obs)}`); });
+}
+function render() {
+  hideTip(); for (const id of ["preds", "models", "ideas", "rules", "imp", "age", "int", "flg", "kc", "cal", "sub"]) $(id).innerHTML = "";
+  predsBar(); modelsChart(); ideasChart(); rulesChart();
+  bars("imp", D.importance, { v: d => d.lgbm, l: d => d.f, ticks: [0, 0.2, 0.4], fmt: v => v.toFixed(2), tip: d => `<b>${d.f}</b><br>mean |SHAP| LightGBM ${f3(d.lgbm)}, XGBoost ${f3(d.xgb)}` });
+  ageChart();
+  bars("int", D.inter, { v: d => d.v, l: d => d.p, ticks: [0, 0.01, 0.02, 0.03], fmt: v => v.toFixed(3), tip: d => `<b>${d.p}</b><br>mean |SHAP interaction| ${f4(d.v)}` });
+  bars("flg", D.flags, { v: d => d.s, l: d => d.f, ticks: [-0.4, -0.2, 0, 0.2, 0.4], tf: t => t ? sgn(t, 1) : "0", fmt: v => sgn(v, 2), c: d => d.s < 0 ? "var(--chart-1)" : "var(--chart-5)", tip: d => `<b>${d.f}</b> set in ${pct(d.prev)} (${d.n})<br>mean SHAP when set ${sg(d.s.toFixed(3))}<br>mortality ${pct(d.m1)} set, ${pct(d.m0)} not set` });
+  kChart(); calChart(); subChart();
+}
+const fx = D.rules_refit.find(r => r.rule === "fixed 0.168"), six = D.rules_refit.find(r => r.rule === "exactly 6");
+$("date").textContent = D.date; $("r0").textContent = f3(D.final_r0);
+$("t-auc").textContent = f3(D.models[0].auc);
+$("t-auc-s").textContent = `${f3(D.models[0].auc - (D.final_r0 - D.models[1].r0))} tuned per fold`;
+$("t-thr").textContent = D.threshold; $("t-thr-s").textContent = `≈${Math.round(fx.cura)} of 1,605 cura`;
+$("t-lr").textContent = pct(fx["LR-=0"]); $("alt-lr").textContent = pct(six["LR-=0"]); $("fx-cura").textContent = fx.cura.toFixed(1);
+$("preds-key").innerHTML = PREDS.map(([l, n], i) => `<span><span class="sw sq" style="background:var(--chart-${i + 1})"></span>${n > 1 ? n + " " : ""}${l}</span>`).join("");
+table("allruns", ["Run", "AUC", "SD", "Script"], D.all_runs.map(r => [`<code>${r.run}</code>` + (r.one ? " (first repeat)" : ""), f4(r.auc), r.one ? "" : f4(r.sd), r.note.split(" ")[0]]), { num: [1, 2], us: i => D.all_runs[i].run === "final_s5" });
+rulesTable("rules-pick", [fx, six], false); rulesTable("rules-t", D.rules_refit); rulesTable("rules-oof", D.rules_oof);
+const c = D.calib;
+$("cal-cap").textContent = `Observed vs predicted mortality per decile. Slope ${c.slope.toFixed(2)} and intercept ${c.intercept.toFixed(2).replace("-", "−")} (ideal 1 and 0); Brier ${f3(c.brier)}, against ${f3(c.brier_base)} at the base rate.`;
+const ages = D.subgroups.filter(s => s.group.startsWith("age")).map(s => s.auc);
+$("sub-cap").textContent = `AUC within each group; the amber line is all rows (${f3(D.models[0].auc)}). Inside one age band it falls to ${Math.min(...ages).toFixed(2)}–${Math.max(...ages).toFixed(2)}, so age does much of the ranking.`;
+table("sub-t", ["Group", "Patients", "Mortality", "AUC"], D.subgroups.map(s => [s.group, s.n, pct(s.mort), f3(s.auc)]), { num: [1, 2, 3] });
+render(); let rt; addEventListener("resize", () => { clearTimeout(rt); rt = setTimeout(render, 80); });
+</script></body></html>

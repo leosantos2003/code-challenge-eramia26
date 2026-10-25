@@ -20,7 +20,7 @@ from __future__ import annotations
 
 from typing import TYPE_CHECKING, Any
 
-from src.uf_features import UF_FEATURES
+from src.uf_features import suggest_uf_feature
 
 if TYPE_CHECKING:
     import optuna
@@ -50,7 +50,7 @@ def suggest_feature_params(
     ``target_smooth`` só quando a codificação sorteada é ``target``.
     """
     params: dict[str, Any] = {
-        "uf_feature": trial.suggest_categorical("uf_feature", list(UF_FEATURES)),
+        "uf_feature": suggest_uf_feature(trial),
         "categorical_encoding": trial.suggest_categorical("categorical_encoding", list(encodings)),
     }
     if age_features:

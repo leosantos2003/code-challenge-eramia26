@@ -44,6 +44,7 @@ from sklearn.model_selection import RepeatedStratifiedKFold
 from src.config import MODEL_NAMES, RANDOM_STATE
 from src.data import FeatureSpec
 from src.models import make_model, suggest_params, validate_model_dependencies
+from src.quiet import silenced
 
 # multivariate/group do TPE ainda são marcados como experimentais no Optuna.
 warnings.filterwarnings("ignore", category=ExperimentalWarning)
@@ -115,7 +116,7 @@ def make_evaluator(
     def evaluate(params: dict[str, Any], trial: optuna.Trial | None = None) -> float:
         scores = []
         for step, (train_index, valid_index) in enumerate(splits):
-            with warnings.catch_warnings():
+            with warnings.catch_warnings(), silenced():
                 warnings.simplefilter("ignore", ConvergenceWarning)
                 model = make_model(name, spec, settings.random_state, **params)
                 model.fit(features.iloc[train_index], target.iloc[train_index])
@@ -410,12 +411,19 @@ class _ModelState:
         return finite[-1] - finite[max(0, len(finite) - window)]
 
     def priority(self) -> float:
-        """Modelos baratos e que melhoraram há pouco vêm primeiro; caros ou
-        estagnados ficam atrás, mas nunca com prioridade zero."""
+        """Ganho recente de AUC por segundo de trial.
+
+        ``PRIORITY_EPSILON`` entra no numerador, então um modelo estagnado continua
+        sendo escolhido na proporção inversa do seu custo: um trial de 0,2 s volta
+        muito mais vezes que um de 15 min. Antes, o piso era somado depois da
+        divisão e todos os estagnados empatavam por trial, não por tempo. A queda
+        por estagnação só começa depois dos trials aleatórios iniciais do TPE.
+        """
         if self.trial_count == 0:
             return float("inf")
-        decay = math.exp(-self.trials_since_improvement / PLATEAU_DECAY_TRIALS)
-        return decay * (self.recent_gain() / (self.avg_duration or 1e-9) + PRIORITY_EPSILON)
+        stalled = self.trials_since_improvement if self.trial_count >= TPE_STARTUP_TRIALS else 0
+        decay = math.exp(-stalled / PLATEAU_DECAY_TRIALS)
+        return decay * (self.recent_gain() + PRIORITY_EPSILON) / (self.avg_duration or 1e-9)
 
 
 def _run_one_trial(state: _ModelState) -> None:
