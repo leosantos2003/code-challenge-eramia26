@@ -1,0 +1,526 @@
+{
+  "dummy_classifier": {
+    "source": "padrão (sem ajuste)",
+    "gain": null,
+    "params": {}
+  },
+  "logistic_regression": {
+    "source": "ajustado (recheck)",
+    "gain": 0.003247345044277372,
+    "params": {
+      "C": 0.005603149437485879,
+      "class_weight": null,
+      "uf_feature": "expectativa_vida",
+      "categorical_encoding": "target",
+      "age_feature": "spline",
+      "target_smooth": 5.756138040228311
+    }
+  },
+  "logistic_elastic_net": {
+    "source": "ajustado (recheck)",
+    "gain": 0.0027937058886061683,
+    "params": {
+      "C": 0.5492736444508451,
+      "l1_ratio": 0.3308980248526492,
+      "class_weight": "balanced",
+      "uf_feature": "regiao",
+      "categorical_encoding": "one_hot",
+      "age_feature": "spline"
+    }
+  },
+  "logistic_random_intercept": {
+    "source": "ajustado (recheck)",
+    "gain": 0.003119175833712906,
+    "params": {
+      "C": 3.0815531042356983,
+      "state_scale": 0.15154409703630445,
+      "age_feature": "spline"
+    }
+  },
+  "risk_score": {
+    "source": "ajustado (recheck)",
+    "gain": 0.0033916152746809036,
+    "params": {
+      "k": 17,
+      "max_points": 5,
+      "parent_size": 7,
+      "select_top_m": 48,
+      "num_ray_search": 23
+    }
+  },
+  "symbolic_regression": {
+    "source": "ajustado (recheck)",
+    "gain": 0.0013077732697207578,
+    "params": {
+      "niterations": 58,
+      "maxsize": 18,
+      "parsimony": 0.00036324869566766035,
+      "model_selection": "accuracy",
+      "populations": 38,
+      "unary_operators": "exp,abs,square"
+    }
+  },
+  "lda": {
+    "source": "ajustado (recheck)",
+    "gain": 0.002031427612580017,
+    "params": {
+      "solver": "eigen",
+      "shrinkage": "auto",
+      "uf_feature": "none",
+      "categorical_encoding": "target",
+      "age_feature": "spline",
+      "target_smooth": 10.303652953659496
+    }
+  },
+  "qda": {
+    "source": "ajustado (recheck)",
+    "gain": 0.005215371172738181,
+    "params": {
+      "reg_param": 0.10823961763486206,
+      "uf_feature": "none",
+      "categorical_encoding": "one_hot",
+      "age_feature": "spline"
+    }
+  },
+  "bernoulli_nb": {
+    "source": "ajustado (recheck)",
+    "gain": 0.03394728286212645,
+    "params": {
+      "alpha": 0.7473159409250926,
+      "fit_prior": true,
+      "uf_feature": "none",
+      "categorical_encoding": "one_hot",
+      "age_feature": "faixas"
+    }
+  },
+  "aode": {
+    "source": "padrão (ganho recheck <= 0.001)",
+    "gain": 0.00019677809640539223,
+    "params": {}
+  },
+  "knn": {
+    "source": "ajustado (recheck)",
+    "gain": 0.03047510746446369,
+    "params": {
+      "n_neighbors": 193,
+      "weights": "distance",
+      "p": 1,
+      "uf_feature": "regiao",
+      "categorical_encoding": "target",
+      "age_feature": "spline",
+      "target_smooth": "auto",
+      "feature_weighting": "coef",
+      "weighting_C": 0.4620314020760038
+    }
+  },
+  "decision_tree": {
+    "source": "ajustado (recheck)",
+    "gain": 0.010719749996584427,
+    "params": {
+      "criterion": "entropy",
+      "max_depth": 16,
+      "min_samples_split": 60,
+      "min_samples_leaf": 177,
+      "max_features": 0.8339818652786162,
+      "ccp_alpha": 0.0007871849059102992,
+      "class_weight": null,
+      "splitter": "best",
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 1.8444230429279627e-06,
+      "uf_feature": "none",
+      "categorical_encoding": "target",
+      "target_smooth": 3.9217635408333202
+    }
+  },
+  "hs_decision_tree": {
+    "source": "ajustado (recheck)",
+    "gain": 0.007111908689644286,
+    "params": {
+      "reg_param": 0.9655390171907828,
+      "criterion": "entropy",
+      "max_depth": 4,
+      "min_samples_leaf": 35,
+      "max_features": 0.9359371860424854,
+      "shrinkage_scheme": "leaf_based",
+      "uf_feature": "none",
+      "categorical_encoding": "ordinal"
+    }
+  },
+  "random_forest": {
+    "source": "padrão (ganho recheck <= 0.001)",
+    "gain": -0.00016338404963733844,
+    "params": {}
+  },
+  "hs_random_forest": {
+    "source": "padrão (ganho recheck <= 0.001)",
+    "gain": 0.000881261425026092,
+    "params": {}
+  },
+  "extra_trees": {
+    "source": "ajustado (recheck)",
+    "gain": 0.006663211385209866,
+    "params": {
+      "n_estimators": 413,
+      "criterion": "entropy",
+      "max_depth": null,
+      "min_samples_split": 50,
+      "min_samples_leaf": 2,
+      "max_features": 0.8774148293863182,
+      "bootstrap": true,
+      "max_samples": 0.5829181279653138,
+      "class_weight": "balanced",
+      "max_leaf_nodes": null,
+      "min_impurity_decrease": 1.2613076050410494e-07,
+      "ccp_alpha": 6.621748831041246e-08,
+      "uf_feature": "expectativa_vida",
+      "categorical_encoding": "one_hot"
+    }
+  },
+  "gradient_boosting": {
+    "source": "padrão (ganho recheck <= 0.001)",
+    "gain": 0.00013706317642747656,
+    "params": {}
+  },
+  "rulefit_like": {
+    "source": "ajustado (recheck)",
+    "gain": 0.008658646623136979,
+    "params": {
+      "n_estimators": 340,
+      "learning_rate": 0.08330803890301997,
+      "max_depth": 2,
+      "min_samples_leaf": 6,
+      "subsample": 0.6554911608578311,
+      "C": 0.01998634077852888,
+      "include_linear": true,
+      "l1_ratio": 0.8984914683186939,
+      "uf_feature": "expectativa_vida",
+      "categorical_encoding": "target",
+      "target_smooth": 1.373109246824029
+    }
+  },
+  "figs": {
+    "source": "ajustado (recheck)",
+    "gain": 0.004489433960359945,
+    "params": {
+      "max_rules": 26,
+      "max_trees": 8,
+      "max_depth": 2,
+      "min_impurity_decrease": 0.00039797493741031153,
+      "uf_feature": "expectativa_vida",
+      "categorical_encoding": "ordinal"
+    }
+  },
+  "hist_gradient_boosting": {
+    "source": "ajustado (recheck)",
+    "gain": 0.006060432046235853,
+    "params": {
+      "learning_rate": 0.009684177707609282,
+      "max_iter": 502,
+      "max_leaf_nodes": 6,
+      "max_depth": 5,
+      "min_samples_leaf": 18,
+      "l2_regularization": 0.0009602531290505016,
+      "max_features": 0.8886318230428762,
+      "max_bins": 36,
+      "early_stopping": false,
+      "n_iter_no_change": 10,
+      "validation_fraction": 0.1,
+      "class_weight": null,
+      "interaction_cst": null,
+      "uf_feature": "regiao",
+      "categorical_encoding": "native"
+    }
+  },
+  "xgboost": {
+    "source": "ajustado (recheck)",
+    "gain": 0.0022213091789623496,
+    "params": {
+      "n_estimators": 1091,
+      "max_depth": 6,
+      "learning_rate": 0.01030447881685233,
+      "subsample": 0.5866471600354228,
+      "colsample_bytree": 0.4095059298697602,
+      "min_child_weight": 0.10022396791143341,
+      "reg_lambda": 0.024763573616576287,
+      "reg_alpha": 0.520915621636976,
+      "gamma": 0.04181976971736258,
+      "scale_pos_weight": 0.737067061984687,
+      "objective": "binary",
+      "grow_policy": "lossguide",
+      "max_leaves": 118,
+      "colsample_bylevel": 0.6614102438108367,
+      "colsample_bynode": 0.5260695310588721,
+      "max_delta_step": 1.8624515762705718,
+      "max_bin": 39,
+      "booster": "dart",
+      "rate_drop": 0.011042569788284724,
+      "skip_drop": 0.7219863110084438,
+      "uf_feature": "expectativa_vida",
+      "categorical_encoding": "ordinal"
+    }
+  },
+  "lightgbm": {
+    "source": "ajustado (recheck)",
+    "gain": 0.0017912369400884254,
+    "params": {
+      "n_estimators": 743,
+      "num_leaves": 57,
+      "max_depth": 8,
+      "learning_rate": 0.02051203293779096,
+      "min_child_samples": 12,
+      "min_child_weight": 0.002357279455676982,
+      "min_split_gain": 0.15056570556337193,
+      "subsample_freq": 0,
+      "subsample": 1.0,
+      "colsample_bytree": 0.9302926400143312,
+      "reg_alpha": 0.004987846910873203,
+      "reg_lambda": 2.4563933358965466e-05,
+      "boosting_type": "gbdt",
+      "extra_trees": true,
+      "path_smooth": 0.023134781612225618,
+      "max_bin": 43,
+      "feature_fraction_bynode": 0.9472855327949938,
+      "class_weight": null,
+      "uf_feature": "expectativa_vida",
+      "categorical_encoding": "one_hot"
+    }
+  },
+  "catboost": {
+    "source": "ajustado (recheck)",
+    "gain": 0.0038238724965468096,
+    "params": {
+      "bootstrap_type": "Bernoulli",
+      "bagging_temperature": null,
+      "subsample": 0.5281877483254636,
+      "grow_policy": "SymmetricTree",
+      "min_data_in_leaf": null,
+      "max_leaves": null,
+      "border_count": 128,
+      "one_hot_max_size": 32,
+      "rsm": 0.894753173474188,
+      "leaf_estimation_iterations": 3,
+      "auto_class_weights": null,
+      "iterations": 2566,
+      "depth": 7,
+      "learning_rate": 0.003684477877451356,
+      "l2_leaf_reg": 4.861863231847277,
+      "random_strength": 0.2968335334247,
+      "uf_feature": "expectativa_vida"
+    }
+  },
+  "bart": {
+    "source": "ajustado (recheck)",
+    "gain": 0.0018531162360748699,
+    "params": {
+      "num_trees": 198,
+      "alpha": 0.6527384272838114,
+      "beta": 1.800170052944527,
+      "min_samples_leaf": 6,
+      "max_depth": 4,
+      "num_mcmc": 284,
+      "num_gfr": 16,
+      "num_burnin": 0,
+      "uf_feature": "none",
+      "categorical_encoding": "one_hot"
+    }
+  },
+  "tabicl": {
+    "source": "padrão (ganho recheck <= 0.001)",
+    "gain": 0.0005078430883449503,
+    "params": {}
+  },
+  "tabpfn": {
+    "source": "padrão (ganho recheck <= 0.001)",
+    "gain": 0.0008356545301073659,
+    "params": {}
+  },
+  "tabpfn_finetuned": {
+    "source": "ajustado (recheck)",
+    "gain": 0.0014640437361880254,
+    "params": {
+      "epochs": 16,
+      "learning_rate": 4.037604728185289e-05,
+      "weight_decay": 0.00031676602114399607,
+      "early_stopping_patience": 9,
+      "n_estimators_final_inference": 13,
+      "uf_feature": "expectativa_vida"
+    }
+  },
+  "realmlp": {
+    "source": "ajustado (recheck)",
+    "gain": 0.006899814744717125,
+    "params": {
+      "hidden_sizes": [
+        256,
+        256,
+        256
+      ],
+      "lr": 0.0023387422126863165,
+      "wd": 0.02,
+      "p_drop": 0.3,
+      "act": "selu",
+      "num_emb_type": "pl",
+      "plr_sigma": 0.15661913884702128,
+      "ls_eps": 0.0,
+      "add_front_scale": true,
+      "uf_feature": "none"
+    }
+  },
+  "tabm": {
+    "source": "ajustado (recheck)",
+    "gain": 0.004946000415179341,
+    "params": {
+      "arch_type": "tabm-mini",
+      "d_embedding": 32,
+      "n_blocks": 2,
+      "d_block": 160,
+      "dropout": 0.3412373859673441,
+      "lr": 0.0014062246159293051,
+      "weight_decay": 0.0001,
+      "num_emb_type": "pwl",
+      "num_emb_n_bins": 31,
+      "uf_feature": "none"
+    }
+  },
+  "svm_rbf": {
+    "source": "ajustado (recheck)",
+    "gain": 0.005222873642921844,
+    "params": {
+      "C": 1.4445251022763053,
+      "gamma": 0.0014618962793704966,
+      "class_weight": null,
+      "calibration_method": "isotonic",
+      "uf_feature": "regiao",
+      "categorical_encoding": "target",
+      "age_feature": "faixas",
+      "target_smooth": 673.2248920775328
+    }
+  },
+  "linear_svm_calibrated": {
+    "source": "ajustado (recheck)",
+    "gain": 0.0028096285593929293,
+    "params": {
+      "C": 0.23516492021181643,
+      "class_weight": "balanced",
+      "calibration_method": "sigmoid",
+      "penalty": "l2",
+      "loss": "squared_hinge",
+      "uf_feature": "regiao",
+      "categorical_encoding": "target",
+      "age_feature": "spline",
+      "target_smooth": 14.13437006866497
+    }
+  },
+  "mlp": {
+    "source": "ajustado (recheck)",
+    "gain": 0.01189447872531757,
+    "params": {
+      "hidden_layer_sizes": [
+        190,
+        28,
+        8
+      ],
+      "activation": "relu",
+      "alpha": 0.6308540772276208,
+      "learning_rate_init": 0.008457460033731481,
+      "batch_size": 32,
+      "solver": "adam",
+      "validation_fraction": 0.18352018936875253,
+      "n_iter_no_change": 48,
+      "uf_feature": "none",
+      "categorical_encoding": "target",
+      "age_feature": "spline",
+      "target_smooth": "auto"
+    }
+  },
+  "ebm": {
+    "source": "ajustado (recheck)",
+    "gain": 0.005670331645779014,
+    "params": {
+      "interactions": 10,
+      "max_rounds": 2585,
+      "learning_rate": 0.0034806832437149016,
+      "outer_bags": 9,
+      "validation_size": 0.1156912762684532,
+      "max_bins": 34,
+      "max_interaction_bins": 60,
+      "inner_bags": 0,
+      "smoothing_rounds": 204,
+      "min_samples_leaf": 3,
+      "max_leaves": 2,
+      "reg_lambda": 0.0,
+      "greedy_ratio": 14.291918454001246,
+      "early_stopping_rounds": 91,
+      "uf_feature": "regiao",
+      "categorical_encoding": "ordinal"
+    }
+  },
+  "stacking_ensemble": {
+    "source": "ajustado (recheck)",
+    "gain": 0.0013824939082149879,
+    "params": {
+      "final_C": 0.00407559644007287,
+      "cv": 4,
+      "uf_feature": "regiao",
+      "categorical_encoding": "one_hot"
+    }
+  },
+  "kde_bayes": {
+    "source": "ajustado (recheck)",
+    "gain": 0.09904632408160097,
+    "params": {
+      "bandwidth": 2.272191980168006,
+      "kernel": "gaussian",
+      "uf_feature": "expectativa_vida",
+      "categorical_encoding": "target",
+      "age_feature": "none",
+      "target_smooth": "auto",
+      "feature_weighting": "coef",
+      "weighting_C": 0.016677615430197915
+    }
+  },
+  "gaussian_mixture_bayes": {
+    "source": "ajustado (recheck)",
+    "gain": 0.11012361372802293,
+    "params": {
+      "n_components": 1,
+      "covariance_type": "diag",
+      "reg_covar": 0.0004372696793972638,
+      "n_init": 2,
+      "uf_feature": "regiao",
+      "categorical_encoding": "target",
+      "age_feature": "spline",
+      "target_smooth": 0.9327835564738081,
+      "feature_weighting": "none"
+    }
+  },
+  "isolation_forest_anomaly": {
+    "source": "ajustado (recheck)",
+    "gain": 0.014933335954870786,
+    "params": {
+      "n_estimators": 118,
+      "max_samples": 0.38613231287800376,
+      "max_features": 0.10961613192269176,
+      "bootstrap": true,
+      "calibration_C": 1.2390233167182967,
+      "uf_feature": "none",
+      "categorical_encoding": "target",
+      "target_smooth": 7.124272323068913
+    }
+  },
+  "sgd_one_class_svm_anomaly": {
+    "source": "ajustado (recheck)",
+    "gain": 0.14508824970911993,
+    "params": {
+      "nu": 0.497682055401106,
+      "learning_rate": "constant",
+      "eta0": 0.06658816198142761,
+      "average": true,
+      "calibration_C": 0.36067815876716514,
+      "uf_feature": "expectativa_vida",
+      "categorical_encoding": "target",
+      "age_feature": "spline",
+      "target_smooth": "auto"
+    }
+  }
+}

@@ -128,16 +128,14 @@ def build_xgboost(
 
 
 def suggest_xgboost_params(trial: optuna.Trial) -> dict[str, Any]:
-    objective = trial.suggest_categorical("objective", list(XGBOOST_OBJECTIVES))
-    pairwise: dict[str, Any] = {}
-    if objective == "pairwise":
-        pairwise = {
-            "pairwise_min_child_weight": trial.suggest_float("pairwise_min_child_weight", 1e-5, 1e-1, log=True),
-            "pairwise_num_pairs": trial.suggest_int("pairwise_num_pairs", 1, 32, log=True),
-        }
+    # O objetivo de ranking ("pairwise") saiu da busca: nos 8 trials do ajuste, o
+    # melhor ficou em 0,732, contra 0,738 do binário. Continua disponível em
+    # build_xgboost(objective="pairwise").
     features = suggest_feature_params(trial, NATIVE_TREE_ENCODINGS)
     grow_policy = trial.suggest_categorical("grow_policy", ["depthwise", "lossguide"])
-    booster = trial.suggest_categorical("booster", ["gbtree", "dart"])
+    # DART fica fora da busca por ora (ver abaixo); volta trocando para
+    # trial.suggest_categorical("booster", ["gbtree", "dart"]).
+    booster = "gbtree"
     extra: dict[str, Any] = {
         "grow_policy": grow_policy,
         "max_leaves": trial.suggest_int("max_leaves", 4, 128, log=True) if grow_policy == "lossguide" else 0,
@@ -151,13 +149,18 @@ def suggest_xgboost_params(trial: optuna.Trial) -> dict[str, Any]:
         "max_bin": trial.suggest_int("max_bin", 32, 512, log=True),
         "booster": booster,
     }
+    # DART recalcula as previsões de todas as árvores a cada rodada, então o custo
+    # cresce com o quadrado do número de árvores (300 -> 600 árvores: 3,9x mais
+    # lento): com 1.000+ árvores, um trial levava 20-40 min, contra segundos no
+    # gbtree. Se voltar à busca, o teto de 400 mantém o custo comparável.
+    max_estimators = 400 if booster == "dart" else 2_000
     if booster == "dart":
         extra["rate_drop"] = trial.suggest_float("rate_drop", 0.01, 0.5, log=True)
         extra["skip_drop"] = trial.suggest_float("skip_drop", 0.0, 0.75)
     if features["categorical_encoding"] == "native":
         extra["max_cat_to_onehot"] = trial.suggest_int("max_cat_to_onehot", 1, 32, log=True)
     return {
-        "n_estimators": trial.suggest_int("n_estimators", 50, 2_000, log=True),
+        "n_estimators": trial.suggest_int("n_estimators", 50, max_estimators, log=True),
         "max_depth": trial.suggest_int("max_depth", 1, 8),
         "learning_rate": trial.suggest_float("learning_rate", 1e-3, 0.3, log=True),
         "subsample": trial.suggest_float("subsample", 0.5, 1.0),
@@ -167,8 +170,6 @@ def suggest_xgboost_params(trial: optuna.Trial) -> dict[str, Any]:
         "reg_alpha": trial.suggest_float("reg_alpha", 1e-6, 100.0, log=True),
         "gamma": trial.suggest_float("gamma", 1e-6, 10.0, log=True),
         "scale_pos_weight": trial.suggest_float("scale_pos_weight", 0.5, 2.0, log=True),
-        "objective": objective,
-        **pairwise,
         **extra,
         **features,
     }

@@ -16,7 +16,7 @@ from src.config import RANDOM_STATE
 from src.data import FeatureSpec
 from src.models._common import missing_dependency, torch_device
 from src.preprocessing import CategoryDtypePreprocessor
-from src.uf_features import UF_FEATURES, UFFeatureAdder, spec_with_uf_feature
+from src.uf_features import UFFeatureAdder, spec_with_uf_feature, suggest_uf_feature
 
 if TYPE_CHECKING:
     import optuna
@@ -82,5 +82,5 @@ def suggest_tabm_params(trial: optuna.Trial) -> dict[str, Any]:
         "weight_decay": trial.suggest_categorical("weight_decay", [0.0, 1e-4, 1e-3, 1e-2]),
         "num_emb_type": num_emb,
         "num_emb_n_bins": trial.suggest_int("num_emb_n_bins", 2, 64) if num_emb == "pwl" else None,
-        "uf_feature": trial.suggest_categorical("uf_feature", list(UF_FEATURES)),
+        "uf_feature": suggest_uf_feature(trial),
     }

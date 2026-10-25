@@ -86,8 +86,15 @@ uv run python scripts/tune.py --n-trials 0 --recheck-top 10     # reavaliar em f
 Os estudos ficam em `artifacts/tuning/optuna_studies.db` e são retomados na
 execução seguinte (`--fresh` recomeça os modelos indicados). Os melhores
 parâmetros, junto com a AUC da configuração atual para comparação, vão para
-`artifacts/tuning/best_params.json`; para adotá-los, copie `params` para os
-padrões de `build_<modelo>` e rode `scripts/run_all.py` de novo.
+`artifacts/tuning/best_params.json`. `scripts/run_all.py` usa esses parâmetros
+quando o ganho reavaliado passa de 0,001 de AUC (`--defaults` volta aos padrões).
+
+## Ensembles
+
+```bash
+uv run python scripts/ensemble.py                      # compara ~300 combinações
+uv run python scripts/ensemble.py --save rule:mean@8   # salva a escolhida
+```
 
 ## Gerar a submissão quando `data/teste.csv` for liberado
 
@@ -100,6 +107,8 @@ python scripts/predict.py \
   --artifacts-dir artifacts \
   --output artifacts/submissions/submission_gradient_boosting.csv
 ```
+
+Para o ensemble salvo, troque `--model <nome>` por `--ensemble`.
 
 O CSV resultante tem exatamente as colunas `id`, `prob` e `desfecho`. A decisão é
 sempre reconstruída como `prob >= limiar`, e o programa valida probabilidades,

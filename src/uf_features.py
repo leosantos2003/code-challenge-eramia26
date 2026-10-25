@@ -9,7 +9,9 @@ o modelo: só muda como ele agrupa UFs semelhantes (numa divisão de árvore, nu
 distância ou num coeficiente regularizado). Numa validação cruzada repetida, o
 ganho foi de cerca de 0,001–0,002 de AUC para Hist. Gradient Boosting e
 LightGBM; por isso a escolha é um hiperparâmetro de cada modelo (``uf_feature``),
-decidido no ajuste, com ``"none"`` como padrão.
+decidido no ajuste, com ``"none"`` como padrão. No Optuna, região e expectativa
+de vida são dois liga/desliga independentes (``uf_regiao`` e
+``uf_expectativa_vida``), então o ajuste também pode usar as duas juntas.
 
 Fontes:
 - Região: divisão regional do IBGE.
@@ -20,16 +22,22 @@ Fontes:
 from __future__ import annotations
 
 from dataclasses import replace
+from typing import TYPE_CHECKING
 
 import pandas as pd
 from sklearn.base import BaseEstimator, TransformerMixin
 
 from src.data import FeatureSpec
 
+if TYPE_CHECKING:
+    import optuna
+
 UF_COLUMN = "sociodemografico4"
 REGION_COLUMN = "regiao_uf"
 LIFE_EXPECTANCY_COLUMN = "expectativa_vida_uf"
-UF_FEATURES = ("none", "regiao", "expectativa_vida")
+UF_PARTS = ("regiao", "expectativa_vida")
+# Combinações aceitas por ``uf_feature``; partes juntas são separadas por "+".
+UF_FEATURES = ("none", "regiao", "expectativa_vida", "regiao+expectativa_vida")
 
 UF_REGION = {
     **dict.fromkeys([1, 3, 4, 14, 21, 22, 27], "Norte"),
@@ -47,18 +55,34 @@ UF_LIFE_EXPECTANCY_2022 = {
 }
 
 
-def _check(uf_feature: str) -> None:
+def uf_parts(uf_feature: str) -> tuple[str, ...]:
+    """Atributos ativos em ``uf_feature`` (``"none"`` não ativa nenhum)."""
     if uf_feature not in UF_FEATURES:
         raise ValueError(f"uf_feature deve ser um de {UF_FEATURES}, não {uf_feature!r}.")
+    return () if uf_feature == "none" else tuple(uf_feature.split("+"))
+
+
+def uf_feature_from_flags(regiao: bool, expectativa_vida: bool) -> str:
+    """Combina as duas escolhas independentes no valor de ``uf_feature``."""
+    parts = [name for name, active in zip(UF_PARTS, (regiao, expectativa_vida)) if active]
+    return "+".join(parts) if parts else "none"
+
+
+def suggest_uf_feature(trial: optuna.Trial) -> str:
+    """Cada atributo da UF é um liga/desliga próprio no Optuna, e podem vir juntos."""
+    return uf_feature_from_flags(
+        trial.suggest_categorical("uf_regiao", [False, True]),
+        trial.suggest_categorical("uf_expectativa_vida", [False, True]),
+    )
 
 
 def spec_with_uf_feature(spec: FeatureSpec, uf_feature: str) -> FeatureSpec:
-    """Inclui a coluna derivada na especificação usada pelo pré-processamento."""
-    _check(uf_feature)
-    if uf_feature == "regiao":
-        return replace(spec, categorical_columns=[*spec.categorical_columns, REGION_COLUMN])
-    if uf_feature == "expectativa_vida":
-        return replace(spec, numeric_columns=[*spec.numeric_columns, LIFE_EXPECTANCY_COLUMN])
+    """Inclui as colunas derivadas na especificação usada pelo pré-processamento."""
+    parts = uf_parts(uf_feature)
+    if "regiao" in parts:
+        spec = replace(spec, categorical_columns=[*spec.categorical_columns, REGION_COLUMN])
+    if "expectativa_vida" in parts:
+        spec = replace(spec, numeric_columns=[*spec.numeric_columns, LIFE_EXPECTANCY_COLUMN])
     return spec
 
 
@@ -74,14 +98,15 @@ class UFFeatureAdder(BaseEstimator, TransformerMixin):
         self.uf_column = uf_column
 
     def fit(self, features: pd.DataFrame, y: object = None) -> "UFFeatureAdder":
-        _check(self.uf_feature)
+        uf_parts(self.uf_feature)
         return self
 
     def transform(self, features: pd.DataFrame) -> pd.DataFrame:
         frame = pd.DataFrame(features).copy()
         codes = pd.to_numeric(frame[self.uf_column], errors="coerce")
-        if self.uf_feature == "regiao":
+        parts = uf_parts(self.uf_feature)
+        if "regiao" in parts:
             frame[REGION_COLUMN] = codes.map(UF_REGION)
-        elif self.uf_feature == "expectativa_vida":
+        if "expectativa_vida" in parts:
             frame[LIFE_EXPECTANCY_COLUMN] = codes.map(UF_LIFE_EXPECTANCY_2022)
         return frame

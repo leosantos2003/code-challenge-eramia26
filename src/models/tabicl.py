@@ -7,7 +7,7 @@ from typing import TYPE_CHECKING, Any
 from src.config import RANDOM_STATE
 from src.data import FeatureSpec
 from src.models._common import missing_dependency, native_categorical_pipeline
-from src.uf_features import UF_FEATURES
+from src.uf_features import suggest_uf_feature
 
 if TYPE_CHECKING:
     import optuna
@@ -56,5 +56,5 @@ def suggest_tabicl_params(trial: optuna.Trial) -> dict[str, Any]:
         "softmax_temperature": trial.suggest_float("softmax_temperature", 0.5, 1.2),
         "average_logits": trial.suggest_categorical("average_logits", [True, False]),
         "outlier_threshold": trial.suggest_float("outlier_threshold", 2.0, 10.0, log=True),
-        "uf_feature": trial.suggest_categorical("uf_feature", list(UF_FEATURES)),
+        "uf_feature": suggest_uf_feature(trial),
     }
