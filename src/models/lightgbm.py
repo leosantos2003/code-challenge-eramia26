@@ -103,8 +103,16 @@ def build_lightgbm(
     )
 
 
+def _zero_or_log(trial: optuna.Trial, name: str, low: float, high: float) -> float:
+    """0 exato ou valor em escala log entre ``low`` e ``high``: a escala log não inclui
+    o 0, então ele entra como opção à parte."""
+    if trial.suggest_categorical(f"use_{name}", [True, False]):
+        return trial.suggest_float(name, low, high, log=True)
+    return 0.0
+
+
 def suggest_lightgbm_params(trial: optuna.Trial) -> dict[str, Any]:
-    subsample_freq = trial.suggest_int("subsample_freq", 0, 10)
+    subsample_freq = trial.suggest_int("subsample_freq", 0, 30)
     bounded = trial.suggest_categorical("bound_depth", [True, False])
     features = suggest_feature_params(trial, NATIVE_TREE_ENCODINGS)
     boosting_type = trial.suggest_categorical("boosting_type", ["gbdt", "dart"])
@@ -122,25 +130,25 @@ def suggest_lightgbm_params(trial: optuna.Trial) -> dict[str, Any]:
     }
     if boosting_type == "dart":
         extra["drop_rate"] = trial.suggest_float("drop_rate", 0.01, 0.5, log=True)
-        extra["skip_drop"] = trial.suggest_float("skip_drop", 0.0, 0.75)
+        extra["skip_drop"] = trial.suggest_float("skip_drop", 0.0, 0.9)
     if features["categorical_encoding"] == "native":
         extra["cat_smooth"] = trial.suggest_float("cat_smooth", 1.0, 100.0, log=True)
-        extra["cat_l2"] = trial.suggest_float("cat_l2", 1.0, 100.0, log=True)
+        extra["cat_l2"] = trial.suggest_float("cat_l2", 0.01, 100.0, log=True)
         extra["max_cat_threshold"] = trial.suggest_int("max_cat_threshold", 4, 64, log=True)
-        extra["min_data_per_group"] = trial.suggest_int("min_data_per_group", 5, 200, log=True)
+        extra["min_data_per_group"] = trial.suggest_int("min_data_per_group", 1, 200, log=True)
     return {
-        "n_estimators": trial.suggest_int("n_estimators", 50, 3_000, log=True),
+        "n_estimators": trial.suggest_int("n_estimators", 50, 10_000, log=True),
         "num_leaves": trial.suggest_int("num_leaves", 2, 128, log=True),
         "max_depth": trial.suggest_int("max_depth", 2, 12) if bounded else -1,
         "learning_rate": trial.suggest_float("learning_rate", 1e-3, 0.3, log=True),
         "min_child_samples": trial.suggest_int("min_child_samples", 5, 300, log=True),
         "min_child_weight": trial.suggest_float("min_child_weight", 1e-3, 10.0, log=True),
-        "min_split_gain": trial.suggest_float("min_split_gain", 1e-8, 1.0, log=True),
+        "min_split_gain": _zero_or_log(trial, "min_split_gain", 1e-10, 1.0),
         "subsample_freq": subsample_freq,
         "subsample": trial.suggest_float("subsample", 0.5, 1.0) if subsample_freq > 0 else 1.0,
         "colsample_bytree": trial.suggest_float("colsample_bytree", 0.3, 1.0),
-        "reg_alpha": trial.suggest_float("reg_alpha", 1e-8, 10.0, log=True),
-        "reg_lambda": trial.suggest_float("reg_lambda", 1e-8, 100.0, log=True),
+        "reg_alpha": _zero_or_log(trial, "reg_alpha", 1e-8, 100.0),
+        "reg_lambda": _zero_or_log(trial, "reg_lambda", 1e-10, 100.0),
         **extra,
         **features,
     }

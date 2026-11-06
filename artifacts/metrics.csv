@@ -1,5 +1,5 @@
 auc_roc,auc_roc_rounded,threshold,lr_negative,f1,sensitivity,specificity,true_negative,false_positive,false_negative,true_positive,model,threshold_strategy
-0.73892069,0.73900000,0.17594984,0.07730075,0.72974607,0.99917219,0.01070901,29,2679,3,3621,xgboost,OOF: quantil com ~8 'cura' esperados em 1605 pacientes
+0.73744038,0.73700000,0.09964019,0.04039138,0.73046284,0.99944812,0.01366322,37,2671,2,3622,xgboost,OOF: quantil com ~10 'cura' esperados em 1605 pacientes
 0.73725319,0.73700000,0.13627069,0.00000000,0.73035067,1.00000000,0.01181684,32,2676,0,3624,tabpfn_finetuned,OOF: quantil com ~8 'cura' esperados em 1605 pacientes
 0.73712287,0.73700000,0.20362812,0.02410454,0.73014913,0.99972406,0.01144756,31,2677,1,3623,lightgbm,OOF: quantil com ~8 'cura' esperados em 1605 pacientes
 0.73709739,0.73700000,0.16637118,0.04981604,0.72994760,0.99944812,0.01107829,30,2678,2,3622,catboost,OOF: quantil com ~8 'cura' esperados em 1605 pacientes

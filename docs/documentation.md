@@ -43,7 +43,7 @@ a classe positiva (óbito, classe `1`); `desfecho` é sempre calculado como
 ├── scripts/
 │   ├── run_all.py              # Executa todos os modelos e atualiza os gráficos
 │   ├── tune.py                 # Ajuste de hiperparâmetros com Optuna
-│   ├── tune_lr.py              # Ajuste com dois objetivos (AUC e fundo do ranking)
+│   ├── tune_lr.py              # Ajuste para LR− (AUC+fundo ou ensaio direto)
 │   ├── rehearse_lr.py          # Ensaio de LR−: modelos, blends e regras de limiar
 │   ├── train.py                # Treina, valida e salva os modelos
 │   ├── predict.py              # Produz o CSV de submissão
@@ -117,7 +117,7 @@ ergonômica: sem argumentos, usa `data/final_treino_val.csv`, grava em
 
 ## Dados e validações de entrada
 
-A fonte provável dos dados (SIVEP-Gripe, COVID-19 em UTI) e o significado
+A fonte provável dos dados (SINAN, casos graves de dengue internados) e o significado
 inferido de cada variável estão em [fonte_dos_dados.md](fonte_dos_dados.md),
 com o grau de confiança e os limites de uso impostos pelo regulamento.
 
@@ -401,7 +401,7 @@ O resultado vai para `artifacts/ensembles/ensembles.csv`, com uma linha
 
 ```bash
 uv run python scripts/ensemble.py                            # avalia todos
-uv run python scripts/ensemble.py --save rule:mean@8         # ajusta e salva o escolhido
+uv run python scripts/ensemble.py --only lightgbm tabpfn_finetuned xgboost --save rule:logit_mean@all
 uv run python scripts/predict.py --ensemble --test data/teste.csv
 ```
 
@@ -409,6 +409,51 @@ uv run python scripts/predict.py --ensemble --test data/teste.csv
 `artifacts/models/ensemble.joblib` e o resumo `artifacts/ensemble.json`. O limiar
 vem das previsões de segundo nível (validadas), pela mesma regra dos modelos.
 Combinadores em postos calculam os postos dentro do próprio conjunto de teste.
+
+**Submissão escolhida:** média dos logits do LightGBM, do TabPFN ajustado e do
+XGBoost (trial 3657; `rule:logit_mean`), com limiar 0,1530 (~10 "cura"; 39 das 6.332
+linhas OOF ficam abaixo dele, 1 com óbito). Ver "Busca de blend" abaixo.
+
+**Terceiro membro.** Random Forest e EBM, reajustados (AUC reavaliada 0,7383 e
+0,7379, no nível do TabPFN ajustado), foram ensaiados como terceiro membro, com
+10 repetições OOF e 200 divisões por repetição. Critério fixado antes: a AUC do
+blend não cai e o novo blend vence o atual em confronto direto (menor LR−, depois
+maior F1) na maioria das repetições.
+
+| Candidato | AUC OOF | Confronto com o blend atual, ~6 / ~8 / ~10 "cura" |
+|---|---|---|
+| + EBM | 0,7399 | 52% / 50% / 43% (repetições vencidas: 6/10, 5/10, 2/10) |
+| + Random Forest | 0,7397 | 44% / 46% / 42% |
+| Só o LightGBM | 0,7390 | 53% / 46% / 41% |
+| LightGBM + TabPFN ajustado | 0,7394 | — |
+
+Nenhum passa do ruído. Acrescentar o XGBoost então atual (trial 216) também empata:
+48,5% (5 de 10 repetições), pela regra do regulamento.
+
+**Busca de blend** (`scripts/blend_search.py`). Dez candidatos por membro (os
+parâmetros atuais e os melhores trials reavaliados de cada estudo), 999 blends,
+cada um confrontado com LightGBM + TabPFN ajustado + XGBoost (trial 216) pela chave
+completa do ranking (AUC empata até 0,010 de diferença, depois menor LR−, depois maior
+F1), ~10 "cura", 10 repetições OOF e 200 testes de 1.605 linhas por repetição. Escolha nos testes tirados da metade A dos pacientes, conferência na
+metade B; critério fixado antes: vencer em pelo menos 7 das 10 repetições na
+metade B. Nove dos dez melhores em A passaram, todos trocando o XGBoost pelo trial
+3657 ou 1341, e nenhum trocando o TabPFN ajustado. Adotou-se a troca mínima, só o
+XGBoost (trial 3657; o LightGBM t328 do primeiro colocado não acrescentava nada).
+Essa busca usou faixas fixas de AUC (0,740–0,749), um erro já corrigido em
+`src/blend_eval.py`, que mudava o resultado em ~9% dos sorteios; a tabela abaixo já
+usa a regra correta:
+
+| Confronto (vitória %, repetições) | ~6 | ~8 | ~10 | ~12 "cura" |
+|---|---|---|---|---|
+| contra XGBoost t216, metade B | 54% (6/4) | 54% (6/4) | 65% (8/2) | 74% (10/0) |
+| contra LightGBM + TabPFN, todas as linhas | 58% (8/2) | 60% (7/3) | 61% (8/2) | 64% (7/3) |
+
+A AUC OOF não muda (0,7399 contra 0,7401 e 0,7394); o ganho está no fundo do
+ranking. O XGBoost escolhido tem AUC isolada menor (reavaliada 0,7378 contra 0,7387
+do trial 216): o que conta é como ele se combina com os outros dois. Em quatro sementes
+não usadas na escolha, ele segue vencendo o trial 216 (59–65%, 7 a 9 de 10 repetições),
+com LR− = 0 em 51–57% dos ensaios, contra 41–45%; espere ~54%, não os 58% da semente
+escolhida.
 
 ## Fluxo de treinamento e validação
 
@@ -460,8 +505,8 @@ O projeto reproduz as três métricas definidas no regulamento:
 
 Cada modelo tem seu limiar selecionado exclusivamente nas probabilidades OOF
 (`THRESHOLD_RULE = "cura"` em `src/config.py`): o limiar é o corte que deixa
-abaixo dele a fração `THRESHOLD_TARGET_CURA / TEST_SIZE` = 8 / 1.605 das linhas
-OOF, ou seja, ~8 pacientes "cura" esperados no teste. Entre os cortes possíveis
+abaixo dele a fração `THRESHOLD_TARGET_CURA / TEST_SIZE` = 10 / 1.605 das linhas
+OOF, ou seja, ~10 pacientes "cura" esperados no teste. Entre os cortes possíveis
 (valores distintos de probabilidade), vale o de contagem mais próxima do alvo,
 com pelo menos uma linha abaixo, para modelos com muitos empates. O limiar fica
 fixo antes de o teste existir, como pede o regulamento (§3: o conjunto de
@@ -485,8 +530,28 @@ medida em 1.605, 600 ensaios por combinação), a fração de ensaios com LR− 
 | CatBoost | 2% | 10% | 22% | 36% |
 
 Com ~8 "cura", a LR− ficou infinita em 0–0,3% dos ensaios; com ~6, em 0,3–0,8%.
-A ideia de mirar poucos "cura" com um corte fixo vem do relatório de outra
-equipe, que chegou a LR− = 0 em 60% dos seus ensaios com ~8.
+A ideia de mirar poucos "cura" com um corte fixo vem do relatório de outro
+integrante da equipe, que chegou a LR− = 0 em 60% dos seus ensaios com ~8.
+
+**Por que ~10, e não ~6.** A fração de LR− = 0 não é o critério: quando duas
+equipes têm LR− = 0, vence o maior F1, isto é, quem tem mais "cura" corretos. Com
+10 repetições OOF e 200 divisões cada, o blend LightGBM + TabPFN ajustado, a escolha
+de então, foi confrontado com rivais (XGBoost, TabPFN ajustado e LightGBM + XGBoost, com ~6, 8, 12 e 20 "cura"):
+
+| Alvo | Vitória média | Pior repetição | LR− = 0 | LR− infinita |
+|---|---|---|---|---|
+| ~6 | 57% | 43% | 69% | 0,35% |
+| ~8 | 60% | 50% | 53% | 0,05% |
+| ~10 | 63% | 42% | 46% | 0,05% |
+| ~12 | 62% | 35% | 37% | 0,05% |
+
+Contra um blend LightGBM + XGBoost com ~8 "cura" (a receita desse relatório, aqui com
+os nossos modelos), esse blend perde com ~6 (43%, 2 de 10 repetições), empata com ~8
+(51%) e vence com ~10 (59%, 8 de 10). O blend atual, com o XGBoost trial 3657 e ~10
+"cura", vence a mesma receita em 67% (9 de 10). Além disso, o teste provavelmente é de
+um ano posterior, com pacientes de risco maior; o mesmo relatório mediu que um limiar
+fixo treinado em anos anteriores deixa bem menos "cura" no ano seguinte (~8 viraram ~2, com LR− infinita
+em 17% dos ensaios). Mirar ~10 deixa margem para essa queda.
 
 **Regra anterior** (`THRESHOLD_RULE = "lr"`, ainda disponível): menor LR− OOF
 entre os limiares com especificidade de pelo menos 2%
@@ -648,6 +713,51 @@ uv run python scripts/tune_lr.py --names lightgbm --hours 6
 uv run python scripts/tune_lr.py --names catboost --hours 6
 ```
 
+No ensaio, a fronteira do LightGBM (4.296 trials) não superou o LightGBM de
+`best_params.json` em LR−: o fundo com `max_fpr=0.02` cobre as ~355 linhas OOF de
+menor risco (72 óbitos), mas o limiar de ~8 "cura" só usa as ~32 primeiras.
+
+#### Objetivo `lr`: o ensaio como objetivo
+
+Com `--objective lr`, cada trial gera o OOF de cada repetição (padrão 5 × 4) e
+roda nele o ensaio de LR− (200 divisões fixas por repetição; limiar fixo-k no
+restante, LR− em 1.605 linhas). O valor do trial é P(LR− = 0) − P(LR− infinita).
+A AUC entra como restrição do TPE: no máximo `--auc-margin` (0,003) abaixo da AUC
+do modelo de `best_params.json` nos mesmos folds, avaliado no início do estudo
+como referência.
+
+As ~32 linhas do fundo são quase os mesmos pacientes em todas as repetições e
+semente de folds, então reavaliar em folds novos não detecta um ajuste a esses
+pacientes. `--holdout` (0,25) deixa essa fração das linhas fora do objetivo: o
+limiar é escolhido nas demais e a LR− nelas é só relatada no fim (uma medida por
+repetição, ruidosa, mas independente). Estudo `" (lr-direto)"`; os 10 melhores
+trials viáveis vão para `artifacts/tuning/lr_direto_<modelo>.json` e entram no
+ensaio com `--lr-direto`.
+
+```bash
+uv run python scripts/tune_lr.py --objective lr --names lightgbm --hours 6
+uv run python scripts/rehearse_lr.py --models lightgbm tabpfn_finetuned --lr-direto lightgbm --cura 6 8 --no-exact
+```
+
+**Resultado: o ajuste direto da LR− se ajusta ao ruído.** Com ~6 "cura", após
+~3 horas (LightGBM: 251 trials, 178 acima do piso de AUC; TabPFN ajustado: 30), o
+melhor LightGBM chegou a 89% de LR− = 0 no objetivo, contra 67% da referência,
+perdendo só 0,0007 de AUC. No holdout, porém, a pontuação no objetivo não previu
+nada (correlação de postos com a LR− do holdout de −0,11 no LightGBM e 0,01 no
+TabPFN ajustado):
+
+| LightGBM (trials viáveis) | Objetivo | Holdout: P(LR− = 0) | Holdout: LR− média |
+|---|---|---|---|
+| Referência (`best_params.json`) | 0,656 | 0,75 | 0,027 |
+| Quartil superior no objetivo | 0,803 | 0,36 | 0,081 |
+| Quartil inferior no objetivo | 0,570 | 0,45 | 0,095 |
+
+O TPE aprende as ~25 linhas de menor risco da parte usada no objetivo, e isso não
+se transfere a pacientes novos. Os estudos foram interrompidos e os parâmetros de
+`best_params.json` mantidos. O ensaio com `--lr-direto` não serve para julgar
+esses trials, porque mede a LR− em todas as linhas, inclusive nas que os
+escolheram.
+
 ### Ensaio de LR−
 
 `scripts/rehearse_lr.py` compara candidatos (parâmetros de `best_params.json`,
@@ -666,6 +776,76 @@ vai para `artifacts/rehearsal/lr_rehearsal.csv`.
 ```bash
 uv run python scripts/rehearse_lr.py --models lightgbm catboost xgboost tabpfn_finetuned --blend catboost,xgboost,tabpfn_finetuned --pareto lightgbm catboost
 ```
+
+## Análise de erros e limites do modelo
+
+Análises exploratórias para entender onde os modelos erram e se ainda há sinal a
+extrair. Nenhuma delas alimenta o treinamento ou a submissão.
+
+### Onde o LightGBM erra (OOF)
+
+Comparando grupos das probabilidades OOF do LightGBM:
+
+- **Óbitos perdidos** (óbitos entre os 20% de menor risco) são jovens (idade
+  média de 21 anos) e sem comorbidades;
+- **Falsos alarmes** (sobreviventes entre os 20% de maior risco) são idosos
+  (idade média de 81 anos) e com comorbidades.
+
+A idade domina o ranking: dentro de cada faixa etária a AUC cai para 0,58–0,64.
+Os 26 atributos dizem pouco além de "quem é idoso e doente".
+
+### Descrição dos erros com o SINAN (apenas leitura)
+
+Segundo resposta da organização por e-mail, é permitido consultar os microdados
+públicos do SINAN (dengue, 2023–2025) para entender os dados, desde que nada seja
+copiado nem entregue ao modelo. Cada linha de **treino** foi ligada ao registro do
+SINAN cujas 26 colunas e desfecho coincidem com um único registro: 3.695 das
+6.332 linhas (58%). Nenhuma linha de teste foi usada, e nenhum dado, agregado ou
+atributo derivado do SINAN entra no treinamento ou na submissão.
+
+- Quase todos os pacientes ligados têm classificação final **dengue grave**
+  (100% dos óbitos e dos falsos alarmes, 91% dos sobreviventes bem
+  classificados).
+- Os óbitos perdidos tinham sinais de **choque** com frequência muito maior que
+  os sobreviventes corretamente classificados: pulso fraco 43% contra 7%,
+  extremidades frias 61% contra 16%, hipotensão 45% contra 12%.
+- Os óbitos perdidos morreram mais rápido: mediana de 6 dias dos sintomas ao
+  óbito, contra 9 nos óbitos detectados.
+- Entre os 40 pacientes ligados de menor risco (a zona dos "cura"), 4 morreram.
+
+**O choque é previsível pelas 26 colunas?** Não. LightGBM com validação cruzada
+de 5 folds nos 3.695 pacientes ligados (choque = pulso fraco, extremidades frias,
+hipotensão ou enchimento capilar lento; 60% deles):
+
+| Tarefa | AUC |
+|---|---|
+| Choque a partir das 26 colunas | 0,571 (0,613 abaixo de 40 anos) |
+| Óbito a partir das 26 colunas | 0,767 |
+| Óbito se o choque fosse conhecido | 0,853 |
+
+O subconjunto ligado é enviesado (72% de óbitos), por isso as AUCs só se
+comparam entre si. O óbito foi de 88% com choque e 49% sem. Conhecer o choque
+somaria ~0,09 de AUC, mas a informação não está nas colunas do teste, e um
+modelo de choque treinado nas mesmas colunas não acrescenta nada que o modelo de
+óbito já não extraia. Os erros restantes vêm de informação ausente, não de falta
+de ajuste.
+
+### Modelos de linguagem sobre o paciente em texto
+
+Cada linha foi convertida em um texto em inglês (idade, sexo, raça, UF, sintomas
+presentes e ausentes, comorbidades), usando apenas os nomes das variáveis do
+formulário de dengue. Divisão estratificada 80/20 (semente 2026):
+
+| Modelo | Uso | AUC |
+|---|---|---|
+| Kev-4B (Qwen3.5, cabeça de ponteiro) | zero-shot, todas as linhas | 0,7155 |
+| MedGemma 1.5 4B | zero-shot, P(Yes)/(Yes+No) | 0,6823 |
+| Kev-0.8B | ajuste fino (LoRA) | aprendeu quase só a idade |
+| Kev-4B | ajuste fino (LoRA), 20% de teste | 0,7069 |
+| LightGBM | mesmos 20% de teste | 0,7266 |
+
+Combinar o escore do LLM com o LightGBM (média ou como atributo) ganhou ~0,001,
+dentro do ruído. Os LLMs não foram adotados.
 
 ## Fluxo de predição e submissão
 

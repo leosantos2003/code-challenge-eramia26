@@ -64,7 +64,7 @@ python scripts/run_all.py --folds 5 --output-dir artifacts
 ```
 
 O limiar de cada modelo é escolhido somente pelas probabilidades OOF: o corte
-que deixa ~8 dos 1.605 pacientes do teste abaixo dele, como "cura"
+que deixa ~10 dos 1.605 pacientes do teste abaixo dele, como "cura"
 (`THRESHOLD_TARGET_CURA` em `src/config.py`). Poucos "cura", todos de risco
 mínimo, maximizam a chance de LR− = 0 (ver documentation.md). Assim, não há acesso ao
 conjunto de teste nem uso das suas classes. AUC-ROC é reportada com valor completo
@@ -90,25 +90,47 @@ parâmetros, junto com a AUC da configuração atual para comparação, vão par
 quando o ganho reavaliado passa de 0,001 de AUC (`--defaults` volta aos padrões).
 
 Para o desempate por LR−, `scripts/tune_lr.py` ajusta com dois objetivos (AUC e
-qualidade do fundo do ranking) e `scripts/rehearse_lr.py` ensaia modelos, blends e
+qualidade do fundo do ranking) ou, com `--objective lr`, maximiza a própria fração
+de ensaios com LR− = 0 sob um piso de AUC; `scripts/rehearse_lr.py` ensaia modelos, blends e
 regras de limiar como no dia do evento (limiar escolhido em 4.727 linhas, LR−
 medida em 1.605); ver documentation.md.
 
 ```bash
 uv run python scripts/tune_lr.py --names lightgbm --hours 6
-uv run python scripts/rehearse_lr.py --models lightgbm catboost --pareto lightgbm
+uv run python scripts/tune_lr.py --objective lr --names lightgbm --hours 6
+uv run python scripts/rehearse_lr.py --models lightgbm catboost --pareto lightgbm --lr-direto lightgbm
 ```
 
 ## Ensembles
 
 ```bash
 uv run python scripts/ensemble.py                      # compara ~300 combinações
-uv run python scripts/ensemble.py --save rule:mean@8   # salva a escolhida
+uv run python scripts/ensemble.py --only lightgbm tabpfn_finetuned xgboost --save rule:logit_mean@all   # a submissão
+```
+
+Para escolher os membros pelo critério do ranking, `scripts/blend_search.py` combina os
+melhores trials de cada membro e confronta cada blend com o atual (faixa de AUC, LR−,
+F1), escolhendo numa metade dos pacientes e conferindo na outra.
+`scripts/tune_joint.py` ajusta todos os membros num só estudo, pela AUC do blend:
+
+```bash
+uv run python scripts/blend_search.py --top 10 --k 10
+uv run python scripts/tune_joint.py --hours 8 --recheck-top 10
+uv run python scripts/blend_search.py --joint artifacts/tuning/conjunto_lightgbm_tabpfn_finetuned_xgboost.json
+uv run python scripts/blend_search.py --top-per lightgbm=60 xgboost=60 tabpfn_finetuned=1 --pareto lightgbm
 ```
 
 ## Gerar a submissão quando `data/teste.csv` for liberado
 
-Após comparar `artifacts/metrics.csv`, escolha o modelo e execute, por exemplo:
+A submissão escolhida é o ensemble LightGBM + TabPFN ajustado + XGBoost (média dos logits,
+~10 "cura"; ver documentation.md):
+
+```bash
+uv run python scripts/predict.py --ensemble --test data/teste.csv \
+  --artifacts-dir artifacts --output artifacts/submissions/submissao.csv
+```
+
+Para um modelo isolado, execute, por exemplo:
 
 ```bash
 python scripts/predict.py \

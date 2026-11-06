@@ -67,7 +67,7 @@ def suggest_random_forest_params(trial: optuna.Trial) -> dict[str, Any]:
     bootstrap = trial.suggest_categorical("bootstrap", [True, False])
     bounded = trial.suggest_categorical("bound_depth", [True, False])
     return {
-        "n_estimators": trial.suggest_int("n_estimators", 100, 1_500, log=True),
+        "n_estimators": trial.suggest_int("n_estimators", 100, 3_000, log=True),
         "criterion": trial.suggest_categorical("criterion", ["gini", "entropy", "log_loss"]),
         "max_depth": trial.suggest_int("max_depth", 3, 30) if bounded else None,
         "min_samples_split": trial.suggest_int("min_samples_split", 2, 50, log=True),
@@ -83,7 +83,7 @@ def suggest_random_forest_params(trial: optuna.Trial) -> dict[str, Any]:
             if trial.suggest_categorical("bound_leaves", [True, False])
             else None
         ),
-        "min_impurity_decrease": trial.suggest_float("min_impurity_decrease", 1e-8, 1e-3, log=True),
+        "min_impurity_decrease": trial.suggest_float("min_impurity_decrease", 1e-8, 1e-2, log=True),
         "ccp_alpha": trial.suggest_float("ccp_alpha", 1e-8, 1e-3, log=True),
         **suggest_feature_params(trial, TREE_ENCODINGS),
     }

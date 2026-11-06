@@ -74,20 +74,20 @@ def suggest_ebm_params(trial: optuna.Trial) -> dict[str, Any]:
         "interactions": trial.suggest_int("interactions", 0, 30),
         "max_rounds": trial.suggest_int("max_rounds", 200, 5_000, log=True),
         "learning_rate": trial.suggest_float("learning_rate", 1e-3, 0.1, log=True),
-        "outer_bags": trial.suggest_int("outer_bags", 4, 16),
-        "validation_size": trial.suggest_float("validation_size", 0.1, 0.3),
+        "outer_bags": trial.suggest_int("outer_bags", 4, 32),
+        "validation_size": trial.suggest_float("validation_size", 0.1, 0.5),
         "max_bins": trial.suggest_int("max_bins", 32, 1_024, log=True),
-        "max_interaction_bins": trial.suggest_int("max_interaction_bins", 8, 64, log=True),
+        "max_interaction_bins": trial.suggest_int("max_interaction_bins", 8, 256, log=True),
         "inner_bags": trial.suggest_categorical("inner_bags", [0, 4]),
         "smoothing_rounds": trial.suggest_int("smoothing_rounds", 0, 500),
         "min_samples_leaf": trial.suggest_int("min_samples_leaf", 2, 50, log=True),
-        "max_leaves": trial.suggest_int("max_leaves", 2, 4),
+        "max_leaves": trial.suggest_int("max_leaves", 2, 8),
         "reg_lambda": (
             trial.suggest_float("reg_lambda", 1e-3, 10.0, log=True)
             if trial.suggest_categorical("use_reg_lambda", [True, False])
             else 0.0
         ),
-        "greedy_ratio": trial.suggest_float("greedy_ratio", 0.0, 20.0),
+        "greedy_ratio": trial.suggest_float("greedy_ratio", 0.0, 150.0),
         "early_stopping_rounds": trial.suggest_int("early_stopping_rounds", 20, 200, log=True),
         **suggest_feature_params(trial, TREE_ENCODINGS),
     }

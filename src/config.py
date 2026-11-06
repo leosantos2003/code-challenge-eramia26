@@ -104,9 +104,14 @@ THRESHOLD_MIN_SPECIFICITY = 0.02
 # medida em 1.605), a regra "lr" chegava a LR− = 0 em 5–22% dos ensaios, porque
 # chamava ~18–23 pacientes de "cura"; mirando ~8, a fração foi de 43–62% nos
 # melhores modelos, com LR− infinita em 0–0,3% dos ensaios (nenhum sobrevivente
-# abaixo do limiar). Mirar ~6 sobe para 59–75%, com 0,3–0,8% de infinitas.
+# abaixo do limiar). Mirar ~6 sobe a fração, mas o desempate não é só LR− = 0:
+# quando os dois têm LR− = 0, vence o maior F1, isto é, mais "cura" corretos. Em
+# confrontos diretos (10 repetições x 200 divisões), o blend LightGBM + TabPFN
+# ajustado com ~10 "cura" venceu um blend LightGBM + XGBoost com ~8 em 8 de 10
+# repetições, e com ~6 perdeu em 8 de 10. Mirar 10 também deixa margem para a
+# mudança de ano, que reduz os "cura" de um limiar fixo no teste.
 THRESHOLD_RULE = "cura"
-THRESHOLD_TARGET_CURA = 8
+THRESHOLD_TARGET_CURA = 10
 TEST_SIZE = 1605
 
 METRIC_CHARTS = (

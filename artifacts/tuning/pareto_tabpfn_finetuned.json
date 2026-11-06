@@ -1,0 +1,248 @@
+{
+  "study": "tabpfn_finetuned (auc+fundo)",
+  "cv": {
+    "folds": 5,
+    "repeats": 2,
+    "cv_seed": 42,
+    "random_state": 2026
+  },
+  "bottom_max_fpr": 0.02,
+  "completed_trials": 204,
+  "baseline": [
+    0.7364952623130702,
+    0.5247498878531127
+  ],
+  "updated": "2026-10-25",
+  "front": [
+    {
+      "trial_number": 138,
+      "cv_auc": 0.7383228093898723,
+      "cv_bottom_pauc": 0.5269449607720124,
+      "params": {
+        "epochs": 15,
+        "learning_rate": 0.00012102697793481653,
+        "weight_decay": 0.09604897330283658,
+        "early_stopping_patience": 6,
+        "n_estimators_final_inference": 13,
+        "uf_feature": "expectativa_vida+comorbidades"
+      },
+      "trial_params": {
+        "epochs": 15,
+        "learning_rate": 0.00012102697793481653,
+        "weight_decay": 0.09604897330283658,
+        "early_stopping_patience": 6,
+        "n_estimators_final_inference": 13,
+        "uf_regiao": false,
+        "uf_expectativa_vida": true,
+        "comorbidades": true
+      }
+    },
+    {
+      "trial_number": 188,
+      "cv_auc": 0.7382976884059501,
+      "cv_bottom_pauc": 0.5270990617363497,
+      "params": {
+        "epochs": 16,
+        "learning_rate": 0.0001099802338227888,
+        "weight_decay": 0.09378789642730602,
+        "early_stopping_patience": 6,
+        "n_estimators_final_inference": 13,
+        "uf_feature": "expectativa_vida+comorbidades"
+      },
+      "trial_params": {
+        "epochs": 16,
+        "learning_rate": 0.0001099802338227888,
+        "weight_decay": 0.09378789642730602,
+        "early_stopping_patience": 6,
+        "n_estimators_final_inference": 13,
+        "uf_regiao": false,
+        "uf_expectativa_vida": true,
+        "comorbidades": true
+      }
+    },
+    {
+      "trial_number": 148,
+      "cv_auc": 0.7382358750371488,
+      "cv_bottom_pauc": 0.5271763065523537,
+      "params": {
+        "epochs": 13,
+        "learning_rate": 0.0001176448398117189,
+        "weight_decay": 0.05463342851800882,
+        "early_stopping_patience": 8,
+        "n_estimators_final_inference": 15,
+        "uf_feature": "expectativa_vida+comorbidades"
+      },
+      "trial_params": {
+        "epochs": 13,
+        "learning_rate": 0.0001176448398117189,
+        "weight_decay": 0.05463342851800882,
+        "early_stopping_patience": 8,
+        "n_estimators_final_inference": 15,
+        "uf_regiao": false,
+        "uf_expectativa_vida": true,
+        "comorbidades": true
+      }
+    },
+    {
+      "trial_number": 106,
+      "cv_auc": 0.7382143611113399,
+      "cv_bottom_pauc": 0.5271925960739953,
+      "params": {
+        "epochs": 11,
+        "learning_rate": 0.0001403689167667311,
+        "weight_decay": 0.06533161830940629,
+        "early_stopping_patience": 7,
+        "n_estimators_final_inference": 13,
+        "uf_feature": "expectativa_vida+comorbidades"
+      },
+      "trial_params": {
+        "epochs": 11,
+        "learning_rate": 0.0001403689167667311,
+        "weight_decay": 0.06533161830940629,
+        "early_stopping_patience": 7,
+        "n_estimators_final_inference": 13,
+        "uf_regiao": false,
+        "uf_expectativa_vida": true,
+        "comorbidades": true
+      }
+    },
+    {
+      "trial_number": 194,
+      "cv_auc": 0.738136202343697,
+      "cv_bottom_pauc": 0.5273340560280084,
+      "params": {
+        "epochs": 16,
+        "learning_rate": 9.401998619810893e-05,
+        "weight_decay": 0.05599782979072926,
+        "early_stopping_patience": 10,
+        "n_estimators_final_inference": 14,
+        "uf_feature": "expectativa_vida+comorbidades"
+      },
+      "trial_params": {
+        "epochs": 16,
+        "learning_rate": 9.401998619810893e-05,
+        "weight_decay": 0.05599782979072926,
+        "early_stopping_patience": 10,
+        "n_estimators_final_inference": 14,
+        "uf_regiao": false,
+        "uf_expectativa_vida": true,
+        "comorbidades": true
+      }
+    },
+    {
+      "trial_number": 124,
+      "cv_auc": 0.7379795983334472,
+      "cv_bottom_pauc": 0.5278518902431063,
+      "params": {
+        "epochs": 14,
+        "learning_rate": 9.741821267749055e-05,
+        "weight_decay": 0.09658647563284008,
+        "early_stopping_patience": 6,
+        "n_estimators_final_inference": 16,
+        "uf_feature": "expectativa_vida+comorbidades"
+      },
+      "trial_params": {
+        "epochs": 14,
+        "learning_rate": 9.741821267749055e-05,
+        "weight_decay": 0.09658647563284008,
+        "early_stopping_patience": 6,
+        "n_estimators_final_inference": 16,
+        "uf_regiao": false,
+        "uf_expectativa_vida": true,
+        "comorbidades": true
+      }
+    },
+    {
+      "trial_number": 105,
+      "cv_auc": 0.7379574367836549,
+      "cv_bottom_pauc": 0.527997376498204,
+      "params": {
+        "epochs": 14,
+        "learning_rate": 9.858558578512922e-05,
+        "weight_decay": 0.08329751213462638,
+        "early_stopping_patience": 7,
+        "n_estimators_final_inference": 13,
+        "uf_feature": "expectativa_vida+comorbidades"
+      },
+      "trial_params": {
+        "epochs": 14,
+        "learning_rate": 9.858558578512922e-05,
+        "weight_decay": 0.08329751213462638,
+        "early_stopping_patience": 7,
+        "n_estimators_final_inference": 13,
+        "uf_regiao": false,
+        "uf_expectativa_vida": true,
+        "comorbidades": true
+      }
+    },
+    {
+      "trial_number": 159,
+      "cv_auc": 0.7378917469522196,
+      "cv_bottom_pauc": 0.5282289050863964,
+      "params": {
+        "epochs": 18,
+        "learning_rate": 0.00010626052710404658,
+        "weight_decay": 0.05918261636439948,
+        "early_stopping_patience": 8,
+        "n_estimators_final_inference": 13,
+        "uf_feature": "expectativa_vida+comorbidades"
+      },
+      "trial_params": {
+        "epochs": 18,
+        "learning_rate": 0.00010626052710404658,
+        "weight_decay": 0.05918261636439948,
+        "early_stopping_patience": 8,
+        "n_estimators_final_inference": 13,
+        "uf_regiao": false,
+        "uf_expectativa_vida": true,
+        "comorbidades": true
+      }
+    },
+    {
+      "trial_number": 83,
+      "cv_auc": 0.7375397415756852,
+      "cv_bottom_pauc": 0.5283275358778903,
+      "params": {
+        "epochs": 13,
+        "learning_rate": 8.879569970235616e-05,
+        "weight_decay": 0.09714886069818349,
+        "early_stopping_patience": 7,
+        "n_estimators_final_inference": 14,
+        "uf_feature": "expectativa_vida+comorbidades"
+      },
+      "trial_params": {
+        "epochs": 13,
+        "learning_rate": 8.879569970235616e-05,
+        "weight_decay": 0.09714886069818349,
+        "early_stopping_patience": 7,
+        "n_estimators_final_inference": 14,
+        "uf_regiao": false,
+        "uf_expectativa_vida": true,
+        "comorbidades": true
+      }
+    },
+    {
+      "trial_number": 29,
+      "cv_auc": 0.7371925557233081,
+      "cv_bottom_pauc": 0.5283928732775965,
+      "params": {
+        "epochs": 5,
+        "learning_rate": 1.5150635677513244e-05,
+        "weight_decay": 0.006476498382578261,
+        "early_stopping_patience": 11,
+        "n_estimators_final_inference": 8,
+        "uf_feature": "expectativa_vida"
+      },
+      "trial_params": {
+        "epochs": 5,
+        "learning_rate": 1.5150635677513244e-05,
+        "weight_decay": 0.006476498382578261,
+        "early_stopping_patience": 11,
+        "n_estimators_final_inference": 8,
+        "uf_regiao": false,
+        "uf_expectativa_vida": true,
+        "comorbidades": false
+      }
+    }
+  ]
+}

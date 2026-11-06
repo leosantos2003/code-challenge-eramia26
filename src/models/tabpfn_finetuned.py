@@ -86,12 +86,12 @@ def build_tabpfn_finetuned(
 
 def suggest_tabpfn_finetuned_params(trial: optuna.Trial) -> dict[str, Any]:
     return {
-        "epochs": trial.suggest_int("epochs", 5, 50, log=True),
+        "epochs": trial.suggest_int("epochs", 2, 100, log=True),
         # Cada época é um único passo de gradiente nestes dados: com 1e-5 (padrão do
         # pacote) os pesos quase não mudam e as predições ficam iguais às do TabPFN.
         "learning_rate": trial.suggest_float("learning_rate", 1e-5, 1e-3, log=True),
-        "weight_decay": trial.suggest_float("weight_decay", 1e-4, 0.1, log=True),
+        "weight_decay": trial.suggest_float("weight_decay", 1e-4, 1.0, log=True),
         "early_stopping_patience": trial.suggest_int("early_stopping_patience", 3, 15),
-        "n_estimators_final_inference": trial.suggest_int("n_estimators_final_inference", 2, 16, log=True),
+        "n_estimators_final_inference": trial.suggest_int("n_estimators_final_inference", 1, 32, log=True),
         "uf_feature": suggest_uf_feature(trial),
     }

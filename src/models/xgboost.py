@@ -140,9 +140,9 @@ def suggest_xgboost_params(trial: optuna.Trial) -> dict[str, Any]:
         "grow_policy": grow_policy,
         "max_leaves": trial.suggest_int("max_leaves", 4, 128, log=True) if grow_policy == "lossguide" else 0,
         "colsample_bylevel": trial.suggest_float("colsample_bylevel", 0.3, 1.0),
-        "colsample_bynode": trial.suggest_float("colsample_bynode", 0.3, 1.0),
+        "colsample_bynode": trial.suggest_float("colsample_bynode", 0.05, 1.0),
         "max_delta_step": (
-            trial.suggest_float("max_delta_step", 0.5, 10.0, log=True)
+            trial.suggest_float("max_delta_step", 0.02, 10.0, log=True)
             if trial.suggest_categorical("use_max_delta_step", [True, False])
             else 0.0
         ),
@@ -153,7 +153,7 @@ def suggest_xgboost_params(trial: optuna.Trial) -> dict[str, Any]:
     # cresce com o quadrado do número de árvores (300 -> 600 árvores: 3,9x mais
     # lento): com 1.000+ árvores, um trial levava 20-40 min, contra segundos no
     # gbtree. Se voltar à busca, o teto de 400 mantém o custo comparável.
-    max_estimators = 400 if booster == "dart" else 2_000
+    max_estimators = 400 if booster == "dart" else 6_000
     if booster == "dart":
         extra["rate_drop"] = trial.suggest_float("rate_drop", 0.01, 0.5, log=True)
         extra["skip_drop"] = trial.suggest_float("skip_drop", 0.0, 0.75)
@@ -161,7 +161,7 @@ def suggest_xgboost_params(trial: optuna.Trial) -> dict[str, Any]:
         extra["max_cat_to_onehot"] = trial.suggest_int("max_cat_to_onehot", 1, 32, log=True)
     return {
         "n_estimators": trial.suggest_int("n_estimators", 50, max_estimators, log=True),
-        "max_depth": trial.suggest_int("max_depth", 1, 8),
+        "max_depth": trial.suggest_int("max_depth", 1, 14),
         "learning_rate": trial.suggest_float("learning_rate", 1e-3, 0.3, log=True),
         "subsample": trial.suggest_float("subsample", 0.5, 1.0),
         "colsample_bytree": trial.suggest_float("colsample_bytree", 0.3, 1.0),

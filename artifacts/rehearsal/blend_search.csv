@@ -1,0 +1,11 @@
+combinacao,auc_oof,vitoria_A
+lightgbm + tabpfn_finetuned + xgboost + catboost#t106,0.7401,51.1500
+lightgbm + tabpfn_finetuned + xgboost + catboost#t117,0.7400,50.9750
+lightgbm + tabpfn_finetuned + xgboost + catboost#t82,0.7400,50.7500
+lightgbm + tabpfn_finetuned + xgboost + catboost#t100,0.7399,49.8000
+lightgbm + tabpfn_finetuned + xgboost + catboost#t135,0.7400,49.7250
+lightgbm + tabpfn_finetuned + xgboost + catboost,0.7401,48.5750
+lightgbm + tabpfn_finetuned + xgboost + catboost#t108,0.7399,48.4250
+lightgbm + tabpfn_finetuned + xgboost + catboost#t129,0.7400,48.4000
+lightgbm + tabpfn_finetuned + xgboost + catboost#t87,0.7399,47.0500
+lightgbm + tabpfn_finetuned + xgboost + catboost#t115,0.7400,44.1500

@@ -45,7 +45,7 @@ from sklearn.model_selection import RepeatedStratifiedKFold, StratifiedShuffleSp
 from bootstrap import PROJECT_ROOT
 from src.config import RANDOM_STATE
 from src.data import read_training_data
-from src.lr_tuning import pareto_path
+from src.lr_tuning import lr_direct_path, pareto_path
 from src.metrics import select_threshold
 from src.models import make_model
 from src.quiet import silenced
@@ -63,6 +63,9 @@ def parse_args() -> argparse.Namespace:
                         help="Modelos com os parâmetros padrão (referência).")
     parser.add_argument("--pareto", nargs="*", default=[], choices=TUNABLE_MODEL_NAMES, metavar="MODELO",
                         help="Candidatos da fronteira de Pareto de scripts/tune_lr.py.")
+    parser.add_argument("--lr-direto", nargs="*", default=[], choices=TUNABLE_MODEL_NAMES, metavar="MODELO",
+                        help="Melhores trials do ajuste --objective lr de scripts/tune_lr.py.")
+    parser.add_argument("--lr-direto-top", type=int, default=5, help="Quantos trials de --lr-direto entram.")
     parser.add_argument("--pareto-window", type=float, default=0.002,
                         help="Só entram candidatos de Pareto até esta AUC abaixo do melhor da fronteira.")
     parser.add_argument("--blend", action="append", default=[], metavar="A,B,C",
@@ -86,6 +89,12 @@ def candidates(args: argparse.Namespace) -> dict[str, tuple[str, dict]]:
         found[name] = (name, best[name]["params"])
     for name in args.defaults:
         found[f"{name}@padrão"] = (name, {})
+    for name in args.lr_direto:
+        path = lr_direct_path(name)
+        if not path.exists():
+            raise SystemExit(f"{path} não existe; rode scripts/tune_lr.py --objective lr --names {name} antes.")
+        for row in json.loads(path.read_text(encoding="utf-8"))["top"][: args.lr_direto_top]:
+            found[f"{name}#lr{row['trial_number']}"] = (name, row["params"])
     for name in args.pareto:
         path = pareto_path(name)
         if not path.exists():
@@ -154,7 +163,7 @@ def main() -> None:
     y = target.to_numpy()
     found = candidates(args)
     if not found and not args.blend:
-        raise SystemExit("Nada a ensaiar: use --models, --defaults, --pareto e/ou --blend.")
+        raise SystemExit("Nada a ensaiar: use --models, --defaults, --pareto, --lr-direto e/ou --blend.")
     print(f"{len(found)} candidato(s): {', '.join(found)}", flush=True)
     oofs = {label: oof_predictions(label, name, params, features, target, spec, args) for label, (name, params) in found.items()}
     for blend in args.blend:

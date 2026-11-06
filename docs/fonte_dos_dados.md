@@ -1,135 +1,129 @@
-# Fonte provável dos dados e significado das variáveis
+# Fonte dos dados e significado das variáveis
 
 O regulamento anonimiza os atributos "para dificultar a identificação de sua
 fonte original" e promete revelar a fonte no dia do evento. Este documento
-registra o que foi inferido antes disso, com o grau de confiança de cada
-conclusão. **Nada aqui é confirmado pela organização**; são hipóteses apoiadas
-pelos dados.
+registra o que foi inferido antes disso. **Nada aqui é confirmado pela
+organização**, mas a evidência é forte: as linhas de treino coincidem, coluna a
+coluna, com registros dos microdados públicos.
 
 ## Resumo
 
 | Item | Conclusão | Confiança |
 |---|---|---|
-| Fonte | SIVEP-Gripe (SRAG), Ministério da Saúde | Alta |
-| Recorte | Pacientes com COVID-19 confirmada internados em UTI | Média-alta |
+| Fonte | SINAN, notificações de dengue (Ministério da Saúde, OpenDataSUS) | Alta |
+| Recorte | Casos internados, quase todos dengue grave confirmada em laboratório | Alta |
+| `DESFECHO` | 1 = óbito pelo agravo (`EVOLUCAO` = 2), 0 = cura (`EVOLUCAO` = 1) | Alta |
 | `sociodemografico1` | Sexo (1 = masculino) | Alta |
-| `sociodemografico2` | Gestante (só mulheres) | Alta |
+| `sociodemografico2` | Gestante (`CS_GESTANT` 1 a 4) | Alta |
 | `sociodemografico3` | Idade em anos | Alta |
-| `sociodemografico4` | UF, códigos em ordem alfabética das siglas (1 AC … 27 TO) | Alta nas UFs grandes; baixa nas pequenas |
+| `sociodemografico4` | UF de residência, códigos em ordem alfabética das siglas (1 AC … 27 TO) | Alta |
 | `sociodemografico5` | Raça/cor IBGE (1 branca, 2 preta, 3 amarela, 4 parda, 5 indígena) | Alta |
-| `comorbidade5` | Cardiopatia (inclui hipertensão) | Alta |
-| `comorbidade6` | Diabetes | Alta |
-| `comorbidade7` | Doença renal crônica (2ª opção: pneumopatia) | Média |
-| `comorbidade2` | Obesidade | Baixa-média |
-| `comorbidade1` | Imunodepressão ou doença neurológica | Baixa |
-| `comorbidade3`, `comorbidade4` | Sem correspondência clara | — |
-| `dadoclin*` | Sintomas da ficha do SIVEP (13) mais um campo extra | Média para o conjunto; baixa para cada um |
+| `dadoclin1` a `dadoclin14` | Sinais e sintomas da ficha de dengue (tabela abaixo) | Alta |
+| `comorbidade1` a `comorbidade7` | Doenças preexistentes da ficha de dengue (tabela abaixo) | Alta |
 
-## Recorte: COVID-19 em UTI
+## Como foi identificado
 
-Comparação com os microdados do SIVEP-Gripe de 2021 (1.731.290 registros),
-mantendo só evolução conhecida (1 = cura, 2 = óbito por SRAG):
+**Hipótese anterior, descartada.** A primeira hipótese foi o SIVEP-Gripe
+(COVID-19 em UTI), porque óbito (57%) e idade mediana (58) coincidem com esse
+recorte. Comparações por prevalência não confirmaram os sintomas: no SIVEP,
+dispneia e saturação baixa aumentam o risco, mas aqui quase todos os sintomas o
+reduzem. O script dessa comparação continua em `eda/sivep/sivep_match.py`.
 
-| Subconjunto do SIVEP 2021 | n | Óbito | Idade mediana | Homens |
-|---|---|---|---|---|
-| Todos com desfecho | 1.510.295 | 29,1% | 56 | 54,6% |
-| COVID-19 confirmada | 1.128.780 | 33,6% | 57 | 55,7% |
-| **COVID-19 confirmada + UTI** | 378.511 | **57,7%** | **59** | 56,9% |
-| **`final_treino_val.csv`** | 6.332 | **57,2%** | **58** | **49,2%** |
+**SINAN dengue.** Os microdados de dengue de 2023 a 2025 (`DENGBR23` a
+`DENGBR25`) têm 8.048.747 notificações com evolução conhecida, das quais 9.385
+óbitos pelo agravo. Cada linha de **treino** foi procurada entre elas pelas 26
+colunas mais o desfecho:
 
-Óbito e idade coincidem com COVID-19 em UTI. A proporção de homens não: a
-amostra parece ter sido selecionada de forma a equilibrar os sexos, ou vem de
-outro ano (só 2021 foi comparado). A amostra também não é proporcional às UFs
-(SP tem 2.122 dos 6.332 registros).
+- **3.695 das 6.332 linhas (58%)** coincidem com exatamente um registro. As demais
+  coincidem com vários registros (perfis comuns) ou vêm de anos não consultados.
+- Ano das linhas ligadas: 719 de 2023, 2.956 de 2024 e 20 de 2025.
+- Nos grupos de pacientes ligados, 92% a 100% foram internados, 91% a 100% têm
+  classificação final de dengue grave e 95% a 100% foram confirmados em
+  laboratório.
 
-## Variáveis sociodemográficas
+A amostra não é proporcional à base: tem 57% de óbitos, e nos microdados os
+óbitos são uma fração mínima mesmo entre os internados.
 
-- **Sexo e gestação:** `sociodemografico2 = 1` só ocorre com
-  `sociodemografico1 = 0` (80 mulheres, nenhum homem). É a única coluna restrita
-  a um sexo. Das 80, 76 têm de 15 a 45 anos (pico entre 20 e 25), e o marcador
-  cobre 7,2% das mulheres de 15 a 45 anos. O óbito é menor (33,8% contra 39,9%
-  nas demais mulheres de 15 a 45 anos), coerente com a internação mais precoce
-  de gestantes. No SIVEP, gestação (`CS_GESTANT`) fica no bloco do paciente,
-  como aqui; puerpério fica entre os fatores de risco. Não é possível separar
-  gestação de puerpério pelos dados.
-- **Erros prováveis:** 4 gestantes com 59, 68, 71 e 80 anos.
-- **UF:** a ordem alfabética das siglas foi inferida na EDA pela composição
-  racial (RS, SC, PR e SP são os quatro códigos mais brancos; ver
-  `eda/final-treino-val/.../report.md`). Comparando a composição racial de cada
-  código com a de cada UF no SIVEP, a hipótese é confirmada para as 9 UFs grandes
-  ou distintas (SP, PR, SC, RS, RJ, MG, MS, ES, CE). As UFs pequenas e as do
-  Norte/Nordeste, majoritariamente pardas, não se distinguem por esse critério;
-  nada contradiz a hipótese entre as UFs com amostra grande.
+**Cada coluna, uma a uma.** Para cada coluna, a ligação foi refeita sem ela, e o
+valor da coluna foi comparado aos campos candidatos do registro encontrado
+(`eda/sinan/sinan_columns.py`):
 
-## Comorbidades
+| Coluna | Campo do SINAN | Concordância | 2º melhor campo |
+|---|---|---|---|
+| `dadoclin1` | Cefaleia (`CEFALEIA`) | 99,2% | 68,4% |
+| `dadoclin2` | Artrite (`ARTRITE`) | 99,6% | 92,4% |
+| `dadoclin3` | Leucopenia (`LEUCOPENIA`) | 99,4% | 77,7% |
+| `dadoclin4` | Prova do laço positiva (`LACO`) | 99,7% | 93,2% |
+| `dadoclin5` | Conjuntivite (`CONJUNTVIT`) | 99,8% | 93,4% |
+| `dadoclin6` | Mialgia (`MIALGIA`) | 98,9% | 69,8% |
+| `dadoclin7` | Dor retro-orbital (`DOR_RETRO`) | 99,4% | 80,7% |
+| `dadoclin8` | Náusea (`NAUSEA`) | 99,1% | 73,8% |
+| `dadoclin9` | Petéquias (`PETEQUIA_N`) | 99,4% | 88,1% |
+| `dadoclin10` | Artralgia (`ARTRALGIA`) | 99,2% | 81,4% |
+| `dadoclin11` | Vômito (`VOMITO`) | 99,0% | 73,9% |
+| `dadoclin12` | Dor nas costas (`DOR_COSTAS`) | 99,5% | 78,8% |
+| `dadoclin13` | Febre (`FEBRE`) | 99,3% | 69,5% |
+| `dadoclin14` | Exantema (`EXANTEMA`) | 99,6% | 88,8% |
+| `comorbidade1` | Doença hematológica (`HEMATOLOG`) | 100,0% | 95,7% |
+| `comorbidade2` | Doença autoimune (`AUTO_IMUNE`) | 99,9% | 95,9% |
+| `comorbidade3` | Doença ácido-péptica (`ACIDO_PEPT`) | 100,0% | 96,6% |
+| `comorbidade4` | Hepatopatia (`HEPATOPAT`) | 99,9% | 96,8% |
+| `comorbidade5` | Hipertensão (`HIPERTENSA`) | 99,2% | 69,8% |
+| `comorbidade6` | Diabetes (`DIABETES`) | 99,6% | 75,4% |
+| `comorbidade7` | Doença renal crônica (`RENAL`) | 99,9% | 91,9% |
 
-Cada coluna foi comparada aos fatores de risco do SIVEP pela prevalência por
-faixa etária × sexo × desfecho, pela proporção de homens e pela razão de chances
-de óbito ajustada por idade e sexo (OR). Referência: COVID-19 + UTI.
+Nas colunas raras, o 2º melhor campo também concorda muito (ambas são quase
+sempre 0); o que decide é a diferença, presente em todas. Na ficha, 1 = sim,
+2 = não e 9 = ignorado; aqui, 1 corresponde a "sim", e "não" e "ignorado" viram 0.
 
-| Coluna | Prev. | Idade med. | Homens | OR | Melhor par no SIVEP | Prev. | Idade med. | Homens | OR |
-|---|---|---|---|---|---|---|---|---|---|
-| `comorbidade5` | 39,4% | 72 | 49% | 1,50 | Cardiopatia | 35,6% | 66 | 54% | 1,24 |
-| `comorbidade6` | 20,7% | 71 | 48% | 1,35 | Diabetes | 24,9% | 65 | 52% | 1,29 |
-| `comorbidade7` | 6,3% | 72 | 63% | 1,82 | Doença renal | 3,9% | 66 | 61% | 1,77 |
-| `comorbidade2` | 3,2% | 56 | 39% | 1,47 | Obesidade | 14,1% | 53 | 49% | 1,46 |
-| `comorbidade1` | 3,3% | 39 | 52% | 2,39 | Imunodepressão | 2,1% | 61 | 52% | 1,81 |
-| `comorbidade3` | 1,0% | 58 | 59% | 0,89 | (hematológica, ajuste ruim) | 0,6% | 63 | 51% | 1,55 |
-| `comorbidade4` | 2,5% | 60 | 67% | 0,97 | (asma, ajuste ruim) | 2,4% | 55 | 41% | 0,99 |
+**Sociodemográficas**, com a mesma técnica:
 
-- **Cardiopatia e diabetes:** melhor par em todas as comparações (todos os
-  registros e COVID-19 + UTI). Aparecem juntas duas vezes mais que o acaso, e
-  são cerca de 1,7 e 2,4 vezes mais frequentes entre gestantes que nas demais
-  mulheres de 15 a 45 anos (hipertensão e diabetes gestacionais).
-- **`comorbidade7`:** doença renal nas duas referências (OR e proporção de
-  homens quase iguais); pneumopatia é a segunda opção.
-- **`comorbidade1`:** é a de maior OR e a mais frequente em crianças (6,5% de 5 a
-  17 anos), caindo com a idade. Imunodepressão é o melhor par pelo OR; doença
-  neurológica também é comum em crianças no SIVEP, mas volta a subir após os 80,
-  o que não ocorre aqui.
-- **`comorbidade3` e `comorbidade4`:** nenhum fator de risco se ajusta bem.
+- **Sexo:** 99,0% de concordância; **gestante:** 100%; **idade:** idêntica em
+  93,6% (a idade da ficha é codificada em horas, dias, meses ou anos).
+- **Raça/cor:** os códigos 1 a 5 seguem a ordem do IBGE: 2.099 dos 2.127 com
+  código 1 são brancos no SINAN, 173 de 175 pretos, 36 de 39 amarelos, 1.100 de
+  1.120 pardos e 17 de 17 indígenas.
+- **UF:** em todos os códigos com pacientes ligados, a UF de residência mais
+  comum é a prevista pela ordem alfabética das siglas, com 90% a 100% nas UFs
+  com 25 ou mais pacientes (SP 98%, MG 99%, PR 96%, SC 96%, RS 98%). O código 22
+  (RR) não teve paciente ligado.
 
-## Dados clínicos
+## Consequências para a modelagem
 
-Os 14 `dadoclin` seguem a estrutura dos 13 sintomas da ficha (febre, tosse, dor
-de garganta, dispneia, desconforto respiratório, saturação baixa, diarreia,
-vômito, dor abdominal, fadiga, perda de olfato, perda de paladar, outros), mais
-um campo:
-
-- **Prevalências:** cinco itens muito comuns (46% a 80%), como dispneia,
-  saturação baixa, tosse, desconforto respiratório e febre no SIVEP (53% a 78%),
-  um grupo intermediário e um grupo raro.
-- **Pares:** `dadoclin2` + `dadoclin5` é o par mais associado (5 vezes o acaso),
-  como perda de olfato + paladar no SIVEP (9 vezes); `dadoclin4`, `dadoclin9` e
-  `dadoclin14` formam o grupo gastrointestinal (dor abdominal, vômito, diarreia),
-  com `dadoclin4` provavelmente dor abdominal (4,6% contra 5,1%). `dadoclin12`
-  corresponde a fadiga nas duas referências.
-- **Diferença importante:** aqui quase todos os sintomas têm OR de óbito abaixo
-  de 1, e quanto mais sintomas marcados, menor o óbito. No SIVEP, dispneia,
-  desconforto respiratório e saturação baixa têm OR acima de 1. Os sinais
-  respiratórios não se separam individualmente; é provável que a codificação
-  ("não" e "ignorado" juntos como 0) ou o preenchimento difiram.
+- O recorte é de casos graves e internados: a mortalidade é alta em todas as
+  idades e não há subgrupo de risco quase nulo.
+- Os sintomas clássicos (febre, cefaleia, mialgia, dor retro-orbital) aparecem
+  com menor óbito (OR abaixo de 1 na EDA). Provavelmente refletem o
+  preenchimento: a ficha completa é mais comum em quadros que seguem o curso
+  típico da dengue.
+- O que mais separa óbito de sobrevida nesses pacientes são os sinais de choque
+  (pulso fraco, extremidades frias, hipotensão), que não estão entre as 26
+  colunas. Ver "Análise de erros e limites do modelo" em `documentation.md`.
+- O significado das comorbidades é usado nos atributos derivados opcionais
+  (`uf_feature` com `comorbidades`, em `documentation.md`).
 
 ## Uso permitido deste conhecimento
 
 O regulamento exige que as decisões sejam tomadas "sem acesso aos rótulos
-verdadeiros do conjunto de teste final". O conjunto de teste (1.605 casos)
-provavelmente vem da mesma base pública, então:
+verdadeiros do conjunto de teste final", e o conjunto de teste (1.605 casos)
+provavelmente vem da mesma base pública. Consultada por e-mail, a organização respondeu que é
+permitido consultar os microdados do SINAN para entender os dados, desde que nada
+seja copiado nem entregue ao modelo. Neste projeto:
 
-- **Não usar** os microdados do SIVEP para treinar, aumentar os dados,
-  calibrar ou cruzar registros: isso pode expor rótulos de pacientes do teste.
-- **Usar com segurança:** conhecimento agregado e de domínio (por exemplo, que
-  cardiopatia, diabetes e doença renal aumentam o risco), interpretação das
-  variáveis no relatório e checagens de plausibilidade do modelo.
-- Em caso de dúvida, consultar a organização (codechallenge.eramia26@gmail.com).
+- **Feito, só com linhas de treino:** o significado das colunas, a análise dos
+  erros e a análise de choque, todas descritivas.
+- **Não feito:** nenhum registro, agregado, rótulo ou atributo derivado do SINAN
+  entra no treinamento, no ajuste, no limiar ou na submissão, e nenhuma linha de
+  teste foi procurada nos microdados.
 
 ## Reprodução
 
-`eda/sivep/sivep_match.py` refaz todas as comparações. Os microdados do SIVEP
-(`INFLUD21-01-05-2023.csv`, cerca de 1 GB, OpenDataSUS) foram usados apenas nesta
-análise descritiva, nunca no treinamento, e ficam fora do projeto:
+Os microdados (`DENGBR23.csv.zip` a `DENGBR25.csv.zip`, OpenDataSUS, alguns GB)
+ficam fora do projeto. Os scripts recebem a raiz do projeto e a pasta com os
+arquivos:
 
 ```bash
-curl -o /caminho/fora/do/projeto/INFLUD21.csv https://d26692udehoye.cloudfront.net/SRAG/2021/INFLUD21-01-05-2023.csv
-uv run python -I eda/sivep/sivep_match.py /caminho/fora/do/projeto/INFLUD21.csv data/final_treino_val.csv
+uv run python -I eda/sinan/sinan_match.py . /caminho/fora/do/projeto     # assinatura e ligação; grava o cache
+uv run python -I eda/sinan/sinan_columns.py . /caminho/fora/do/projeto   # coluna a coluna
+uv run python -I eda/sinan/sinan_errors.py . /caminho/fora/do/projeto    # perfil dos erros do LightGBM
 ```
