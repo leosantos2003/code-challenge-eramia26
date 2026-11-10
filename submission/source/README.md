@@ -1,0 +1,29 @@
+# ERAMIA-RS 2026 Code Challenge: como gerar a submissão
+
+Equipe: Augusto Mattei Grohmann, Bruno Samuel Ardenghi Gonçalves, Leonardo Rocha dos Santos.
+
+Requisitos: Python 3.12 ou mais novo, ou [uv](https://docs.astral.sh/uv/) (que instala o
+Python). Não precisa de GPU.
+
+Com pip (num ambiente virtual novo):
+
+```bash
+python -m pip install -r requirements.txt
+python predict.py caminho/para/teste.csv submissao.csv
+```
+
+Com uv:
+
+```bash
+uv sync
+uv run python predict.py caminho/para/teste.csv submissao.csv
+```
+
+Use as versões de `requirements.txt`: outras versões do XGBoost mudam um pouco as
+probabilidades (o script avisa).
+
+O script treina com `data/final_treino_val.csv`, grava `submissao.csv` com `id`, `prob` e
+`desfecho` (1 quando prob ≥ o limiar entre a 6ª e a 7ª menor probabilidade), confere o
+formato da seção 7 do regulamento e mostra quantas linhas têm desfecho 0 (esperado: 6).
+
+Descrição da solução: `docs/solucao.md`.
