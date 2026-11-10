@@ -66,7 +66,7 @@ Diagram: 26 colunas originais → [LightGBM × 5 sementes] + [XGBoost × 5 semen
 | | LightGBM | XGBoost |
 |---|---|---|
 | Árvores | 1.167, com 9 folhas | 366, profundidade 6 |
-| Destaque | Penalidade L2 forte, `sociodemografico4` como categórica | Um terço das colunas por árvore |
+| Destaque | Penalidade L2 forte, `sociodemografico4` e `sociodemografico5` como categóricas | Um terço das colunas por árvore |
 
 Rodapé: Roda em CPU de notebook em ~6 s. Sem GPU, sem chave de licença, sem downloads.
 
