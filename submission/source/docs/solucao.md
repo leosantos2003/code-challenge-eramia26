@@ -75,7 +75,7 @@ sociodemografico3 cai para 0,59 a 0,64.
 
 ```bash
 uv sync
-uv run python predict.py teste.csv submissao.csv   # gera id,prob,desfecho
+uv run python predict.py data/final_teste.csv submissao.csv   # gera id,prob,desfecho
 ```
 
 `predict.py` treina o modelo com `data/final_treino_val.csv` e aplica um único limiar, entre a 6ª e a
