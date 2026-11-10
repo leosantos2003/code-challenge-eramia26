@@ -5,19 +5,16 @@
 - **Linguagem:** Python 3.14.
 - **Ambiente:** uv 0.11 (Python e dependências; versões exatas em `uv.lock`), git,
   Linux.
-- **Hardware:** notebook com CPU de 12 threads; GPUs só nas comparações.
+- **Hardware:** notebook com CPU de 12 threads; a submissão não precisa de GPU.
 
 ## Bibliotecas
 
 | Biblioteca | Versão | Uso |
 |---|---|---|
-| LightGBM, XGBoost | 4.7.0, 3.4.1 | Modelo final; SHAP (TreeSHAP) |
-| scikit-learn | 1.9.1 | Validação cruzada, AUC, regressão logística, random forest |
-| pandas / NumPy | 3.1.0 / 2.5.4 | Leitura e manipulação dos dados |
-| joblib | 1.6.0 | Paralelização da validação cruzada |
-| Optuna | 5.0.0 | Busca de hiperparâmetros |
-| CatBoost, interpret (EBM), TabPFN / PyTorch, TabICL, TabFM, pytabkit (RealMLP, TabM) | 1.2.10, 0.7.8, 9.2.0 / 2.14.1, 2.2.0, 1.0.1, 1.7.3 | Modelos comparados e descartados |
-| AutoGluon Tabular | 1.6.3 | Ensemble descartado (`extreme`, GPU) |
+| LightGBM, XGBoost | 4.7.0, 3.4.1 | Modelo final; importância SHAP (TreeSHAP) |
+| scikit-learn | 1.9.1 | Interface dos classificadores; validação cruzada e AUC |
+| pandas / NumPy / SciPy | 3.1.0 / 2.5.4 / 1.18.1 | Leitura e manipulação dos dados |
+| Optuna | 5.0.0 | Busca de hiperparâmetros (só no desenvolvimento; não é usado para gerar a submissão) |
 
 ## Método
 
@@ -29,10 +26,9 @@
    variáveis fracas não melhoraram a AUC.
 3. **Modelo:** média das probabilidades de um LightGBM e um XGBoost ajustados, cada um
    com 5 sementes, treinados nos 6.332 registros. AUC-ROC na validação cruzada: 0,740
-   (0,738 refazendo a busca de hiperparâmetros dentro de cada partição). Regressão
-   logística, random forest, extra trees, CatBoost, EBM, RealMLP, TabM e modelos de
-   fundação tabulares (TabPFN v2 e v3.5, TabICLv2, TabFM) ficaram entre 0,728 e 0,737;
-   nem eles nem o stacking de todos melhoraram o ensemble.
+   (0,738 refazendo a busca de hiperparâmetros dentro de cada partição). Outros modelos
+   testados (regressão logística, florestas, CatBoost, redes neurais e modelos de fundação
+   tabulares) ficaram entre 0,728 e 0,737 e não melhoraram o ensemble.
 4. **Limiar:** só os 6 registros de menor probabilidade do teste são classificados como
    cura (0). O número 6 foi escolhido só com o treino e validação: predições out-of-fold e
    200 partições de teste simuladas de 1.605 casos, cada uma com o modelo retreinado. O
@@ -41,7 +37,7 @@
 
 ## Interpretação do modelo
 
-SHAP (LightGBM e XGBoost) e EBM (AUC 0,735) apontam as mesmas variáveis, na mesma ordem:
+O SHAP do LightGBM e o do XGBoost apontam as mesmas variáveis, na mesma ordem:
 
 | Variável | Importância média (log-odds, SHAP do LightGBM) | Efeito |
 |---|---|---|
@@ -53,8 +49,8 @@ SHAP (LightGBM e XGBoost) e EBM (AUC 0,735) apontam as mesmas variáveis, na mes
 - Quase todas as variáveis clínicas diminuem o risco quando valem 1: a mortalidade cai de
   72% (nenhuma marcada) para 0 de 11 (13 marcadas), o que sugere que 1 indica
   "informado" mais do que "sintoma presente". As comorbidades aumentam o risco.
-- Interações respondem por cerca de 40% das atribuições do XGBoost e 30% da importância
-  do EBM, principalmente idade × sociodemografico4.
+- Interações respondem por cerca de 40% das atribuições do XGBoost, principalmente
+  idade × sociodemografico4.
 
 ## Calibração e subgrupos
 
