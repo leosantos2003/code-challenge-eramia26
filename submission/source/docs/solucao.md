@@ -1,5 +1,7 @@
 # Descrição da solução: ERAMIA-RS 2026, Code Challenge
 
+Equipe 2kWcfuNOykrW: Augusto Mattei Grohmann, Bruno Ardenghi, Leonardo Rocha dos Santos.
+
 ## Linguagem e ferramentas
 
 - **Linguagem:** Python 3.14.

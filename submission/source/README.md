@@ -1,6 +1,6 @@
 # ERAMIA-RS 2026 Code Challenge: como gerar a submissão
 
-Equipe: Augusto Mattei Grohmann, Bruno Samuel Ardenghi Gonçalves, Leonardo Rocha dos Santos.
+Equipe 2kWcfuNOykrW: Augusto Mattei Grohmann, Bruno Ardenghi, Leonardo Rocha dos Santos.
 
 Requisitos: Python 3.12 ou mais novo, ou [uv](https://docs.astral.sh/uv/) (que instala o
 Python). Não precisa de GPU.
