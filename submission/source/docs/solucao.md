@@ -14,7 +14,7 @@
 | LightGBM, XGBoost | 4.7.0, 3.4.1 | Modelo final; importância SHAP (TreeSHAP) |
 | scikit-learn | 1.9.1 | Interface dos classificadores; validação cruzada e AUC |
 | pandas / NumPy / SciPy | 3.1.0 / 2.5.4 / 1.18.1 | Leitura e manipulação dos dados |
-| Optuna | 5.0.0 | Busca de hiperparâmetros (só no desenvolvimento; não é usado para gerar a submissão) |
+| Optuna | 5.0.0 | Busca de hiperparâmetros (só no desenvolvimento) |
 
 ## Método
 
@@ -34,11 +34,12 @@ submissão.
    (0,738 refazendo a busca de hiperparâmetros dentro de cada partição). Outros modelos
    testados (regressão logística, florestas, CatBoost, redes neurais e modelos de fundação
    tabulares) ficaram entre 0,728 e 0,737 e não melhoraram o ensemble.
-4. **Limiar:** só os 6 registros de menor probabilidade do teste são classificados como
-   cura (0). O número 6 foi escolhido só com o treino e validação: predições out-of-fold e
-   200 partições de teste simuladas de 1.605 casos, cada uma com o modelo retreinado. O
-   limiar é um único valor, entre a 6ª e a 7ª menor probabilidade, aplicado a todos os
-   registros. Nas partições simuladas, a LR− foi 0 em 76% e nunca infinita.
+4. **Limiar:** como a LR− é o primeiro desempate, só os 6 registros de menor
+   probabilidade do teste são classificados como cura (0). O limiar é um único valor,
+   entre a 6ª e a 7ª menor probabilidade (0,1719 neste teste). O número 6 foi escolhido
+   só com o treino e validação: predições out-of-fold e 200 partições simuladas de 1.605
+   casos, cada uma com o modelo retreinado. Em 76% delas, nenhum óbito ficou entre os 6
+   (LR− = 0).
 
 ## Interpretação do modelo
 
