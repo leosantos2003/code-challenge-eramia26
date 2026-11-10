@@ -5,7 +5,7 @@ import numpy as np
 from . import models
 
 # (factory, kwargs) pairs; the blend is the mean of their probabilities.
-# Tuned hyperparameters, rounded.
+# Hyperparameters from an Optuna search on separate CV splits (3 x 5-fold, seed 7), rounded.
 MEMBERS = [
     (models.lgbm, dict(n_estimators=1167, learning_rate=0.005821, num_leaves=9,
                        min_child_samples=7, subsample=0.963017, colsample_bytree=0.618354,
@@ -17,8 +17,10 @@ MEMBERS = [
 ]
 SEEDS = (0, 1, 2, 3, 4)
 
-# Only the N_CURA lowest test probabilities get desfecho 0 (cura). The number 6 was chosen
-# on the training data alone (out-of-fold predictions and simulated test splits).
+# Only the N_CURA lowest test probabilities get desfecho 0 (cura). The LR- tie-breaker is 0
+# when no record labelled cura died and infinite when none is labelled cura, so a small fixed
+# count keeps cura to the safest records and never leaves zero. 6 was chosen on training
+# data only (out-of-fold predictions and 200 simulated test splits).
 N_CURA = 6
 
 

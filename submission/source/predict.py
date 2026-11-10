@@ -32,9 +32,9 @@ def check_versions():
                   f"(pip install -r requirements.txt); probabilities may differ slightly.")
 
 
-def main(test_path, out_path="submissao.csv", train_path=TRAIN):
+def main(test_path, out_path="submissao.csv"):
     check_versions()
-    X_tr, y_tr, _ = load(train_path)
+    X_tr, y_tr, _ = load(TRAIN)
     X_te, _, ids = load(test_path, labelled=False)
     # Labels come from the rounded value written to the file, so they always reproduce.
     prob = np.clip(final.fit_predict(X_tr, y_tr, X_te), 0.0, 1.0).round(6)
@@ -58,4 +58,6 @@ def main(test_path, out_path="submissao.csv", train_path=TRAIN):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) not in (2, 3):
+        sys.exit("usage: python predict.py teste.csv [submissao.csv]")
     main(*sys.argv[1:])

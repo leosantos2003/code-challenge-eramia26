@@ -1,4 +1,7 @@
-"""Model factories. Each returns fit_predict(X_tr, y_tr, X_te) -> P(óbito)."""
+"""Model factories. Each returns fit_predict(X_tr, y_tr, X_te) -> P(óbito).
+
+Hyperparameters come from final.MEMBERS; only fixed settings live here.
+"""
 
 import lightgbm as lgb
 import pandas as pd
@@ -8,15 +11,13 @@ from .data import NOMINAL
 
 
 def lgbm(**params):
-    base = dict(n_estimators=400, learning_rate=0.02, num_leaves=15, min_child_samples=30,
-                subsample=0.8, subsample_freq=1, colsample_bytree=0.7, reg_lambda=1.0,
-                verbose=-1, n_jobs=2)
-    base.update(params)
+    base = dict(subsample_freq=1, verbose=-1, n_jobs=2, **params)
 
     def fit_predict(X_tr, y_tr, X_te):
         X_tr, X_te = X_tr.copy(), X_te.copy()
-        for c in [c for c in NOMINAL if c in X_tr]:
+        for c in NOMINAL:
             X_tr[c] = X_tr[c].astype("category")
+            # Same categories as training; a value unseen in training becomes missing.
             X_te[c] = pd.Categorical(X_te[c], categories=X_tr[c].cat.categories)
         m = lgb.LGBMClassifier(**base)
         m.fit(X_tr, y_tr)
@@ -26,10 +27,7 @@ def lgbm(**params):
 
 
 def xgb(**params):
-    base = dict(n_estimators=400, learning_rate=0.02, max_depth=4, min_child_weight=5,
-                subsample=0.8, colsample_bytree=0.7, reg_lambda=1.0, n_jobs=2,
-                tree_method="hist")
-    base.update(params)
+    base = dict(n_jobs=2, tree_method="hist", **params)
 
     def fit_predict(X_tr, y_tr, X_te):
         m = xgboost.XGBClassifier(**base)
