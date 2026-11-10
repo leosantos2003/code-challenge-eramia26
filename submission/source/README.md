@@ -20,7 +20,9 @@ uv run python predict.py caminho/para/teste.csv submissao.csv
 ```
 
 Use as versões de `requirements.txt`: outras versões do XGBoost mudam um pouco as
-probabilidades (o script avisa).
+probabilidades (o script avisa). Mesmo com as mesmas versões, outro sistema operacional
+pode mudar as probabilidades em até ~0,02 e trocar um registro perto do limiar: o
+`submissao.csv` enviado e uma execução em Linux diferem em um dos 6 registros com cura.
 
 O script treina com `data/final_treino_val.csv`, grava `submissao.csv` com `id`, `prob` e
 `desfecho` (1 quando prob ≥ o limiar entre a 6ª e a 7ª menor probabilidade), confere o
